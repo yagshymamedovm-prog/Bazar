@@ -143,17 +143,15 @@
     .hero-btn:hover{transform:translateY(-1px)}
     .hero-btn.ghost{background:rgba(124,45,18,.20);color:#fff;border:1px solid rgba(255,255,255,.52);box-shadow:none}
     .hero-btn.ghost:hover{background:rgba(124,45,18,.30)}
-    .hero-art{position:absolute;z-index:1;right:4.5%;top:59%;width:min(34%,325px);height:245px;transform:translateY(-50%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px;pointer-events:none}
-    /* Ürün Arkası Stüdyo Işığı + Cam Halka + Hafif Bokeh Noktaları */
-    .hero-backdrop{position:absolute;z-index:0;left:50%;bottom:24px;transform:translateX(-50%);width:228px;height:228px;border-radius:50%;background:radial-gradient(circle at 50% 48%,rgba(255,250,230,.58) 0%,rgba(255,224,148,.22) 52%,rgba(255,255,255,0) 74%);border:1.5px solid rgba(255,255,255,.26);box-shadow:inset 0 0 28px rgba(255,255,255,.22),0 0 42px rgba(255,214,112,.22)}
-    .hero-backdrop::before{content:"";position:absolute;left:-14px;top:30px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,214,.75),rgba(255,248,214,0) 70%)}
-    .hero-backdrop::after{content:"";position:absolute;right:-8px;top:16px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
-    /* 3D Porselen Sunum Tabağı */
-    .hero-art::before{content:"";position:absolute;z-index:1;left:50%;bottom:6px;transform:translateX(-50%);width:94%;height:62px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#fff8ea 58%,#ebd7b7 100%);border:2px solid rgba(255,255,255,.96);box-shadow:0 7px 0 #d6ba92,0 20px 30px rgba(74,20,6,.40),inset 0 4px 10px rgba(255,255,255,.9),inset 0 -6px 10px rgba(154,104,54,.24)}
-    /* Ürünün Tabağa Bastığı Koyu Temas Gölgesi */
-    .hero-art::after{content:"";position:absolute;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);width:64%;height:19px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(44,14,4,.74) 0%,rgba(44,14,4,.36) 54%,transparent 78%);filter:blur(3px)}
-    .hero-art img{position:relative;z-index:3;width:82%;height:84%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 10px rgba(58,18,5,.25))}
-    .hero-art-badge{position:absolute;z-index:4;left:-4%;bottom:2px;background:#fffaf0;color:#7c2d12;border:2px solid rgba(255,255,255,.95);border-radius:14px;padding:7px 13px;font-size:11.5px;font-weight:800;box-shadow:0 10px 22px rgba(74,20,6,.24);transform:rotate(-4deg)}
+    .hero-art{position:absolute;z-index:1;right:3%;top:57%;width:min(41%,400px);height:278px;transform:translateY(-50%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;pointer-events:none}
+    /* Arkadaki Modern Buzlu Cam Sahne Kartı (Yemek Kenarlardan Dışarı Taşar) */
+    .hero-backdrop{position:absolute;z-index:0;left:50%;bottom:18px;transform:translateX(-50%) rotate(-4deg);width:76%;height:74%;border-radius:36px;background:linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,236,195,.12) 55%,rgba(255,255,255,.05) 100%);border:1.5px solid rgba(255,255,255,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 22px 44px rgba(102,32,12,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+    /* Ürün Arkasında Sıcak Stüdyo Parıltısı */
+    .hero-art::before{content:"";position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);width:86%;height:86%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,204,.55) 0%,rgba(255,210,120,.18) 50%,transparent 72%)}
+    /* Yere Oturan Yumuşak Gölge (Tabak Yok, Doğal Derinlik) */
+    .hero-art::after{content:"";position:absolute;z-index:2;left:50%;bottom:8px;transform:translateX(-50%);width:74%;height:26px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(62,16,4,.58) 0%,rgba(62,16,4,.22) 56%,transparent 78%);filter:blur(6px)}
+    .hero-art img{position:relative;z-index:3;width:98%;height:96%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 20px rgba(68,18,4,.34))}
+    .hero-art-badge{position:absolute;z-index:4;left:2%;bottom:6px;background:#fffaf0;color:#7c2d12;border:2px solid rgba(255,255,255,.95);border-radius:14px;padding:7px 14px;font-size:12px;font-weight:800;box-shadow:0 10px 24px rgba(74,20,6,.24);transform:rotate(-3deg)}
 
     /* Sektör Vitrin Şeridi */
     .sector-rail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:none}.sector-rail::-webkit-scrollbar{display:none}
@@ -345,15 +343,15 @@
       .float-cart{left:max(20px,calc((100vw - 1440px)/2 + 24px));transform:none;bottom:24px;width:214px;max-width:214px;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
       .stores-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-      .hero h1,.hero p{max-width:60%}
+      .hero h1,.hero p{max-width:55%}
     }
     @media(max-width:1023px){
       .hero{padding:26px 22px}
       .hero h1,.hero p{max-width:100%}
-      .hero-art{position:relative;right:auto;top:auto;transform:none;width:235px;height:192px;padding-bottom:24px;margin:18px auto 6px}
-      .hero-backdrop{width:176px;height:176px;bottom:18px}
-      .hero-art::before{width:96%;height:50px;bottom:5px}
-      .hero-art::after{bottom:20px;height:15px}
+      .hero-art{position:relative;right:auto;top:auto;transform:none;width:285px;height:220px;padding-bottom:12px;margin:16px auto 10px}
+      .hero-backdrop{width:78%;height:74%;bottom:14px}
+      .hero-art::before{width:88%;height:88%;top:48%}
+      .hero-art::after{bottom:6px;height:20px}
       .hero-art-badge{left:50%;bottom:-8px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap}
     }
     @media(max-width:480px){

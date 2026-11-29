@@ -12,7 +12,10 @@
   <title>Sarga — Yemek, Market, Nalbur, Çiçekçi ve Şehir Pazaryeri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://zkypuqmwovjuuplirzig.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="https://a.basemaps.cartocdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{
       --bg:#f5f7fb;--card:#ffffff;--soft:#eef2f7;--soft2:#e2e8f0;
@@ -391,28 +394,72 @@
       .products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
       .hero h1,.hero p{max-width:50%}
     }
-    @media(max-width:1023px){
-      .hero{min-height:0;padding:24px 20px}
-      .hero h1,.hero p{max-width:100%}
-      .hero-art{position:relative;right:auto;top:auto;transform:none;width:300px;height:240px;margin:14px auto 8px}
-      .hero-art img{transform:scale(1.04)}
-      .hero-art-badge{left:50%;bottom:-6px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap}
+    /* ===== MOBİL OPTİMİZASYON (NATIVE UYGULAMA GÖRÜNÜMÜ) ===== */
+    @media(max-width:1099px){
+      .bottom-nav{
+        bottom:0;left:0;right:0;transform:none;width:100%;max-width:none;
+        height:calc(58px + env(safe-area-inset-bottom));
+        padding:4px 8px env(safe-area-inset-bottom);
+        border-radius:18px 18px 0 0;border-left:none;border-right:none;border-bottom:none;
+        background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        box-shadow:0 -4px 20px rgba(15,23,42,.08)
+      }
+      body.dark .bottom-nav{background:rgba(15,23,42,.97);box-shadow:0 -4px 22px rgba(0,0,0,.45)}
+      .float-cart{bottom:calc(68px + env(safe-area-inset-bottom));width:calc(100% - 28px)}
     }
-    @media(max-width:480px){
-      .app-main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 92px)}
-      .top-bar{padding:10px 14px}
-      .addr-pill{max-width:130px;padding:6px 9px;font-size:11px}
-      .icon-pill{height:32px;min-width:32px;padding:0 8px}
-      .brand-logo{width:34px;height:34px}
-      .brand-text{font-size:16px}
-      .hero{padding:22px 18px;border-radius:22px}
-      .hero h1{font-size:24px}
+    @media(max-width:767px){
+      .top-bar{padding:10px 14px;gap:8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+      .top-bar.compact{padding:7px 14px}
+      .brand-logo{width:34px;height:34px;border-radius:11px}
+      .brand-text{font-size:17px}
+      .addr-pill{max-width:142px;padding:6px 10px;font-size:11.5px;border-radius:11px}
+      .icon-pill{height:34px;min-width:34px;padding:0 8px;border-radius:11px}
+      .search-input{height:42px;padding:0 66px 0 38px;font-size:13px;border-radius:13px}
+      .search-icon{left:12px}
+      .app-main{padding:12px 14px calc(76px + env(safe-area-inset-bottom))}
+
+      /* Kompakt Yatay Mobil Hero (Tek Ekranda Hero + Kategoriler + Dükkanlar) */
+      .hero{min-height:178px;padding:18px 16px;border-radius:22px;margin-bottom:14px}
+      .hero::before{width:260px;height:260px;right:-60px}
+      .hero::after{width:210px;height:210px;right:-35px}
+      .hero-top{margin-bottom:8px}
+      .hero-pill{padding:5px 10px;font-size:11px}
+      .hero h1{font-size:20px;line-height:1.14;max-width:62%;letter-spacing:-.03em}
+      .hero p{font-size:11.5px;line-height:1.4;max-width:58%;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .hero-actions{margin-top:12px;gap:7px}
+      .hero-btn{padding:8px 12px;font-size:11.5px;border-radius:11px}
+      .hero-art{position:absolute;right:-8px;top:auto;bottom:6px;transform:none;width:158px;height:142px;margin:0;padding:0}
+      .hero-backdrop{width:128px;height:128px;top:54%}
+      .hero-art::before{width:76%;height:18px;bottom:4px}
+      .hero-art img{transform:scale(1.02);filter:drop-shadow(0 10px 14px rgba(74,16,4,.32))}
+      .hero-art-badge{display:none}
+
+      /* Ekrana 4-5 Kategori Sığan Kompakt Sektör Şeridi */
+      .sector-rail{gap:8px;padding:2px 2px 10px;margin-bottom:6px}
+      .sector-card{min-width:74px;padding:9px 8px;border-radius:15px;align-items:center;text-align:center;gap:5px}
+      .sec-ic-box{width:34px;height:34px;border-radius:10px}
+      .sec-lbl{font-size:11.5px}
+      .sec-cnt{font-size:9.5px}
+
+      .section-head{margin:14px 2px 10px}
+      .section-title{font-size:16px}
+      .sc-cover{height:104px}
+      .sc-emoji{width:48px;height:48px;transform:translateY(22px)}
+      .sc-body{padding:28px 14px 14px;gap:5px}
+      .products-grid{gap:10px}
+      .product-thumb{height:106px}
+    }
+    @media(max-width:375px){
+      .addr-pill{max-width:116px;font-size:10.5px}
+      .hero h1{font-size:18.5px;max-width:64%}
+      .hero-art{width:136px;height:124px;right:-10px}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
     .sector-card{border:1.5px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
     .sector-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,23,42,.09);border-color:var(--accent)}
     .sector-card.active{background:linear-gradient(135deg,#059669,#0d9488);box-shadow:0 12px 26px rgba(5,150,105,.28)}
     .store-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,23,42,.13)}
+    .store-card,.product-card{content-visibility:auto;contain-intrinsic-size:260px}
   </style>
 </head>
 <body>
@@ -659,7 +706,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" crossorigin="anonymous" onerror="window.__sbOff=true"></script>
   <script>
     (function () {
       'use strict';
@@ -677,8 +723,49 @@
         GEOCODER_URL: '',  // İleride kendi Worker/Photon adresiniz (boşsa önbellekli Nominatim)
         currency: 'm.'
       };
-      const sb = (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY && window.supabase)
-        ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
+      let sb = null, sbLoadPromise = null, lastSyncAt = 0;
+      const IS_LOW_DATA = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+
+      function ensureSupabase() {
+        if (sb) return Promise.resolve(sb);
+        if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY || !navigator.onLine) return Promise.resolve(null);
+        if (window.supabase) {
+          sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+          startRealtime();
+          return Promise.resolve(sb);
+        }
+        if (sbLoadPromise) return sbLoadPromise;
+        sbLoadPromise = new Promise(resolve => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';
+          s.crossOrigin = 'anonymous';
+          s.async = true;
+          const done = () => {
+            if (window.supabase && !sb) {
+              sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+              startRealtime();
+            }
+            resolve(sb);
+          };
+          s.onload = done;
+          s.onerror = () => { window.__sbOff = true; resolve(null); };
+          document.head.appendChild(s);
+          setTimeout(() => resolve(sb), 7000);
+        });
+        return sbLoadPromise;
+      }
+
+      function startRealtime() {
+        if (!sb || window.__rtOn || IS_LOW_DATA) return;
+        window.__rtOn = true;
+        try {
+          sb.channel('sm_storefront_live')
+            .on('postgres_changes', { event:'*', schema:'public', table:'stores' }, () => syncSupabase(true))
+            .on('postgres_changes', { event:'*', schema:'public', table:'products' }, () => syncSupabase(true))
+            .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, () => { if (state.myOrderCodes.length) syncSupabase(true); })
+            .subscribe();
+        } catch {}
+      }
 
       // SAME LOCALSTORAGE KEYS & BROADCAST CHANNEL AS dukan-v30.html & restoran-pos.html!
       const K = {
@@ -754,11 +841,11 @@
         return esc((w[0]?.[0] || 'S') + (w[1]?.[0] || w[0]?.[1] || '')).toUpperCase();
       }
       function storeAvatarHtml(s) {
-        if (s?.logoUrl) return '<img src="' + esc(s.logoUrl) + '" alt="' + esc(s.name) + '"/>';
+        if (s?.logoUrl) return '<img src="' + esc(s.logoUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async"/>';
         return '<span>' + storeMonogram(s) + '</span>';
       }
       function productThumbHtml(p, s) {
-        if (p?.imageUrl) return '<img src="' + esc(p.imageUrl) + '" alt="' + esc(p.title) + '"/>';
+        if (p?.imageUrl) return '<img src="' + esc(p.imageUrl) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"/>';
         const sec = resolveStoreSector(s || {});
         return '<div class="thumb-emblem">' + ico(sectorIconName(sec), 'ic-lg') + '</div>';
       }
@@ -863,13 +950,14 @@
       rebuild();
 
        const HERO_SLIDES = [
-        { src: 'burger-hero.png',      alt: 'Sıcak burger',      badge: 'Sıcak • Taze • Kapında' },
-        { src: 'manti-hero.png',       alt: 'Yoğurtlu mantı',    badge: 'Ev Yapımı • Sıcak' },
-        { src: 'durum-hero.png',       alt: 'Izgara dürüm',      badge: 'Közde • Çıtır Dürüm' },
-        { src: 'pizza-hero.png',       alt: 'Bol peynirli pizza', badge: 'Fırından Yeni Çıktı' },
-        { src: 'pizza-fire-hero.png',  alt: 'Ateşli taş fırın',  badge: 'Taş Fırından • Sıcak' },
-        { src: 'pizza-slice-hero.png', alt: 'Pepperoni dilim',   badge: 'Hızlı • Lezzetli' }
+        { src: 'burger-hero.webp',      alt: 'Sıcak burger',       badge: 'Sıcak • Taze • Kapında' },
+        { src: 'manti-hero.webp',       alt: 'Yoğurtlu mantı',     badge: 'Ev Yapımı • Sıcak' },
+        { src: 'durum-hero.webp',       alt: 'Izgara dürüm',       badge: 'Közde • Çıtır Dürüm' },
+        { src: 'pizza-hero.webp',       alt: 'Bol peynirli pizza', badge: 'Fırından Yeni Çıktı' },
+        { src: 'pizza-fire-hero.webp',  alt: 'Ateşli taş fırın',   badge: 'Taş Fırından • Sıcak' },
+        { src: 'pizza-slice-hero.webp', alt: 'Pepperoni dilim',    badge: 'Hızlı • Lezzetli' }
       ];
+
       function pickRandomHeroSlide() {
         if (HERO_SLIDES.length <= 1) return HERO_SLIDES[0];
         const prev = Number(localStorage.getItem('sm_last_hero_idx'));
@@ -922,7 +1010,28 @@
       const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
       let toastTimer;
       function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); }
-      function fileToDataUrl(file) { return new Promise(res => { const r = new FileReader(); r.onload = e => res(e.target.result); r.readAsDataURL(file); }); }
+      function fileToDataUrl(file) {
+        return new Promise(res => {
+          const img = new Image(), url = URL.createObjectURL(file);
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const maxDim = 1024;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const r = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * r); h = Math.round(h * r);
+            }
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            res(c.toDataURL('image/webp', 0.80));
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            const r = new FileReader(); r.onload = e => res(e.target.result); r.readAsDataURL(file);
+          };
+          img.src = url;
+        });
+      }
 
       function addToCart(pid, opts, weight, delta) {
         const p = PRODUCT_BY_ID[pid];
@@ -1118,7 +1227,7 @@
       }
 
       Object.assign(state, {
-        loading: true,
+        loading: false,
         favStores: loadJSON(K.FAVS + '_s', []),
         favProds:  loadJSON(K.FAVS + '_p', []),
         recentStores: loadJSON(K.RECENT_STORES, []),
@@ -1523,14 +1632,17 @@
         rebuild();
       }
 
-      async function syncSupabase() {
-        if (!sb || !navigator.onLine) { state.loading = false; reloadFromLocal(); renderView(false); return; }
+      async function syncSupabase(force) {
+        if (!navigator.onLine) { state.loading = false; reloadFromLocal(); renderView(false); return; }
+        if (!force && lastSyncAt && (Date.now() - lastSyncAt) < 45000) return;
+        const client = await ensureSupabase();
+        if (!client) { state.loading = false; return; }
+        lastSyncAt = Date.now();
         try {
-          const [sR, pR, cR, rR, bR] = await Promise.all([
-            sb.from('stores').select('*'), sb.from('products').select('*'),
-            sb.from('coupons').select('*').eq('active', true),
-            sb.from('reviews').select('*').order('created_at', { ascending:false }),
-            sb.from('store_blacklist').select('*')
+          const [sR, pR, cR] = await Promise.all([
+            client.from('stores').select('*'),
+            client.from('products').select('*'),
+            client.from('coupons').select('*').eq('active', true)
           ]);
           const localStores = Object.fromEntries(loadJSON(K.STORES, DEFAULT_STORES).map(x => [x.id, x]));
           if (sR.data?.length) {
@@ -1579,41 +1691,39 @@
             COUPONS = cR.data.map(r => ({ id:r.id, storeId:r.store_id, code:r.code, percent:Number(r.percent||0), minOrder:Number(r.min_order||0), customerPhone:r.customer_phone||'', maxUses:Number(r.max_uses||100), usedCount:Number(r.used_count||0), rewardType:r.reward_type||'percent', giftText:r.gift_text||'', expiresAt:r.expires_at||'', active:r.active }));
             saveJSON(K.COUPONS, COUPONS);
           }
-          if (rR.data) {
-            REVIEWS = rR.data.map(r => ({ id:r.id, storeId:r.store_id, customerName:r.customer_name, rating:r.rating, comment:r.comment, reply:r.reply||'' }));
-            saveJSON(K.REVIEWS, REVIEWS);
-          }
-          if (bR.data) BLACKLIST = bR.data.map(r => ({ storeId:r.store_id, phone:r.phone }));
+          state.liveConnected = true;
+          state.loading = false;
+          rebuild(); renderBottomNav(); renderView(false);
+
+          // İkincil verileri (yorumlar, kara liste, siparişler) ekran çizildikten sonra arka planda çek
+          const secondary = [
+            client.from('reviews').select('*').order('created_at', { ascending:false }).limit(80),
+            client.from('store_blacklist').select('*')
+          ];
           if (state.myOrderCodes.length) {
-            const oR = await sb.from('orders').select('*').in('code', state.myOrderCodes).order('created_at', { ascending:false });
-            if (oR.data) {
+            secondary.push(client.from('orders').select('*').in('code', state.myOrderCodes).order('created_at', { ascending:false }));
+          }
+          Promise.all(secondary).then(([rR, bR, oR]) => {
+            if (rR?.data) {
+              REVIEWS = rR.data.map(r => ({ id:r.id, storeId:r.store_id, customerName:r.customer_name, rating:r.rating, comment:r.comment, reply:r.reply||'' }));
+              saveJSON(K.REVIEWS, REVIEWS);
+            }
+            if (bR?.data) BLACKLIST = bR.data.map(r => ({ storeId:r.store_id, phone:r.phone }));
+            if (oR?.data) {
               const byCode = Object.fromEntries(ALL_ORDERS.map(o => [o.code, o]));
               oR.data.forEach(r => {
                 byCode[r.code] = { code:r.code, storeId:r.store_id, storeName:r.store_name, status:r.status, createdAt:new Date(r.created_at).getTime(), customerName:r.customer_name, customerPhone:r.customer_phone, address:r.address, deliveryPin:r.delivery_pin||'', deliveryPhoto:r.delivery_photo||'', courierLat:r.courier_lat, courierLng:r.courier_lng, cancelReason:r.cancel_reason||'', rated:!!r.rated, items:r.items||[], total:Number(r.total), count:Number(r.count) };
               });
               ALL_ORDERS = Object.values(byCode).sort((a,b) => b.createdAt - a.createdAt);
               saveJSON(K.ORDERS, ALL_ORDERS);
+              if (state.view === 'account' || state.view === 'orders') renderView(false);
+              renderAccountRail();
             }
-          }
+          }).catch(() => {});
           if (state.groupCode) {
-            const gR = await sb.from('group_carts').select('*').eq('code', state.groupCode).single();
-            if (gR.data) state.groupCart = gR.data;
+            client.from('group_carts').select('*').eq('code', state.groupCode).single().then(gR => { if (gR.data) state.groupCart = gR.data; }).catch(() => {});
           }
-          state.liveConnected = true;
-          state.loading = false;
-          rebuild(); renderBottomNav(); renderView(false);
         } catch { state.loading = false; renderView(false); }
-      }
-
-      // Live Supabase Realtime listener (instant stock-out, store close/break, order status update!)
-      if (sb) {
-        try {
-          sb.channel('sm_storefront_live')
-            .on('postgres_changes', { event:'*', schema:'public', table:'stores' }, () => syncSupabase())
-            .on('postgres_changes', { event:'*', schema:'public', table:'products' }, () => syncSupabase())
-            .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, () => { if (state.myOrderCodes.length) syncSupabase(); })
-            .subscribe();
-        } catch {}
       }
       // Same-browser live sync with dukan-v30.html & restoran-pos.html
       if (syncBc) syncBc.onmessage = () => { reloadFromLocal(); renderBottomNav(); renderView(false); };
@@ -1739,7 +1849,7 @@
               '<div class="hero-actions">' +
                 '<button type="button" class="hero-btn" data-go-stores="true">' + ico('store','ic-sm') + ' Keşfet</button>' +
                 '<button type="button" class="hero-btn ghost" id="openToolsBtn2">' + ico('grid','ic-sm') + ' Araçlar & Listeler</button>' +
-              '</div><div class="hero-art" aria-hidden="true"><div class="hero-backdrop"></div><img src="' + esc(ACTIVE_HERO_SLIDE.src) + '" alt="' + esc(ACTIVE_HERO_SLIDE.alt) + '" data-fallback="burger-hero.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback}" /><div class="hero-art-badge">' + esc(ACTIVE_HERO_SLIDE.badge) + '</div></div></div>' : '') +
+              '</div><div class="hero-art" aria-hidden="true"><div class="hero-backdrop"></div><img src="' + esc(ACTIVE_HERO_SLIDE.src) + '" alt="' + esc(ACTIVE_HERO_SLIDE.alt) + '" decoding="async" fetchpriority="high" data-fallback="burger-hero.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;var b=this.nextElementSibling;if(b)b.textContent=\'Sıcak • Taze • Kapında\'}" /><div class="hero-art-badge">' + esc(ACTIVE_HERO_SLIDE.badge) + '</div></div></div>' : '') +
           renderSectorRail() +
           (subCats.length ? '<div class="chips">' + subCats.map(sc => '<button type="button" class="chip' + ((state.sectorSubCat==='all'&&sc==='Tümü')||state.sectorSubCat===sc?' active':'') + '" data-subcat="' + esc(sc==='Tümü'?'all':sc) + '">' + esc(sc) + '</button>').join('') + '</div>' : '') +
           (state.sector === 'hardware' || state.sector === 'florist' ?
@@ -2280,11 +2390,13 @@
         r.start();
       });
 
+      let searchDebounce = null;
       $('searchInput').addEventListener('input', e => {
         const v = e.target.value;
         $('searchClearBtn').classList.toggle('visible', v.trim().length > 0);
         state.searchQuery = v;
-        renderSearchDropdown();
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(renderSearchDropdown, 120);
       });
       $('searchClearBtn').addEventListener('click', () => {
         $('searchInput').value = '';
@@ -2797,8 +2909,8 @@ function renderSavedAddrList() {
       updateLocationUi();
       renderBottomNav();
       renderView(true);
-      detectGpsLocation(true);
-      syncSupabase().then(() => {
+      setTimeout(() => { if (!IS_LOW_DATA) detectGpsLocation(true); }, 1800);
+      syncSupabase(true).then(() => {
         if (DEEP_PROD_ID && PRODUCT_BY_ID[DEEP_PROD_ID]) {
           state.activeProdId = DEEP_PROD_ID; state.selOpts = []; state.selWeight = 1;
           renderProductSheet(DEEP_PROD_ID); $('productSheet').classList.add('open');

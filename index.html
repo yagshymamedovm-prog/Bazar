@@ -704,6 +704,102 @@
       .sec-arrow-btn{border-radius:16px}
       .store-card{border-radius:22px}
     }
+ /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
+    .acc-hero{
+      background:
+        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
+        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
+      border:1px solid rgba(186,230,253,.24);
+      box-shadow:0 16px 38px rgba(11,19,43,.22)
+    }
+
+    /* Siyah Aktif Kart Rengi Yerine Canlı Mercan-Turuncu + Gerçek Kategori Fotoğrafları */
+    .sector-card{background:var(--card);border:1.5px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:rgba(255,69,34,.35)}
+    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
+      background:linear-gradient(135deg,#ff4522 0%,#ff7a1a 100%);
+      color:#fff;border-color:transparent;
+      box-shadow:0 10px 24px rgba(255,69,34,.28)
+    }
+    .sec-ic-box{width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sec-ic-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
+    .sector-card:hover .sec-ic-box img{transform:scale(1.07)}
+    .sector-card.active .sec-ic-box{background:#fff;box-shadow:0 4px 12px rgba(124,25,10,.22)}
+    .sector-card.active .sec-cnt{color:rgba(255,255,255,.9)}
+
+    .dept-tile{padding:8px 6px 10px;gap:6px;overflow:hidden}
+    .dept-icon{width:100%;height:74px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center}
+    .dept-icon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
+    .dept-tile:hover .dept-icon img{transform:scale(1.05)}
+
+    /* Alt Cam Şeridi Biraz Aşağı Çek + Üst Konum Hapını Mobilde Küçült */
+    @media(max-width:1099px){
+      .app-main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+      .bottom-nav{
+        bottom:max(4px,calc(env(safe-area-inset-bottom) - 20px));
+        height:58px;padding:4px
+      }
+      .float-cart{bottom:calc(72px + max(0px,calc(env(safe-area-inset-bottom) - 20px)))}
+    }
+    @media(max-width:767px){
+      .addr-pill{max-width:128px;padding:5px 8px;font-size:11px;gap:4px;border-radius:10px}
+      .sector-card{padding:8px 4px;border-radius:18px;gap:5px}
+      .sec-ic-box{width:46px;height:46px;border-radius:13px}
+      .dept-icon{height:64px;border-radius:11px}
+    }
+    @media(max-width:375px){
+      .addr-pill{max-width:108px;font-size:10.5px}
+      .sec-ic-box{width:40px;height:40px;border-radius:11px}
+      .dept-icon{height:56px}
+    }
+    /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
+    .acc-hero{
+      background:
+        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
+        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
+      border:1px solid rgba(186,230,253,.24);
+      box-shadow:0 16px 38px rgba(11,19,43,.22)
+    }
+
+    /* Siyah Aktif Kart Rengi Yerine Canlı Mercan-Turuncu + Gerçek Kategori Fotoğrafları */
+    .sector-card{background:var(--card);border:1.5px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:rgba(255,69,34,.35)}
+    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
+      background:linear-gradient(135deg,#ff4522 0%,#ff7a1a 100%);
+      color:#fff;border-color:transparent;
+      box-shadow:0 10px 24px rgba(255,69,34,.28)
+    }
+    .sec-ic-box{width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sec-ic-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
+    .sector-card:hover .sec-ic-box img{transform:scale(1.07)}
+    .sector-card.active .sec-ic-box{background:#fff;box-shadow:0 4px 12px rgba(124,25,10,.22)}
+    .sector-card.active .sec-cnt{color:rgba(255,255,255,.9)}
+
+    .dept-tile{padding:8px 6px 10px;gap:6px;overflow:hidden}
+    .dept-icon{width:100%;height:74px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center}
+    .dept-icon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
+    .dept-tile:hover .dept-icon img{transform:scale(1.05)}
+
+    /* Alt Cam Şeridi Biraz Aşağı Çek + Üst Konum Hapını Mobilde Küçült */
+    @media(max-width:1099px){
+      .app-main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+      .bottom-nav{
+        bottom:max(4px,calc(env(safe-area-inset-bottom) - 20px));
+        height:58px;padding:4px
+      }
+      .float-cart{bottom:calc(72px + max(0px,calc(env(safe-area-inset-bottom) - 20px)))}
+    }
+    @media(max-width:767px){
+      .addr-pill{max-width:128px;padding:5px 8px;font-size:11px;gap:4px;border-radius:10px}
+      .sector-card{padding:8px 4px;border-radius:18px;gap:5px}
+      .sec-ic-box{width:46px;height:46px;border-radius:13px}
+      .dept-icon{height:64px;border-radius:11px}
+    }
+    @media(max-width:375px){
+      .addr-pill{max-width:108px;font-size:10.5px}
+      .sec-ic-box{width:40px;height:40px;border-radius:11px}
+      .dept-icon{height:56px}
+    }
   </style>
 </head>
 <body>
@@ -1094,14 +1190,13 @@
         return '<div class="thumb-emblem">' + ico(sectorIconName(sec), 'ic-lg') + '</div>';
       }
 
-      // Primary 4 Core Sectors + "Diğer" (ALL store types EXCEPT textiles/clothing!)
       const SECTORS = [
-        { id:'all',        label:'Tümü',    ic:'grid' },
-        { id:'restaurant', label:'Yemek',   ic:'utensils' },
-        { id:'market',     label:'Market',  ic:'bag' },
-        { id:'hardware',   label:'Nalbur',  ic:'wrench' },
-        { id:'florist',    label:'Çiçekçi', ic:'flower' },
-        { id:'other',      label:'Diğer',   ic:'store' }
+        { id:'all',        label:'Tümü',    ic:'grid',     img:'dept-azyk.webp' },
+        { id:'restaurant', label:'Yemek',   ic:'utensils', img:'dept-tagamlar.webp' },
+        { id:'market',     label:'Market',  ic:'bag',      img:'dept-azyk.webp' },
+        { id:'hardware',   label:'Nalbur',  ic:'wrench',   img:'dept-hojalyk.webp' },
+        { id:'florist',    label:'Çiçekçi', ic:'flower',   img:'dept-sowgat.webp' },
+        { id:'other',      label:'Diğer',   ic:'store',    img:'dept-kansel.webp' }
       ];
 
       // Textile exclusion filter
@@ -1124,18 +1219,18 @@
       }
 
       const DEPTS = [
-        { id:'tagamlar',    name:'Yemekler',      ic:'utensils', sec:'restaurant' },
-        { id:'corek',       name:'Fırın & Tatlı', ic:'bakery',   sec:'restaurant' },
-        { id:'azyk',        name:'Market',        ic:'bag',      sec:'market' },
-        { id:'gokbakja',    name:'Manav & Et',    ic:'leaf',     sec:'market' },
-        { id:'suw',         name:'Su & İçecek',   ic:'drop',     sec:'market' },
-        { id:'hojalyk',     name:'Nalbur & Yapı', ic:'wrench',   sec:'hardware' },
-        { id:'sowgat',      name:'Çiçekçi',       ic:'flower',   sec:'florist' },
-        { id:'elektronika', name:'Elektronik',    ic:'cpu',      sec:'hardware' },
-        { id:'zoo',         name:'Petshop',       ic:'paw',      sec:'other' },
-        { id:'kansel',      name:'Kırtasiye',     ic:'pen',      sec:'other' },
-        { id:'kosmetika',   name:'Kozmetik',      ic:'sparkle',  sec:'other' },
-        { id:'arassalayys', name:'Temizlik',      ic:'clean',    sec:'other' }
+        { id:'tagamlar',    name:'Yemekler',      ic:'utensils', sec:'restaurant', img:'dept-tagamlar.webp' },
+        { id:'corek',       name:'Fırın & Tatlı', ic:'bakery',   sec:'restaurant', img:'dept-corek.webp' },
+        { id:'azyk',        name:'Market',        ic:'bag',      sec:'market',     img:'dept-azyk.webp' },
+        { id:'gokbakja',    name:'Manav & Et',    ic:'leaf',     sec:'market',     img:'dept-gokbakja.webp' },
+        { id:'suw',         name:'Su & İçecek',   ic:'drop',     sec:'market',     img:'dept-suw.webp' },
+        { id:'hojalyk',     name:'Nalbur & Yapı', ic:'wrench',   sec:'hardware',   img:'dept-hojalyk.webp' },
+        { id:'sowgat',      name:'Çiçekçi',       ic:'flower',   sec:'florist',    img:'dept-sowgat.webp' },
+        { id:'elektronika', name:'Elektronik',    ic:'cpu',      sec:'hardware',   img:'dept-elektronika.webp' },
+        { id:'zoo',         name:'Petshop',       ic:'paw',      sec:'other',      img:'dept-zoo.webp' },
+        { id:'kansel',      name:'Kırtasiye',     ic:'pen',      sec:'other',      img:'dept-kansel.webp' },
+        { id:'kosmetika',   name:'Kozmetik',      ic:'sparkle',  sec:'other',      img:'dept-kosmetika.webp' },
+        { id:'arassalayys', name:'Temizlik',      ic:'clean',    sec:'other',      img:'dept-arassalayys.webp' }
       ];
 
       const DEFAULT_STORES = [
@@ -1364,8 +1459,11 @@
         const page2Ids = ['all', 'florist', 'other', 'restaurant'];
         return '<div class="sector-rail">' + SECTORS.map((sec, idx) => {
           const hideOnMob = page2 ? !page2Ids.includes(sec.id) : idx >= 4;
+          const mediaHtml = sec.img
+            ? '<img src="' + esc(sec.img) + '" alt="' + esc(sec.label) + '" loading="eager" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\'" /><span style="display:none;">' + ico(sec.ic) + '</span>'
+            : ico(sec.ic);
           return '<button type="button" class="sector-card sec-' + sec.id + (state.sector===sec.id?' active':'') + (hideOnMob?' mob-hide':'') + '" data-sector="' + sec.id + '">' +
-            '<span class="sec-ic-box">' + ico(sec.ic) + '</span>' +
+            '<span class="sec-ic-box">' + mediaHtml + '</span>' +
             '<span class="sec-lbl">' + sec.label + '</span>' +
             '<span class="sec-cnt">' + (counts[sec.id]||0) + ' yer</span>' +
           '</button>';
@@ -2548,7 +2646,7 @@
               '</div>' +
               (state.sector === 'all' ?
                 '<div class="section-head" style="margin-top:4px;"><h2 class="section-title">Tüm Kategoriler</h2></div>' +
-                '<div class="dept-grid">' + DEPTS.map(d => '<button type="button" class="dept-tile" data-open-dept="' + d.id + '"><span class="dept-icon">' + ico(d.ic) + '</span><span class="dept-lbl">' + esc(d.name) + '</span></button>').join('') + '</div>'
+                '<div class="dept-grid">' + DEPTS.map(d => '<button type="button" class="dept-tile" data-open-dept="' + d.id + '"><span class="dept-icon">' + (d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\'" /><span style="display:none;">' + ico(d.ic) + '</span>' : ico(d.ic)) + '</span><span class="dept-lbl">' + esc(d.name) + '</span></button>').join('') + '</div>'
               : '') +
               (state.sector === 'hardware' ?
                 '<button type="button" class="tool-row" id="openPaintCalcBtn" style="margin-bottom:12px;"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('calc') + '</span><span><b style="display:block;font-size:13px;">Nalbur Boya ve Malzeme Hesaplayıcı</b><small style="color:var(--sub);">Oda m² ölçüsüne göre gereken boya, rulo ve bandı hesaplayın</small></span></span>' + ico('plus','ic-sm') + '</button>'

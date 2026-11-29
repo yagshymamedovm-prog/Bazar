@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#e63917" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="description" content="Sarga — Yemek, Market, Nalbur, Çiçekçi ve şehrin tüm dükkanları tek tıkla kapınızda." />
   <meta property="og:title" content="Sarga — Şehrin Tüm Dükkanları Tek Tıkla" />
@@ -18,35 +18,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{
-      --bg:#f5f7fb;--card:#ffffff;--soft:#eef2f7;--soft2:#e2e8f0;
-      --dark:#0f172a;--ink:#0f172a;--ink2:#334155;--sub:#64748b;--muted:#94a3b8;
-      --border:rgba(15,23,42,.08);--border-hi:rgba(15,23,42,.16);
-      --accent:#059669;--accent2:#047857;--accent-soft:rgba(5,150,105,.10);
-      --warm:#ea580c;--warm-soft:rgba(234,88,12,.10);
-      --rose:#e11d48;--rose-soft:rgba(225,29,72,.10);
-      --indigo:#4f46e5;--indigo-soft:rgba(79,70,229,.10);
+      --bg:#faf6f0;--card:#ffffff;--soft:#f3ece3;--soft2:#e5dacb;
+      --dark:#1c1412;--ink:#1c1412;--ink2:#453630;--sub:#76645c;--muted:#a08f86;
+      --border:rgba(42,24,16,.09);--border-hi:rgba(42,24,16,.18);
+      --accent:#dc2f16;--accent2:#b5210c;--accent-soft:rgba(220,47,22,.10);
+      --teal:#0f766e;--teal-hi:#14b8a6;--teal-soft:rgba(15,118,110,.11);
+      --gold:#d97706;--gold-soft:rgba(217,119,6,.14);
+      --fresh:#15803d;--fresh-soft:rgba(22,163,74,.11);
+      --warm:#f59e0b;--warm-soft:rgba(245,158,11,.15);
+      --rose:#e11d48;--rose-soft:rgba(225,29,72,.11);
+      --indigo:#6d28d9;--indigo-soft:rgba(109,40,217,.11);
       --danger:#dc2626;--danger-soft:#fef2f2;
-      --amber:#b45309;--amber-soft:#fffbeb;
+      --amber:#b45309;--amber-soft:#fef3c7;
       --blue:#2563eb;--blue-soft:#eff6ff;
-      --grad:linear-gradient(135deg,#059669 0%,#0d9488 58%,#0284c7 100%);
-      --grad-warm:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);
+      --grad:linear-gradient(135deg,#c81e1e 0%,#ea580c 58%,#f59e0b 100%);
+      --grad-teal:linear-gradient(135deg,#0f766e 0%,#0d9488 55%,#14b8a6 100%);
+      --grad-warm:linear-gradient(135deg,#fbbf24 0%,#ea580c 100%);
       --r:20px;--r-sm:13px;--nav-h:66px;
-      --sh:0 2px 8px rgba(15,23,42,.04),0 10px 26px rgba(15,23,42,.045);
-      --sh-lg:0 18px 44px rgba(15,23,42,.14)
+      --sh:0 2px 10px rgba(42,24,16,.05),0 10px 26px rgba(42,24,16,.06);
+      --sh-lg:0 18px 44px rgba(42,24,16,.16)
     }
     body.dark{
-      --bg:#0b1120;--card:#131c2e;--soft:#1b273d;--soft2:#263552;
-      --dark:#f8fafc;--ink:#f8fafc;--ink2:#cbd5e1;--sub:#94a3b8;--muted:#64748b;
-      --border:rgba(255,255,255,.09);--border-hi:rgba(255,255,255,.18);
-      --accent:#10b981;--accent2:#34d399;--accent-soft:rgba(16,185,129,.16);
-      --warm:#fb923c;--warm-soft:rgba(251,146,60,.16);
+      --bg:#120f0e;--card:#1c1715;--soft:#27201d;--soft2:#372d28;
+      --dark:#fff8f1;--ink:#fff8f1;--ink2:#dfd3cb;--sub:#a99990;--muted:#786961;
+      --border:rgba(255,238,224,.09);--border-hi:rgba(255,238,224,.19);
+      --accent:#ff5733;--accent2:#ff7854;--accent-soft:rgba(255,87,51,.17);
+      --teal:#2dd4bf;--teal-hi:#5eead4;--teal-soft:rgba(45,212,191,.16);
+      --gold:#fbbf24;--gold-soft:rgba(251,191,36,.18);
+      --fresh:#4ade80;--fresh-soft:rgba(74,222,128,.16);
+      --warm:#fbbf24;--warm-soft:rgba(251,191,36,.18);
       --rose:#fb7185;--rose-soft:rgba(251,113,133,.16);
-      --indigo:#818cf8;--indigo-soft:rgba(129,140,248,.16);
-      --danger:#f87171;--danger-soft:rgba(239,68,68,.18);
-      --amber:#fbbf24;--amber-soft:rgba(245,158,11,.18);
+      --indigo:#a78bfa;--indigo-soft:rgba(167,139,250,.16);
+      --danger:#f87171;--danger-soft:rgba(239,68,68,.20);
+      --amber:#fcd34d;--amber-soft:rgba(245,158,11,.20);
       --blue:#60a5fa;--blue-soft:rgba(59,130,246,.18);
-      --sh:0 4px 20px rgba(0,0,0,.32);
-      --sh-lg:0 22px 54px rgba(0,0,0,.55)
+      --sh:0 4px 20px rgba(0,0,0,.38);
+      --sh-lg:0 22px 54px rgba(0,0,0,.62)
     }
 
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -106,12 +113,20 @@
     .top-bar.compact .search-wrap{max-height:0;opacity:0;overflow:hidden;margin-top:-10px;pointer-events:none}
     .search-box{position:relative;display:flex;align-items:center}
     .search-icon{position:absolute;left:14px;color:var(--sub);pointer-events:none;display:flex}
-    .search-input{width:100%;height:46px;padding:0 70px 0 42px;border-radius:14px;border:1px solid var(--border-hi);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:500;outline:none;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+    .search-input{width:100%;height:46px;padding:0 44px 0 42px;border-radius:14px;border:1px solid var(--border-hi);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:500;outline:none;box-shadow:0 2px 8px rgba(15,23,42,.03)}
     .search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-    .voice-btn{position:absolute;right:36px;border:none;background:none;color:var(--sub);cursor:pointer;padding:6px;display:flex;align-items:center}
+    .voice-btn{position:absolute;right:10px;border:none;background:none;color:var(--sub);cursor:pointer;padding:6px;display:flex;align-items:center}
     .voice-btn:hover{color:var(--accent)}
-    .search-clear{position:absolute;right:9px;width:24px;height:24px;border:none;background:var(--soft2);color:var(--ink);cursor:pointer;display:none;align-items:center;justify-content:center;border-radius:50%}
+    .search-box:has(.search-clear.visible) .voice-btn{display:none}
+    .search-clear{position:absolute;right:10px;width:24px;height:24px;border:none;background:var(--soft2);color:var(--ink);cursor:pointer;display:none;align-items:center;justify-content:center;border-radius:50%}
     .search-clear.visible{display:flex}
+    .sheet-head-row{display:flex;align-items:center;gap:10px}
+    .sheet-back-btn{border:1px solid var(--border);background:var(--soft);color:var(--ink);height:32px;padding:0 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+    .sheet-back-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .tools-quick-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:4px}
+    .tools-quick-btn{border:1px solid var(--border);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+    .tools-quick-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .sec-arrow-btn{display:none}
 
     .search-drop{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:55;background:var(--card);color:var(--ink);border:1px solid var(--border-hi);border-radius:16px;padding:12px;box-shadow:var(--sh-lg);max-height:70vh;overflow:auto}
     .search-drop.open{display:flex;flex-direction:column;gap:10px}
@@ -319,7 +334,7 @@
     .empty-box{background:var(--card);color:var(--sub);border:1px solid var(--border);border-radius:20px;padding:34px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
     .empty-box strong{color:var(--ink)}
     .empty-ic{width:50px;height:50px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
-    .track-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.track-seg{height:5px;border-radius:999px;background:var(--soft2)}.track-seg.done{background:var(--accent)}.track-seg.active{background:var(--warm)}
+    .track-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.track-seg{height:5px;border-radius:999px;background:var(--soft2)}.track-seg.done{background:var(--accent)}.track-seg.active{background:var(--warm)}
 
     /* Yüzen Sepet, Alt Menü ve Açılır Kartlar (Sheet) */
     .float-cart{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);width:calc(100% - 32px);max-width:488px;z-index:29;background:var(--grad);color:#fff;border:none;border-radius:16px;padding:13px 17px;display:none;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 30px rgba(5,150,105,.28);font-weight:700}
@@ -408,37 +423,40 @@
       .float-cart{bottom:calc(68px + env(safe-area-inset-bottom));width:calc(100% - 28px)}
     }
     @media(max-width:767px){
+      #themeBtn,#langBtn{display:none}
       .top-bar{padding:10px 14px;gap:8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
       .top-bar.compact{padding:7px 14px}
       .brand-logo{width:34px;height:34px;border-radius:11px}
       .brand-text{font-size:17px}
-      .addr-pill{max-width:142px;padding:6px 10px;font-size:11.5px;border-radius:11px}
+      .addr-pill{max-width:190px;padding:6px 11px;font-size:12px;border-radius:11px}
       .icon-pill{height:34px;min-width:34px;padding:0 8px;border-radius:11px}
-      .search-input{height:42px;padding:0 66px 0 38px;font-size:13px;border-radius:13px}
+      .search-input{height:42px;padding:0 42px 0 38px;font-size:13px;border-radius:13px}
       .search-icon{left:12px}
       .app-main{padding:12px 14px calc(76px + env(safe-area-inset-bottom))}
 
-      /* Kompakt Yatay Mobil Hero (Tek Ekranda Hero + Kategoriler + Dükkanlar) */
-      .hero{min-height:178px;padding:18px 16px;border-radius:22px;margin-bottom:14px}
-      .hero::before{width:260px;height:260px;right:-60px}
-      .hero::after{width:210px;height:210px;right:-35px}
+      .hero{min-height:164px;padding:18px 16px;border-radius:22px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:center}
+      .hero::before{width:250px;height:250px;right:-55px}
+      .hero::after{width:195px;height:195px;right:-30px}
       .hero-top{margin-bottom:8px}
       .hero-pill{padding:5px 10px;font-size:11px}
-      .hero h1{font-size:20px;line-height:1.14;max-width:62%;letter-spacing:-.03em}
-      .hero p{font-size:11.5px;line-height:1.4;max-width:58%;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .hero-actions{margin-top:12px;gap:7px}
-      .hero-btn{padding:8px 12px;font-size:11.5px;border-radius:11px}
-      .hero-art{position:absolute;right:-8px;top:auto;bottom:6px;transform:none;width:158px;height:142px;margin:0;padding:0}
-      .hero-backdrop{width:128px;height:128px;top:54%}
-      .hero-art::before{width:76%;height:18px;bottom:4px}
-      .hero-art img{transform:scale(1.02);filter:drop-shadow(0 10px 14px rgba(74,16,4,.32))}
+      .hero h1{font-size:21px;line-height:1.15;max-width:58%;letter-spacing:-.03em}
+      .hero p{display:none}
+      .hero-actions{margin-top:12px;gap:8px}
+      .hero-btn{padding:9px 16px;font-size:12.5px;border-radius:12px}
+      .hero-btn.ghost{display:none}
+      .hero-art{position:absolute;right:4px;top:50%;bottom:auto;transform:translateY(-50%);width:154px;height:148px;margin:0;padding:0}
+      .hero-backdrop{width:132px;height:132px;top:50%}
+      .hero-art::before{width:76%;height:18px;bottom:6px}
+      .hero-art img{transform:scale(1.04);filter:drop-shadow(0 10px 14px rgba(74,16,4,.32))}
       .hero-art-badge{display:none}
 
-      /* Ekrana 4-5 Kategori Sığan Kompakt Sektör Şeridi */
-      .sector-rail{gap:8px;padding:2px 2px 10px;margin-bottom:6px}
-      .sector-card{min-width:74px;padding:9px 8px;border-radius:15px;align-items:center;text-align:center;gap:5px}
+      .sector-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 36px;gap:7px;overflow:visible;padding:2px 0 10px;margin-bottom:6px}
+      .sector-card{min-width:0;width:100%;padding:9px 4px;border-radius:15px;align-items:center;text-align:center;gap:5px}
+      .sector-card.mob-hide{display:none}
+      .sec-arrow-btn{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card);color:var(--ink2);border-radius:14px;cursor:pointer;box-shadow:var(--sh);padding:0}
+      .sec-arrow-btn:hover,.sec-arrow-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
       .sec-ic-box{width:34px;height:34px;border-radius:10px}
-      .sec-lbl{font-size:11.5px}
+      .sec-lbl{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
       .sec-cnt{font-size:9.5px}
 
       .section-head{margin:14px 2px 10px}
@@ -450,16 +468,109 @@
       .product-thumb{height:106px}
     }
     @media(max-width:375px){
-      .addr-pill{max-width:116px;font-size:10.5px}
-      .hero h1{font-size:18.5px;max-width:64%}
-      .hero-art{width:136px;height:124px;right:-10px}
+      .addr-pill{max-width:155px;font-size:11px}
+      .hero h1{font-size:19px;max-width:60%}
+      .hero-art{width:136px;height:132px;right:0}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    /* ===== ÇOK TONLU ZENGİN ARAYÜZ + ŞEFFAF TÜRKMEN GÖL DESENİ ===== */
+    body{background-image:radial-gradient(ellipse at 6% 0%,rgba(220,47,22,.08),transparent 36%),radial-gradient(ellipse at 94% 6%,rgba(15,118,110,.09),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(245,158,11,.07),transparent 42%)}
+    body.dark{background-image:radial-gradient(ellipse at 6% 0%,rgba(220,47,22,.12),transparent 36%),radial-gradient(ellipse at 94% 6%,rgba(20,184,166,.10),transparent 38%)}
+    .top-bar{background:rgba(250,246,240,.90);border-bottom:1px solid rgba(15,118,110,.12)}
+    body.dark .top-bar{background:rgba(18,15,14,.90);border-bottom:1px solid rgba(45,212,191,.14)}
+    .addr-pill{border-color:rgba(15,118,110,.22)}
+    .addr-pill svg{color:var(--teal)}
+    .addr-pill:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+    /* ===== 70° EĞİK TÜRKMEN SAÇAK + GÖL DESENLİ HERO ===== */
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden;
+      background:
+        radial-gradient(circle at 78% 52%,rgba(254,226,120,.56) 0%,rgba(245,158,11,.22) 34%,transparent 64%),
+        radial-gradient(circle at 10% 94%,rgba(15,118,110,.45) 0%,transparent 48%),
+        linear-gradient(122deg,#4c0b14 0%,#981b1b 34%,#dc3812 68%,#f59e0b 100%);
+      border:1px solid rgba(254,240,138,.28);
+      box-shadow:0 24px 56px rgba(120,22,16,.34),inset 0 1px 0 rgba(255,245,205,.35)
+    }
+    /* 70° Eğik Şeffaf Saçak Dokuması (Çizgili Kumaş + Zikzak Keşde + Noktalı Dikiş + Göl) */
+    .hero::before{
+      content:"";position:absolute;z-index:0;left:50%;top:50%;right:auto;bottom:auto;
+      width:220%;height:460%;border-radius:0;border:none;
+      transform:translate(-50%,-50%) rotate(70deg);
+      background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22150%22%20viewBox=%220%200%20160%20150%22%3E%3Cg%20fill=%22none%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%3Crect%20x=%220%22%20y=%224%22%20width=%22160%22%20height=%229%22%20fill=%22%23450a0a%22%20fill-opacity=%220.16%22/%3E%3Cline%20x1=%220%22%20y1=%224%22%20x2=%22160%22%20y2=%224%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cline%20x1=%220%22%20y1=%228.5%22%20x2=%22160%22%20y2=%228.5%22%20stroke=%22%23fde68a%22%20stroke-width=%221.15%22%20stroke-opacity=%220.34%22%20stroke-dasharray=%223%205%22/%3E%3Cline%20x1=%220%22%20y1=%2213%22%20x2=%22160%22%20y2=%2213%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%220,21%208,16%2016,21%2024,16%2032,21%2040,16%2048,21%2056,16%2064,21%2072,16%2080,21%2088,16%2096,21%20104,16%20112,21%20120,16%20128,21%20136,16%20144,21%20152,16%20160,21%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.32%22/%3E%3Cline%20x1=%220%22%20y1=%2228%22%20x2=%22160%22%20y2=%2228%22%20stroke=%22%231c1917%22%20stroke-width=%221.8%22%20stroke-opacity=%220.14%22/%3E%3Cline%20x1=%220%22%20y1=%2231.5%22%20x2=%22160%22%20y2=%2231.5%22%20stroke=%22%23fef3c7%22%20stroke-width=%220.75%22%20stroke-opacity=%220.22%22/%3E%3Cpolygon%20points=%2280,41%2088,48%2096,48%2096,55%20104,55%20104,62%20112,62%20112,69%20120,75%20112,81%20112,88%20104,88%20104,95%2096,95%2096,102%2088,102%2080,109%2072,102%2064,102%2064,95%2056,95%2056,88%2048,88%2048,81%2040,75%2048,69%2048,62%2056,62%2056,55%2064,55%2064,48%2072,48%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.25%22%20stroke-opacity=%220.38%22/%3E%3Cpolygon%20points=%2280,53%20102,75%2080,97%2058,75%22%20stroke=%22%23fde68a%22%20stroke-width=%221.05%22%20stroke-opacity=%220.28%22/%3E%3Cpolygon%20points=%2280,62%2093,75%2080,88%2067,75%22%20fill=%22%23fde68a%22%20fill-opacity=%220.14%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.38%22/%3E%3Cpolygon%20points=%2280,69%2086,75%2080,81%2074,75%22%20fill=%22%23fff7d6%22%20fill-opacity=%220.24%22/%3E%3Cpolyline%20points=%220,61%2014,75%200,89%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.1%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%22160,61%20146,75%20160,89%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.1%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%220,68%207,75%200,82%22%20stroke=%22%23fde68a%22%20stroke-width=%220.95%22%20stroke-opacity=%220.26%22/%3E%3Cpolyline%20points=%22160,68%20153,75%20160,82%22%20stroke=%22%23fde68a%22%20stroke-width=%220.95%22%20stroke-opacity=%220.26%22/%3E%3Cline%20x1=%220%22%20y1=%22118.5%22%20x2=%22160%22%20y2=%22118.5%22%20stroke=%22%23fef3c7%22%20stroke-width=%220.75%22%20stroke-opacity=%220.22%22/%3E%3Cline%20x1=%220%22%20y1=%22122%22%20x2=%22160%22%20y2=%22122%22%20stroke=%22%231c1917%22%20stroke-width=%221.8%22%20stroke-opacity=%220.14%22/%3E%3Cpolyline%20points=%220,129%208,134%2016,129%2024,134%2032,129%2040,134%2048,129%2056,134%2064,129%2072,134%2080,129%2088,134%2096,129%20104,134%20112,129%20120,134%20128,129%20136,134%20144,129%20152,134%20160,129%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.32%22/%3E%3Crect%20x=%220%22%20y=%22137%22%20width=%22160%22%20height=%229%22%20fill=%22%23450a0a%22%20fill-opacity=%220.16%22/%3E%3Cline%20x1=%220%22%20y1=%22137%22%20x2=%22160%22%20y2=%22137%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cline%20x1=%220%22%20y1=%22141.5%22%20x2=%22160%22%20y2=%22141.5%22%20stroke=%22%23fde68a%22%20stroke-width=%221.15%22%20stroke-opacity=%220.34%22%20stroke-dasharray=%223%205%22/%3E%3Cline%20x1=%220%22%20y1=%22146%22%20x2=%22160%22%20y2=%22146%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3C/g%3E%3C/svg%3E") repeat center/160px 150px;
+      opacity:.88;pointer-events:none;
+      -webkit-mask-image:radial-gradient(ellipse at 65% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.35) 100%);
+      mask-image:radial-gradient(ellipse at 65% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.35) 100%)
+    }
+    /* Yemek Görselinin Arkasından 70° Eğik Geçen Saçak Şeridi Vurgusu */
+    .hero::after{
+      content:"";position:absolute;z-index:1;left:auto;right:18%;top:-40%;bottom:auto;
+      width:54px;height:210%;border-radius:0;
+      transform:rotate(70deg);
+      background:linear-gradient(90deg,transparent 0%,rgba(254,243,199,.12) 18%,rgba(127,29,29,.22) 50%,rgba(254,243,199,.12) 82%,transparent 100%);
+      border-left:1px dashed rgba(254,240,138,.28);
+      border-right:1px dashed rgba(254,240,138,.28);
+      pointer-events:none
+    }
+    .hero-pill{background:rgba(255,252,245,.96);color:#6b1019;border:1.5px solid rgba(254,240,138,.9)}
+    .hero h1 span{background:linear-gradient(90deg,#fef08a 0%,#fde047 50%,#fff7d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-btn{background:#fffdf8;color:#9e1918;box-shadow:0 10px 24px rgba(72,10,12,.30)}
+    .hero-btn:hover{background:#fef3c7;color:#7f1d1d}
+    .hero-btn.ghost{background:rgba(15,118,110,.36);color:#fff;border:1.5px solid rgba(254,240,138,.48);backdrop-filter:blur(8px)}
+    .hero-btn.ghost:hover{background:rgba(15,118,110,.54)}
+    .hero-art-badge{background:rgba(24,14,12,.86);color:#fde68a;border:1.5px solid rgba(253,230,138,.55)}
+
+    /* Çok Renkli Denge: Sol Menü, Hesabım ve Sekmeler Zümrüt-Turkuaz; Satın Alma & Fırsatlar Kırmızı-Altın */
+    .nav-btn.active{color:var(--teal)}
+    @media(min-width:1100px){
+      .nav-btn.active{background:var(--teal-soft);color:var(--teal)}
+      .nav-btn.active .nav-icon-wrap{background:var(--grad-teal);color:#fff}
+      .ar-ava{background:var(--grad-teal)}
+      .ar-item:hover,.ar-item.active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+      .ar-pill{color:var(--teal)}
+      .ar-open-btn{background:var(--grad-teal)}
+    }
+    .acc-hero{background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22110%22%20viewBox=%220%200%20160%20110%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23fef3c7%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%3Cpolygon%20points=%2280,11%20114,21%20136,41%20136,69%20114,89%2080,99%2046,89%2024,69%2024,41%2046,21%22%20stroke-width=%221.25%22%20stroke-opacity=%220.22%22/%3E%3Cpolygon%20points=%2280,19%20108,27%20126,44%20126,66%20108,83%2080,91%2052,83%2034,66%2034,44%2052,27%22%20stroke-width=%220.9%22%20stroke-opacity=%220.15%22/%3E%3Cpath%20d=%22M24,55%20H136%20M80,11%20V99%22%20stroke-width=%221%22%20stroke-opacity=%220.18%22/%3E%3Cpolygon%20points=%2280,41%2096,55%2080,69%2064,55%22%20stroke-width=%221.15%22%20stroke-opacity=%220.24%22/%3E%3C/g%3E%3C/svg%3E") repeat center/150px 104px,linear-gradient(135deg,#132a28 0%,#0f766e 56%,#b45309 100%)}
+
+    /* Her Kategori Kartı Kendi Mücevher Rengiyle Öne Çıkar */
     .sector-card{border:1.5px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-    .sector-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,23,42,.09);border-color:var(--accent)}
-    .sector-card.active{background:linear-gradient(135deg,#059669,#0d9488);box-shadow:0 12px 26px rgba(5,150,105,.28)}
-    .store-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(15,23,42,.13)}
+    .sector-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(42,24,16,.11)}
+    .sec-all.active{background:linear-gradient(135deg,#0f766e,#14b8a6);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(15,118,110,.30)}
+    .sec-restaurant .sec-ic-box{background:rgba(220,47,22,.13);color:#dc2f16}
+    .sec-restaurant:hover{border-color:#dc2f16}
+    .sec-restaurant.active{background:linear-gradient(135deg,#b91c1c,#f97316);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(220,47,22,.32)}
+    .sec-market .sec-ic-box{background:rgba(15,118,110,.13);color:#0f766e}
+    .sec-market:hover{border-color:#0f766e}
+    .sec-market.active{background:linear-gradient(135deg,#047857,#10b981);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(5,150,105,.30)}
+    .sec-hardware .sec-ic-box{background:rgba(217,119,6,.15);color:#b45309}
+    .sec-hardware:hover{border-color:#d97706}
+    .sec-hardware.active{background:linear-gradient(135deg,#b45309,#f59e0b);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(217,119,6,.30)}
+    .sec-florist .sec-ic-box{background:rgba(225,29,72,.13);color:#e11d48}
+    .sec-florist:hover{border-color:#e11d48}
+    .sec-florist.active{background:linear-gradient(135deg,#be123c,#fb7185);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(225,29,72,.30)}
+    .sec-other .sec-ic-box{background:rgba(109,40,217,.12);color:#6d28d9}
+    .sec-other:hover{border-color:#6d28d9}
+    .sec-other.active{background:linear-gradient(135deg,#5b21b6,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(109,40,217,.30)}
+
+    /* Satın Alma Butonları Kırmızı-Turuncu, Ücretsiz & Filtre Seçimleri Zümrüt-Turkuaz */
+    .sc-pill.free{background:var(--teal-soft);color:var(--teal);font-weight:700}
+    .section-link.on,.q-pill.on,.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .add-btn{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(220,47,22,.28)}
+    .step-btn.plus{background:var(--accent);color:#fff}
+    .checkout-btn{background:var(--grad);box-shadow:0 8px 22px rgba(220,47,22,.30)}
+    .float-cart{background:var(--grad);box-shadow:0 14px 32px rgba(220,47,22,.34)}
+    .ab-bar{background:linear-gradient(120deg,#1c1412,#5e0b15);color:#fff8f1;border:1px solid rgba(254,240,138,.22)}
+    body.dark .ab-bar{background:var(--grad);color:#fff}
+    .toast,.undo-bar{background:#1c1412;color:#fff8f1}
+    .store-card{border:1px solid rgba(42,24,16,.09)}
+    .store-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(42,24,16,.14);border-color:rgba(217,119,6,.38)}
+    .product-thumb{background:linear-gradient(145deg,#fff7ed,#f5ead9)}
+    body.dark .product-thumb{background:linear-gradient(145deg,#27201d,#1c1715)}
     .store-card,.product-card{content-visibility:auto;contain-intrinsic-size:260px}
+    @media(max-width:1099px){
+      .bottom-nav{background:rgba(250,246,240,.97);box-shadow:0 -4px 20px rgba(42,24,16,.09)}
+      body.dark .bottom-nav{background:rgba(18,15,14,.97);box-shadow:0 -4px 22px rgba(0,0,0,.5)}
+    }
   </style>
 </head>
 <body>
@@ -468,7 +579,7 @@
     <div id="ptrBar" class="ptr-bar">Yenileniyor...</div>
     <header class="top-bar" id="topBar">
       <div class="top-row">
-        <div class="brand" id="brandHomeBtn"><div class="brand-logo" role="img" aria-label="Sarga logo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="0" y="0" width="48" height="48" rx="14" fill="#059669"/><path d="M13.5 19.5h21l-1.8 17H15.3l-1.8-17Z" fill="#fff8e9"/><path d="M18.5 20v-2.2a5.5 5.5 0 0 1 11 0V20" fill="none" stroke="#fff8e9" stroke-width="2.6" stroke-linecap="round"/><path d="M21.5 29.7c3.1-5.1 7.9-5.4 10.7-4.7-1.2 4.9-5.3 8.2-10.7 7.6" fill="#ed9860"/><path d="M22.2 32.1c2-2.5 4.2-4.2 7-5.4" fill="none" stroke="#fff8e9" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="brand-text"><span>S</span>arga</div></div>
+        <div class="brand" id="brandHomeBtn"><div class="brand-logo" role="img" aria-label="Sarga logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sgLogoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e63917"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="0" y="0" width="48" height="48" rx="14" fill="url(#sgLogoG)"/><path d="M13.5 19.5h21l-1.8 17H15.3l-1.8-17Z" fill="#fffbf5"/><path d="M18.5 20v-2.2a5.5 5.5 0 0 1 11 0V20" fill="none" stroke="#fffbf5" stroke-width="2.6" stroke-linecap="round"/><path d="M21.5 29.7c3.1-5.1 7.9-5.4 10.7-4.7-1.2 4.9-5.3 8.2-10.7 7.6" fill="#16a34a"/><path d="M22.2 32.1c2-2.5 4.2-4.2 7-5.4" fill="none" stroke="#fffbf5" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="brand-text"><span>S</span>arga</div></div>
         <div class="top-right">
           <button type="button" class="addr-pill" id="topAddrBtn">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
@@ -589,7 +700,7 @@
   <div class="sheet-overlay" id="suggestStoreSheet">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Mahallenizdeki Dükkanı Önerin</h3>
+      <div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="suggestStoreSheet">← Geri</button><h3 class="sheet-title">Dükkan Önerin</h3></div>
       <p style="font-size:12px;color:var(--sub);">Sarga'te görmek istediğiniz mahalle esnafını yazın, ekibimiz iletişime geçsin.</p>
       <div class="field"><label>Dükkan Adı *</label><input id="sgName" placeholder="Örn: Dostluk Fırını" /></div>
       <div class="field"><label>Semt / Konum *</label><input id="sgArea" placeholder="Örn: Mir 7, 3. cadde" /></div>
@@ -602,7 +713,7 @@
   <div class="sheet-overlay" id="pwaGuideSheet">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Ana Ekrana Ekle (Uygulama Gibi Kullan)</h3>
+      <div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="pwaGuideSheet">← Geri</button><h3 class="sheet-title">Ana Ekrana Ekle</h3></div>
       <div class="card-box" style="margin:0;background:var(--soft);box-shadow:none;">
         <strong style="font-size:13px;">iPhone (Safari)</strong>
         <div style="font-size:12px;color:var(--ink2);">1. Alt çubuktaki <b>Paylaş</b> düğmesine dokunun.<br/>2. <b>Ana Ekrana Ekle</b> seçeneğini seçip onaylayın.</div>
@@ -622,7 +733,7 @@
   <div class="sheet-overlay" id="remSheet">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Düzenli Sipariş Hatırlatıcısı</h3>
+      <div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="remSheet">← Geri</button><h3 class="sheet-title">Sipariş Hatırlatıcısı</h3></div>
       <p style="font-size:12px;color:var(--sub);">Sistem <b>asla otomatik sipariş vermez</b>. Seçtiğiniz günde size hatırlatma gösterir; yalnızca siz onaylarsanız sepete eklenir.</p>
       <div class="field"><label>Ürün / Hatırlatma Adı *</label><input id="remTitle" placeholder="Örn: 19 L Damacana Su" /></div>
       <div class="field"><label>Dükkan</label><select id="remStore"></select></div>
@@ -675,7 +786,7 @@
   <div class="sheet-overlay" id="applySheet">
     <div class="sheet-card">
       <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Dükkanınızı Sarga'e Ekleyin</h3>
+      <div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="applySheet">← Geri</button><h3 class="sheet-title">Dükkanınızı Ekleyin</h3></div>
       <p style="font-size:11.5px;color:var(--sub);">Yemek, market, nalbur, çiçekçi ve mahalle dükkanları katılabilir (tekstil/giyim hariç).</p>
       <div class="field"><label>İşletme Adı *</label><input id="apName" placeholder="Şatlyk Market" /></div>
       <div class="field"><label>Sektör *</label><select id="apSector"><option value="restaurant">Yemek / Restoran / Fırın</option><option value="market">Market / Manav / Su</option><option value="hardware">Nalbur / Yapı Market / Elektronik</option><option value="florist">Çiçekçi / Hediye</option><option value="other">Diğer (Petshop / Kırtasiye / Kozmetik)</option></select></div>
@@ -711,7 +822,7 @@
       'use strict';
 
       try {
-        const mf = { name:'Sarga', short_name:'Sarga', start_url:'.', display:'standalone', background_color:'#0b1120', theme_color:'#0f766e' };
+        const mf = { name:'Sarga', short_name:'Sarga', start_url:'.', display:'standalone', background_color:'#130e0c', theme_color:'#e63917' };
         const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(mf)); document.head.appendChild(l);
       } catch {}
 
@@ -1116,32 +1227,36 @@
         const allCityStores = visibleStores(true);
         const counts = { all: allCityStores.length };
         SECTORS.slice(1).forEach(sec => { counts[sec.id] = allCityStores.filter(s => resolveStoreSector(s) === sec.id).length; });
-        return '<div class="sector-rail">' + SECTORS.map(sec =>
-          '<button type="button" class="sector-card sec-' + sec.id + (state.sector===sec.id?' active':'') + '" data-sector="' + sec.id + '">' +
+        const page2 = !!state.secPage2;
+        const page2Ids = ['all', 'florist', 'other', 'restaurant'];
+        return '<div class="sector-rail">' + SECTORS.map((sec, idx) => {
+          const hideOnMob = page2 ? !page2Ids.includes(sec.id) : idx >= 4;
+          return '<button type="button" class="sector-card sec-' + sec.id + (state.sector===sec.id?' active':'') + (hideOnMob?' mob-hide':'') + '" data-sector="' + sec.id + '">' +
             '<span class="sec-ic-box">' + ico(sec.ic) + '</span>' +
             '<span class="sec-lbl">' + sec.label + '</span>' +
             '<span class="sec-cnt">' + (counts[sec.id]||0) + ' yer</span>' +
-          '</button>'
-        ).join('') + '</div>';
+          '</button>';
+        }).join('') +
+        '<button type="button" class="sec-arrow-btn' + (page2?' on':'') + '" id="secMoreBtn" aria-label="Diğer kategoriler">' +
+          '<svg class="ic" viewBox="0 0 24 24">' + (page2 ? '<path d="m15 18-6-6 6-6"/>' : '<path d="m9 18 6-6-6-6"/>') + '</svg>' +
+        '</button></div>';
       }
 
       function renderToolsSheet() {
-        const specialPkgs = PRODUCTS.filter(p => isProductAvailable(p) && p.isSpecialPkg);
-        const petProds = state.profile.pet ? PRODUCTS.filter(p => isProductAvailable(p) && p.storeId === 'dost' && p.title.toLowerCase().includes(state.profile.pet.toLowerCase())) : [];
         $('toolsSheetBody').innerHTML =
           '<div class="sheet-handle"></div>' +
-          '<h3 class="sheet-title">' + ico('grid') + ' Araçlar ve Özel Hizmetler</h3>' +
+          '<h3 class="sheet-title">' + ico('grid') + ' Araçlar ve Ayarlar</h3>' +
+          '<div class="tools-quick-bar">' +
+            '<button type="button" class="tools-quick-btn" id="tlThemeBtn">' + ico(state.dark ? 'sun' : 'moon', 'ic-sm') + ' ' + (state.dark ? 'Açık Tema' : 'Koyu Tema') + '</button>' +
+            '<button type="button" class="tools-quick-btn" id="tlLangBtn">' + ico('grid', 'ic-sm') + ' Dil: ' + state.lang.toUpperCase() + '</button>' +
+          '</div>' +
           (state.wallet + state.couponBalance > 0 ? '<div class="wallet-bar"><span style="display:inline-flex;align-items:center;gap:6px;">' + ico('wallet','ic-sm') + ' Bakiye: <b>' + fmt(state.wallet + state.couponBalance) + '</b></span><button type="button" class="section-link" id="copyRefBtn">Davet: ' + esc(state.profile.refCode) + '</button></div>' : '') +
           '<button type="button" class="tool-row" id="tlListsBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('list') + '</span><span><b style="display:block;font-size:13px;">Hazır İhtiyaç Paketlerim</b><small style="color:var(--sub);">Kendi alışveriş listelerinizi oluşturup tek tıkla ekleyin</small></span></span>' + ico('plus','ic-sm') + '</button>' +
-          '<button type="button" class="tool-row" id="tlInqBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('camera') + '</span><span><b style="display:block;font-size:13px;">Fotoğrafla Ürün Sor</b><small style="color:var(--sub);">Nalbur parçası, özel pasta veya aradığınız ürün</small></span></span>' + ico('plus','ic-sm') + '</button>' +
-          '<button type="button" class="tool-row" id="tlCmpBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('scale') + '</span><span><b style="display:block;font-size:13px;">Fiyat Karşılaştır</b><small style="color:var(--sub);">Temel ürünlerin market fiyatlarını gör</small></span></span>' + ico('plus','ic-sm') + '</button>' +
           '<button type="button" class="tool-row" id="tlRemBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('bell') + '</span><span><b style="display:block;font-size:13px;">Düzenli Sipariş Hatırlatıcısı</b><small style="color:var(--sub);">Su, ekmek gibi düzenli ihtiyaçlar için</small></span></span>' + ico('plus','ic-sm') + '</button>' +
           '<button type="button" class="tool-row" id="tlSuggestBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('pin') + '</span><span><b style="display:block;font-size:13px;">Mahallemizdeki Dükkanı Öner</b><small style="color:var(--sub);">Görmek istediğiniz esnafı bize bildirin</small></span></span>' + ico('plus','ic-sm') + '</button>' +
           '<button type="button" class="tool-row" id="tlApplyBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('store') + '</span><span><b style="display:block;font-size:13px;">Dükkanınızı Ekleyin</b><small style="color:var(--sub);">İşletmenizi Sarga ağına taşıyın</small></span></span>' + ico('plus','ic-sm') + '</button>' +
           '<button type="button" class="tool-row" id="tlPushBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('bell') + '</span><span><b style="display:block;font-size:13px;">Anlık Sipariş Bildirimleri (Push)</b><small style="color:var(--sub);">Onay, kurye ve flaş fırsat uyarılarını aç</small></span></span>' + ico('check','ic-sm') + '</button>' +
           '<button type="button" class="tool-row" id="tlPwaBtn"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('box') + '</span><span><b style="display:block;font-size:13px;">Ana Ekrana Ekle (iOS / Android)</b><small style="color:var(--sub);">2 adımda uygulama gibi kurulum rehberi</small></span></span>' + ico('plus','ic-sm') + '</button>' +
-          (specialPkgs.length ? '<div class="section-head" style="margin:6px 0 2px;"><h4 class="section-title" style="font-size:13.5px;">' + ico('gift','ic-sm') + ' Özel Gün ve Buketler</h4></div><div class="h-scroll">' + specialPkgs.map(p => productCardHtml(p, true)).join('') + '</div>' : '') +
-          (petProds.length ? '<div class="section-head" style="margin:4px 0 2px;"><h4 class="section-title" style="font-size:13.5px;">' + ico('paw','ic-sm') + ' Evcil Hayvanınız İçin</h4></div><div class="h-scroll">' + petProds.map(p => productCardHtml(p, true)).join('') + '</div>' : '') +
           '<button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;padding:6px;" data-close-sheet="toolsSheet">Kapat</button>';
       }
 
@@ -1503,7 +1618,7 @@
       function renderListsSheet() {
         const prods = PRODUCTS.filter(p => isProductAvailable(p));
         $('listsSheetBody').innerHTML =
-          '<div class="sheet-handle"></div><h3 class="sheet-title">' + ico('list') + ' Hazır İhtiyaç Paketlerim</h3>' +
+          '<div class="sheet-handle"></div><div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="listsSheet">← Geri</button><h3 class="sheet-title">' + ico('list') + ' Hazır Paketlerim</h3></div>' +
           '<p style="font-size:12px;color:var(--sub);">Kendi alışveriş listelerinizi oluşturun, tek tıkla sepete ekleyin.</p>' +
           '<div style="display:flex;gap:6px;"><input id="newListName" style="flex:1;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--soft);" placeholder="Yeni liste adı (örn: Temel Mutfak)" /><button type="button" class="hero-btn" style="background:var(--accent);color:#fff;" id="createListBtn">Oluştur</button></div>' +
           state.customLists.map(lst =>
@@ -1849,7 +1964,7 @@
               '<div class="hero-actions">' +
                 '<button type="button" class="hero-btn" data-go-stores="true">' + ico('store','ic-sm') + ' Keşfet</button>' +
                 '<button type="button" class="hero-btn ghost" id="openToolsBtn2">' + ico('grid','ic-sm') + ' Araçlar & Listeler</button>' +
-              '</div><div class="hero-art" aria-hidden="true"><div class="hero-backdrop"></div><img src="' + esc(ACTIVE_HERO_SLIDE.src) + '" alt="' + esc(ACTIVE_HERO_SLIDE.alt) + '" decoding="async" fetchpriority="high" data-fallback="burger-hero.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;var b=this.nextElementSibling;if(b)b.textContent=\'Sıcak • Taze • Kapında\'}" /><div class="hero-art-badge">' + esc(ACTIVE_HERO_SLIDE.badge) + '</div></div></div>' : '') +
+              '</div><div class="hero-art" aria-hidden="true"><div class="hero-backdrop"></div><img src="' + esc(ACTIVE_HERO_SLIDE.src) + '" alt="' + esc(ACTIVE_HERO_SLIDE.alt) + '" decoding="async" fetchpriority="high" onerror="var n=Number(this.dataset.fb||0);if(n===0){this.dataset.fb=1;this.src=\'burger-hero.webp\';var b=this.nextElementSibling;if(b)b.textContent=\'Sıcak • Taze • Kapında\'}else if(n===1){this.dataset.fb=2;this.src=\'burger-hero.png\'}else{this.style.display=\'none\'}" /><div class="hero-art-badge">' + esc(ACTIVE_HERO_SLIDE.badge) + '</div></div></div>' : '') +
           renderSectorRail() +
           (subCats.length ? '<div class="chips">' + subCats.map(sc => '<button type="button" class="chip' + ((state.sectorSubCat==='all'&&sc==='Tümü')||state.sectorSubCat===sc?' active':'') + '" data-subcat="' + esc(sc==='Tümü'?'all':sc) + '">' + esc(sc) + '</button>').join('') + '</div>' : '') +
           (state.sector === 'hardware' || state.sector === 'florist' ?
@@ -2333,8 +2448,16 @@
       }
 
       // ===== EVENTS =====
-      // Tüm sabit ve dinamik kartlar için tek kapatma + dışarı tıklama + Esc dinleyicisi
+      // Tüm sabit ve dinamik kartlar için tek kapatma + geri + dışarı tıklama + Esc dinleyicisi
       document.addEventListener('click', e => {
+        const backTools = e.target.closest('[data-back-tools]');
+        if (backTools) {
+          const cur = $(backTools.getAttribute('data-back-tools'));
+          if (cur) cur.classList.remove('open');
+          renderToolsSheet();
+          $('toolsSheet').classList.add('open');
+          return;
+        }
         const closeBtn = e.target.closest('[data-close-sheet]');
         if (closeBtn) {
           const target = $(closeBtn.getAttribute('data-close-sheet'));
@@ -2425,6 +2548,8 @@
         if (e.target.id === 'toolsSheet' || e.target.closest('[data-close-sheet="toolsSheet"]')) { $('toolsSheet').classList.remove('open'); return; }
         const el = s => e.target.closest(s);
         if (el('#tlInqBtn')) { $('toolsSheet').classList.remove('open'); $('inqStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''); $('inqSheet').classList.add('open'); return; }
+        if (el('#tlThemeBtn')) { $('themeBtn').click(); renderToolsSheet(); return; }
+        if (el('#tlLangBtn')) { $('langBtn').click(); renderToolsSheet(); return; }
         if (el('#tlRemBtn')) { $('toolsSheet').classList.remove('open'); $('remStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''); $('remSheet').classList.add('open'); return; }
         if (el('#tlApplyBtn')) { $('toolsSheet').classList.remove('open'); $('applySheet').classList.add('open'); return; }
         if (el('#tlCmpBtn')) {
@@ -2574,6 +2699,7 @@
         if (el('#exitQrBtn')) { state.qrTable = ''; state.orderType = 'delivery'; renderView(false); return; }
         if (el('#heroGpsBtn') || el('#chkGpsBtn')) { detectGpsLocation(false); return; }
         if (el('#openToolsBtn2') || el('#openToolsBtn3')) { renderToolsSheet(); $('toolsSheet').classList.add('open'); return; }
+        if (el('#secMoreBtn')) { state.secPage2 = !state.secPage2; renderView(false); return; }
         if (el('[data-sector]')) { state.sector = el('[data-sector]').getAttribute('data-sector'); state.sectorSubCat = 'all'; state.priceRange = 'all'; renderView(false); return; }
         if (el('#openOnlyBtn')) { state.openOnly = !state.openOnly; renderView(false); return; }
         if (el('#nightBtn')) { state.nightOnly = !state.nightOnly; renderView(false); return; }
@@ -2916,6 +3042,11 @@ function renderSavedAddrList() {
           renderProductSheet(DEEP_PROD_ID); $('productSheet').classList.add('open');
         }
       });
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
     })();
   </script>
 </body>

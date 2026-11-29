@@ -18,41 +18,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{
-      --bg:#faf6f0;--card:#ffffff;--soft:#f3ece3;--soft2:#e5dacb;
-      --dark:#1c1412;--ink:#1c1412;--ink2:#453630;--sub:#76645c;--muted:#a08f86;
-      --border:rgba(42,24,16,.09);--border-hi:rgba(42,24,16,.18);
-      --accent:#dc2f16;--accent2:#b5210c;--accent-soft:rgba(220,47,22,.10);
-      --teal:#0f766e;--teal-hi:#14b8a6;--teal-soft:rgba(15,118,110,.11);
-      --gold:#d97706;--gold-soft:rgba(217,119,6,.14);
-      --fresh:#15803d;--fresh-soft:rgba(22,163,74,.11);
-      --warm:#f59e0b;--warm-soft:rgba(245,158,11,.15);
-      --rose:#e11d48;--rose-soft:rgba(225,29,72,.11);
-      --indigo:#6d28d9;--indigo-soft:rgba(109,40,217,.11);
-      --danger:#dc2626;--danger-soft:#fef2f2;
-      --amber:#b45309;--amber-soft:#fef3c7;
+      --bg:#f5f6f8;--card:#ffffff;--soft:#eef0f4;--soft2:#e2e6ed;
+      --dark:#111318;--ink:#111318;--ink2:#374151;--sub:#6b7280;--muted:#9ca3af;
+      --border:rgba(17,19,24,.07);--border-hi:rgba(17,19,24,.14);
+      --accent:#ff4522;--accent2:#e03110;--accent-soft:rgba(255,69,34,.10);
+      --teal:#111318;--teal-hi:#262b36;--teal-soft:rgba(17,19,24,.07);
+      --gold:#f59e0b;--gold-soft:rgba(245,158,11,.13);
+      --fresh:#10b981;--fresh-soft:rgba(16,185,129,.12);
+      --warm:#f97316;--warm-soft:rgba(249,115,22,.12);
+      --rose:#f43f5e;--rose-soft:rgba(244,63,94,.11);
+      --indigo:#6366f1;--indigo-soft:rgba(99,102,241,.11);
+      --danger:#ef4444;--danger-soft:#fef2f2;
+      --amber:#d97706;--amber-soft:#fffbeb;
       --blue:#2563eb;--blue-soft:#eff6ff;
-      --grad:linear-gradient(135deg,#c81e1e 0%,#ea580c 58%,#f59e0b 100%);
-      --grad-teal:linear-gradient(135deg,#0f766e 0%,#0d9488 55%,#14b8a6 100%);
-      --grad-warm:linear-gradient(135deg,#fbbf24 0%,#ea580c 100%);
-      --r:20px;--r-sm:13px;--nav-h:66px;
-      --sh:0 2px 10px rgba(42,24,16,.05),0 10px 26px rgba(42,24,16,.06);
-      --sh-lg:0 18px 44px rgba(42,24,16,.16)
+      --grad:linear-gradient(135deg,#ff3b30 0%,#ff5e2b 58%,#ff8a1f 100%);
+      --grad-teal:linear-gradient(135deg,#111318 0%,#262b36 100%);
+      --grad-warm:linear-gradient(135deg,#fbbf24 0%,#f97316 100%);
+      --r:20px;--r-sm:13px;--nav-h:74px;
+      --sh:0 2px 8px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.045);
+      --sh-lg:0 18px 42px rgba(15,23,42,.12)
     }
     body.dark{
-      --bg:#120f0e;--card:#1c1715;--soft:#27201d;--soft2:#372d28;
-      --dark:#fff8f1;--ink:#fff8f1;--ink2:#dfd3cb;--sub:#a99990;--muted:#786961;
-      --border:rgba(255,238,224,.09);--border-hi:rgba(255,238,224,.19);
+      --bg:#090a0f;--card:#14161e;--soft:#1d202b;--soft2:#282c3a;
+      --dark:#f8fafc;--ink:#f8fafc;--ink2:#d1d5db;--sub:#9ca3af;--muted:#6b7280;
+      --border:rgba(255,255,255,.08);--border-hi:rgba(255,255,255,.16);
       --accent:#ff5733;--accent2:#ff7854;--accent-soft:rgba(255,87,51,.17);
-      --teal:#2dd4bf;--teal-hi:#5eead4;--teal-soft:rgba(45,212,191,.16);
-      --gold:#fbbf24;--gold-soft:rgba(251,191,36,.18);
-      --fresh:#4ade80;--fresh-soft:rgba(74,222,128,.16);
-      --warm:#fbbf24;--warm-soft:rgba(251,191,36,.18);
+      --teal:#f8fafc;--teal-hi:#e5e7eb;--teal-soft:rgba(255,255,255,.10);
+      --gold:#fbbf24;--gold-soft:rgba(251,191,36,.16);
+      --fresh:#34d399;--fresh-soft:rgba(52,211,153,.16);
+      --warm:#fb923c;--warm-soft:rgba(251,146,60,.16);
       --rose:#fb7185;--rose-soft:rgba(251,113,133,.16);
-      --indigo:#a78bfa;--indigo-soft:rgba(167,139,250,.16);
-      --danger:#f87171;--danger-soft:rgba(239,68,68,.20);
-      --amber:#fcd34d;--amber-soft:rgba(245,158,11,.20);
+      --indigo:#818cf8;--indigo-soft:rgba(129,140,248,.16);
+      --danger:#f87171;--danger-soft:rgba(239,68,68,.18);
+      --amber:#fbbf24;--amber-soft:rgba(245,158,11,.18);
       --blue:#60a5fa;--blue-soft:rgba(59,130,246,.18);
-      --sh:0 4px 20px rgba(0,0,0,.38);
+      --sh:0 4px 20px rgba(0,0,0,.40);
       --sh-lg:0 22px 54px rgba(0,0,0,.62)
     }
 
@@ -570,6 +570,139 @@
     @media(max-width:1099px){
       .bottom-nav{background:rgba(250,246,240,.97);box-shadow:0 -4px 20px rgba(42,24,16,.09)}
       body.dark .bottom-nav{background:rgba(18,15,14,.97);box-shadow:0 -4px 22px rgba(0,0,0,.5)}
+    }
+/* ===== TEMİZ MODERN PALET + APPLE LIQUID GLASS ALT ŞERİT + YENİ HESABIM DESENİ ===== */
+    body{background-image:none}
+    body.dark{background-image:radial-gradient(ellipse at 12% 0%,rgba(255,69,34,.08),transparent 38%)}
+    .top-bar{background:rgba(245,246,248,.86);border-bottom:1px solid var(--border);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+    body.dark .top-bar{background:rgba(9,10,15,.86);border-bottom:1px solid var(--border)}
+    .addr-pill{background:var(--card);border-color:var(--border);box-shadow:0 2px 8px rgba(15,23,42,.04)}
+    .addr-pill svg{color:var(--accent)}
+    .addr-pill:hover{border-color:var(--accent);background:var(--card)}
+
+    /* Hero: Resim Arkasındaki Şeffaf Çizgi (.hero::after) Kaldırıldı, Kontrast Modernleştirildi */
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden;
+      background:
+        radial-gradient(circle at 82% 50%,rgba(255,180,84,.48) 0%,rgba(255,94,43,.22) 34%,transparent 65%),
+        linear-gradient(125deg,#18181f 0%,#3a1419 30%,#d9341a 72%,#ff7b1c 100%);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 18px 42px rgba(24,24,31,.18)
+    }
+    .hero::before{opacity:.58}
+    .hero::after{display:none!important;content:none!important}
+    .hero-pill{background:rgba(255,255,255,.94);color:#111318;border:none;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+    .hero h1 span{background:linear-gradient(90deg,#fff 0%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-btn{background:#ffffff;color:#111318;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+    .hero-btn:hover{background:#f3f4f6;color:#111318}
+    .hero-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px)}
+    .hero-btn.ghost:hover{background:rgba(255,255,255,.24)}
+    .hero-art-badge{background:rgba(17,19,24,.78);color:#fff;border:1px solid rgba(255,255,255,.22)}
+
+    /* Hesabım Başlığı: 2. Fotodaki Geleneksel Nakış Deseni + Derin Safir-Okyanus Tonu */
+    .acc-hero{
+      background:
+        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22100%22%20viewBox=%220%200%20120%20100%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23e0f2fe%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cg%20transform=%22translate%2828,26%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%2888,26%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%2858,52%29%20rotate%28-20%29%22%3E%3Cpath%20d=%22M-10,-4%20c4,0%205,2%202,4%20c3,2%202,4%20-2,4%20M-8,0%20h4%22%20stroke-width=%221.8%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M10,-4%20c-4,0%20-5,2%20-2,4%20c-3,2%20-2,4%202,4%20M8,0%20h-4%22%20stroke-width=%221.8%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cpolygon%20points=%220,48%204,52%200,56%20-4,52%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Cpolygon%20points=%22120,48%20124,52%20120,56%20116,52%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2211%22%20cy=%2246%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.26%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%22109%22%20cy=%2258%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.26%22%20stroke=%22none%22/%3E%3Cg%20transform=%22translate%2858,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%280,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cg%20transform=%22translate%28120,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cpolygon%20points=%2258,14%2061.5,17.5%2058,21%2054.5,17.5%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.22%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2264%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2292%22%20cy=%2264%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E") repeat center/120px 100px,
+        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
+        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
+      border:1px solid rgba(186,230,253,.24);
+      box-shadow:0 16px 38px rgba(11,19,43,.22)
+    }
+    .acc-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+    @media(max-width:640px){.acc-stat-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* Temiz, Çatışmasız Renk Hiyerarşisi */
+    .sector-card{background:var(--card);border:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:var(--border-hi)}
+    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
+      background:#111318;color:#fff;border-color:#111318;box-shadow:0 10px 24px rgba(17,19,24,.22)
+    }
+    body.dark .sector-card.active,body.dark .sec-all.active,body.dark .sec-restaurant.active,body.dark .sec-market.active,body.dark .sec-hardware.active,body.dark .sec-florist.active,body.dark .sec-other.active{
+      background:var(--grad);color:#fff;border-color:transparent
+    }
+    .sec-restaurant .sec-ic-box{background:rgba(255,69,34,.11);color:#ff4522}
+    .sec-market .sec-ic-box{background:rgba(16,185,129,.12);color:#059669}
+    .sec-hardware .sec-ic-box{background:rgba(245,158,11,.13);color:#d97706}
+    .sec-florist .sec-ic-box{background:rgba(244,63,94,.11);color:#e11d48}
+    .sec-other .sec-ic-box{background:rgba(99,102,241,.11);color:#4f46e5}
+
+    .sc-pill{background:var(--soft);color:var(--ink2)}
+    .sc-pill.free{background:var(--fresh-soft);color:#047857;font-weight:700}
+    body.dark .sc-pill.free{color:#34d399}
+    .section-link.on,.q-pill.on,.chip.active{background:#111318;color:#fff;border-color:#111318}
+    body.dark .section-link.on,body.dark .q-pill.on,body.dark .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .add-btn,.checkout-btn,.float-cart{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(255,69,34,.28)}
+    .step-btn.plus{background:var(--accent);color:#fff}
+    .ab-bar{background:#111318;color:#fff;border:none}
+    .toast,.undo-bar{background:#111318;color:#fff}
+    .store-card{border:1px solid var(--border);box-shadow:var(--sh)}
+    .store-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--border-hi)}
+    .product-thumb{background:var(--soft)}
+    .store-card,.product-card{content-visibility:auto;contain-intrinsic-size:260px}
+
+    @media(min-width:1100px){
+      .nav-btn.active{background:var(--soft);color:var(--ink)}
+      .nav-btn.active .nav-icon-wrap{background:#111318;color:#fff}
+      body.dark .nav-btn.active .nav-icon-wrap{background:var(--accent);color:#fff}
+      .ar-ava{background:linear-gradient(135deg,#0b132b,#0e7490)}
+      .ar-item:hover,.ar-item.active{border-color:var(--ink);background:var(--soft);color:var(--ink)}
+      .ar-pill{color:var(--ink)}
+      .ar-open-btn{background:#111318;color:#fff}
+      body.dark .ar-open-btn{background:var(--grad)}
+    }
+
+    /* ===== APPLE LIQUID GLASS (iOS YÜZEN CAM ALT ŞERİT) ===== */
+    @media(max-width:1099px){
+      .app-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+      .bottom-nav{
+        position:fixed;
+        bottom:calc(12px + env(safe-area-inset-bottom));
+        left:16px;right:16px;margin:0 auto;transform:none;
+        width:auto;max-width:430px;height:62px;padding:5px;
+        border-radius:999px;
+        background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.52) 100%);
+        backdrop-filter:blur(26px) saturate(200%);
+        -webkit-backdrop-filter:blur(26px) saturate(200%);
+        border:1px solid rgba(255,255,255,.82);
+        box-shadow:0 12px 34px rgba(15,23,42,.14),0 2px 8px rgba(15,23,42,.06),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(15,23,42,.05);
+        display:grid;grid-template-columns:repeat(4,1fr);gap:2px;z-index:40
+      }
+      body.dark .bottom-nav{
+        background:linear-gradient(180deg,rgba(32,35,46,.76) 0%,rgba(20,22,30,.62) 100%);
+        border:1px solid rgba(255,255,255,.16);
+        box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.18)
+      }
+      .nav-btn{
+        height:100%;border-radius:999px;gap:2px;font-size:10px;font-weight:700;
+        color:rgba(17,19,24,.62);position:relative;transition:background .2s,color .2s,transform .15s
+      }
+      .nav-btn:active{transform:scale(.95)}
+      .nav-btn.active{
+        color:#111318;
+        background:rgba(17,19,24,.09);
+        box-shadow:inset 0 1px 1px rgba(255,255,255,.72),0 2px 8px rgba(15,23,42,.06)
+      }
+      body.dark .nav-btn{color:rgba(248,250,252,.60)}
+      body.dark .nav-btn.active{
+        color:#fff;
+        background:rgba(255,255,255,.15);
+        box-shadow:inset 0 1px 1px rgba(255,255,255,.22)
+      }
+      .nav-btn svg{width:19px;height:19px}
+      .float-cart{bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:430px;border-radius:999px;padding:13px 20px}
+    }
+
+    /* Mobilde Daha Ferah & Orantılı Hero ve Kartlar */
+    @media(max-width:767px){
+      .hero{min-height:158px;padding:18px 16px;border-radius:24px;margin-bottom:14px}
+      .hero h1{font-size:19.5px;line-height:1.18;max-width:56%}
+      .hero-btn{padding:8px 15px;font-size:12px;border-radius:999px}
+      .hero-art{right:2px;width:152px;height:142px}
+      .hero-backdrop{width:118px;height:118px;opacity:.55}
+      .sector-rail{gap:8px;padding:2px 0 12px}
+      .sector-card{border-radius:18px;padding:10px 4px}
+      .sec-arrow-btn{border-radius:16px}
+      .store-card{border-radius:22px}
     }
   </style>
 </head>
@@ -2274,6 +2407,7 @@
         const initials = userName.trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'HS';
         const myOrders = ALL_ORDERS.filter(o => state.myOrderCodes.includes(o.code));
         const activeCoupons = COUPONS.filter(c => c.active !== false && (!c.expiresAt || new Date(c.expiresAt).getTime() >= Date.now()));
+        const favCount = state.favStores.filter(id => STORE_BY_ID[id]).length + state.favProds.filter(id => PRODUCT_BY_ID[id]).length;
         const bal = state.wallet + state.couponBalance;
         const latestOrd = myOrders[0];
 
@@ -2282,9 +2416,13 @@
             '<div class="ar-ava">' + esc(initials) + '</div>' +
             '<div style="min-width:0;flex:1;">' +
               '<div class="ar-name">' + esc(userName) + '</div>' +
-              '<div class="ar-sub">' + (state.otpUser ? esc(state.otpUser.phone) : (bal > 0 ? ('Bakiye: ' + fmt(bal)) : 'Kupon & Siparişler')) + '</div>' +
+              '<div class="ar-sub">' + (state.otpUser ? esc(state.otpUser.phone) : (bal > 0 ? ('Bakiye: ' + fmt(bal)) : 'Favori, Kupon & Sipariş')) + '</div>' +
             '</div>' +
           '</div>' +
+          '<button type="button" class="ar-item' + (state.view==='account'&&state.accountTab==='favorites'?' active':'') + '" data-acc-open="favorites">' +
+            '<span style="display:inline-flex;align-items:center;gap:7px;">' + ico('heart','ic-sm') + ' Favorilerim</span>' +
+            '<span class="ar-pill">' + favCount + '</span>' +
+          '</button>' +
           '<button type="button" class="ar-item' + (state.view==='account'&&state.accountTab==='coupons'?' active':'') + '" data-acc-open="coupons">' +
             '<span style="display:inline-flex;align-items:center;gap:7px;">' + ico('gift','ic-sm') + ' Kuponlarım</span>' +
             '<span class="ar-pill">' + activeCoupons.length + '</span>' +
@@ -2310,9 +2448,17 @@
         const initials = userName.trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'HS';
         const myOrders = ALL_ORDERS.filter(o => state.myOrderCodes.includes(o.code));
         const activeCoupons = COUPONS.filter(c => c.active !== false && (!c.expiresAt || new Date(c.expiresAt).getTime() >= Date.now()));
+        const favStoreObjs = state.favStores.map(id => STORE_BY_ID[id]).filter(Boolean);
+        const favProdObjs = state.favProds.map(id => PRODUCT_BY_ID[id]).filter(p => p && STORE_BY_ID[p.storeId]);
+        const favCount = favStoreObjs.length + favProdObjs.length;
         const bal = state.wallet + state.couponBalance;
         const tab = state.accountTab || 'overview';
         const steps = { new:1, accepted:2, preparing:3, onway:4, delivered:5, cancelled:0 };
+
+        const favsHtml = favCount ? (
+          (favStoreObjs.length ? '<div style="font-size:12px;font-weight:700;color:var(--sub);margin:4px 2px 8px;">Favori Dükkanlar (' + favStoreObjs.length + ')</div><div class="stores-grid" style="margin-bottom:14px;">' + favStoreObjs.map(storeCardHtml).join('') + '</div>' : '') +
+          (favProdObjs.length ? '<div style="font-size:12px;font-weight:700;color:var(--sub);margin:4px 2px 8px;">Favori Ürünler (' + favProdObjs.length + ')</div><div class="products-grid" style="margin-bottom:14px;">' + favProdObjs.map(p => productCardHtml(p, true)).join('') + '</div>' : '')
+        ) : '<div class="empty-box" style="margin-bottom:14px;"><div class="empty-ic">' + ico('heart','ic-lg') + '</div><strong>Henüz favoriniz yok</strong><span style="font-size:12px;">Beğendiğiniz dükkan veya ürünlerdeki kalp ikonuna dokunarak buraya kaydedebilirsiniz.</span></div>';
 
         const couponsHtml = activeCoupons.length ? activeCoupons.map(c =>
           '<div class="acc-coupon-card">' +
@@ -2351,21 +2497,24 @@
               '<div class="acc-avatar">' + esc(initials) + '</div>' +
               '<div>' +
                 '<div style="font-size:18px;font-weight:800;">' + esc(userName) + '</div>' +
-                '<div style="font-size:12px;opacity:.82;">' + (state.otpUser ? ('Doğrulandı • ' + esc(state.otpUser.phone)) : (a.phone || 'Telefon veya adres ekleyin')) + '</div>' +
+                '<div style="font-size:12px;opacity:.85;">' + (state.otpUser ? ('Doğrulandı • ' + esc(state.otpUser.phone)) : (a.phone || 'Telefon veya adres ekleyin')) + '</div>' +
               '</div>' +
             '</div>' +
             '<button type="button" class="hero-btn" id="accEditProfBtn" style="padding:9px 14px;font-size:12px;">Profil & Adresler</button>' +
           '</div>' +
           '<div class="acc-stat-grid">' +
+            '<div class="acc-stat" data-acc-tab="favorites"><strong>' + favCount + '</strong><span>Favorilerim</span></div>' +
             '<div class="acc-stat" data-acc-tab="coupons"><strong>' + activeCoupons.length + '</strong><span>Kuponlarım</span></div>' +
             '<div class="acc-stat" data-acc-tab="orders"><strong>' + myOrders.length + '</strong><span>Siparişlerim</span></div>' +
             '<div class="acc-stat" id="accCopyRefBox"><strong>' + fmt(bal) + '</strong><span>Bakiye & Davet</span></div>' +
           '</div>' +
           '<div class="acc-tabs">' +
             '<button type="button" class="chip' + (tab==='overview'?' active':'') + '" data-acc-tab="overview">Tümü</button>' +
+            '<button type="button" class="chip' + (tab==='favorites'?' active':'') + '" data-acc-tab="favorites">' + ico('heart','ic-sm') + ' Favorilerim (' + favCount + ')</button>' +
             '<button type="button" class="chip' + (tab==='coupons'?' active':'') + '" data-acc-tab="coupons">' + ico('gift','ic-sm') + ' Kuponlarım (' + activeCoupons.length + ')</button>' +
             '<button type="button" class="chip' + (tab==='orders'?' active':'') + '" data-acc-tab="orders">' + ico('box','ic-sm') + ' Siparişlerim (' + myOrders.length + ')</button>' +
           '</div>' +
+          (tab === 'overview' || tab === 'favorites' ? '<div class="section-head" style="margin-top:8px;"><h2 class="section-title">' + ico('heart') + ' Favorilerim</h2></div>' + favsHtml : '') +
           (tab === 'overview' || tab === 'coupons' ? '<div class="section-head" style="margin-top:8px;"><h2 class="section-title">' + ico('gift') + ' Kuponlarım</h2></div><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">' + couponsHtml + '</div>' : '') +
           (tab === 'overview' || tab === 'orders' ? '<div class="section-head" style="margin-top:8px;"><h2 class="section-title">' + ico('box') + ' Siparişlerim (Canlı & Geçmiş)</h2></div>' + ordersHtml : '') +
         '</div>';
@@ -2995,8 +3144,8 @@ function renderSavedAddrList() {
       });
       $('appView').addEventListener('click', async e => {
         const el = s => e.target.closest(s);
-        if (el('[data-fav-store]')) { e.stopPropagation(); const id = el('[data-fav-store]').getAttribute('data-fav-store'); state.favStores = state.favStores.includes(id) ? state.favStores.filter(x=>x!==id) : [id, ...state.favStores]; saveJSON(K.FAVS+'_s', state.favStores); renderView(false); return; }
-        if (el('[data-fav-prod]')) { e.stopPropagation(); const id = el('[data-fav-prod]').getAttribute('data-fav-prod'); state.favProds = state.favProds.includes(id) ? state.favProds.filter(x=>x!==id) : [id, ...state.favProds]; saveJSON(K.FAVS+'_p', state.favProds); renderView(false); return; }
+        if (el('[data-fav-store]')) { e.stopPropagation(); const id = el('[data-fav-store]').getAttribute('data-fav-store'); state.favStores = state.favStores.includes(id) ? state.favStores.filter(x=>x!==id) : [id, ...state.favStores]; saveJSON(K.FAVS+'_s', state.favStores); renderAccountRail(); renderView(false); return; }
+        if (el('[data-fav-prod]')) { e.stopPropagation(); const id = el('[data-fav-prod]').getAttribute('data-fav-prod'); state.favProds = state.favProds.includes(id) ? state.favProds.filter(x=>x!==id) : [id, ...state.favProds]; saveJSON(K.FAVS+'_p', state.favProds); renderAccountRail(); renderView(false); return; }
         if (el('[data-q-inc]')) { e.stopPropagation(); addToCart(el('[data-q-inc]').getAttribute('data-q-inc'), [], 1, 1); return; }
         if (el('[data-q-dec]')) { e.stopPropagation(); const snap = JSON.parse(JSON.stringify(state.cart)); addToCart(el('[data-q-dec]').getAttribute('data-q-dec'), [], 1, -1); if (!Object.keys(state.cart).length) showUndoBar('Sepet boşaldı', snap); return; }
         if (el('#openFilterBtn')) { openFilterSheet(); return; }

@@ -901,6 +901,327 @@
       .sec-ic-box{height:56px}
       .sc-cover{height:134px}
     }
+    /* ===== SICAK KREM ARKA PLAN + ŞAMPANYA BUTON TONLARI + DERİN GRADYAN AKTİF KATEGORİ ===== */
+    :root{
+      --bg:#fdf7eb;--card:#ffffff;--soft:#f7ecdc;--soft2:#ece0cc;
+      --dark:#111218;--ink:#111218;--ink2:#3c342e;--sub:#73675f;--muted:#9e9289;
+      --border:rgba(120,82,42,.10);--border-hi:rgba(120,82,42,.20);
+      --sh:0 2px 10px rgba(110,72,32,.05),0 10px 26px rgba(110,72,32,.06);
+      --sh-lg:0 18px 44px rgba(90,56,22,.13)
+    }
+
+    /* Sıcak Krem/Fildişi Zemin + Sağ Kenarda Hafif Sıcak Işıltı */
+    body{
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(ellipse at 98% 42%,rgba(249,168,116,.16),transparent 42%),
+        radial-gradient(ellipse at 8% 0%,rgba(253,224,171,.22),transparent 40%)
+    }
+    .top-bar{
+      background:rgba(253,247,235,.88);
+      border-bottom:1px solid rgba(120,82,42,.10)
+    }
+    .search-input,.addr-pill,.icon-pill,.section-link,.q-pill,.chip{
+      background:var(--card);
+      border-color:rgba(120,82,42,.13);
+      color:var(--ink)
+    }
+    .icon-pill:hover,.addr-pill:hover{background:var(--soft);border-color:rgba(120,82,42,.26)}
+
+    /* Sol Menü, Hesabım ve İç Satırlarda Sıcak Şampanya-Krem Dolgu (#f7ecdc) + Mat Siyah Vurgu */
+    @media(min-width:1100px){
+      .bottom-nav,.account-rail{
+        background:#ffffff;
+        border:1px solid rgba(120,82,42,.08);
+        box-shadow:0 8px 28px rgba(110,72,32,.07)
+      }
+      .nav-btn{color:var(--ink2)}
+      .nav-icon-wrap{background:var(--soft);color:var(--ink)}
+      .nav-btn:hover{background:rgba(247,236,220,.55);color:var(--ink)}
+      .nav-btn.active{background:var(--soft);color:var(--ink);font-weight:700}
+      .nav-btn.active .nav-icon-wrap{background:#111218;color:#fff}
+      .ar-item,.ar-mini-row{background:var(--soft);border-color:rgba(120,82,42,.08);color:var(--ink)}
+      .ar-item:hover,.ar-item.active,.ar-mini-row:hover{background:#efe1cb;border-color:rgba(120,82,42,.24);color:var(--ink)}
+      .ar-pill{background:#ffffff;color:var(--ink);border-color:rgba(120,82,42,.10)}
+      .ar-open-btn{background:#111218;color:#ffffff}
+      .ar-open-btn:hover{background:#23252f}
+    }
+
+    /* Sayfa İçi Kart, Etiket, Input ve Metin Yüzeylerinin Aynı Sıcak Palete Uyumu */
+    .sc-pill{background:var(--soft);color:var(--ink2)}
+    .sc-pill.free{background:rgba(16,185,129,.12);color:#047857}
+    .product-thumb,.dept-icon,.sec-ic-box{background:var(--soft)}
+    .field input,.field textarea,.field select,.pay-opt,.gram-btn,.note-tag,.back-btn,.sheet-back-btn,.tools-quick-btn,.addr-close-btn{
+      background:var(--soft);
+      border-color:rgba(120,82,42,.14);
+      color:var(--ink)
+    }
+
+    /* Mobil Apple Glass Alt Şeridi Sıcak Krem Zeminle Uyumlu */
+    @media(max-width:1099px){
+      .bottom-nav{
+        background:linear-gradient(180deg,rgba(255,252,246,.82) 0%,rgba(253,247,235,.68) 100%);
+        border:1px solid rgba(255,255,255,.88);
+        box-shadow:0 12px 34px rgba(110,72,32,.13),inset 0 1.5px 1px rgba(255,255,255,.95)
+      }
+      .nav-btn.active{background:rgba(247,236,220,.92);color:#111218}
+    }
+
+    /* Seçili Kategori Kartı: Açık Turuncu Yerine Derin, Zengin Bordo-Kızıl-Kiremit Gradyan */
+    .sector-card{
+      background:#ffffff;
+      border:1.5px solid rgba(120,82,42,.10);
+      box-shadow:0 3px 12px rgba(110,72,32,.05)
+    }
+    .sector-card:hover{
+      border-color:rgba(153,27,27,.30);
+      box-shadow:0 10px 24px rgba(110,72,32,.10)
+    }
+    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
+      background:linear-gradient(145deg,#241214 0%,#8f1d14 52%,#d64516 100%);
+      color:#ffffff;
+      border-color:rgba(255,245,230,.18);
+      box-shadow:0 12px 26px rgba(120,24,16,.30)
+    }
+    .sector-card.active .sec-ic-box{
+      background:#f7ecdc;
+      box-shadow:0 4px 12px rgba(24,10,8,.28)
+    }
+    .sector-card.active .sec-lbl{color:#ffffff}
+    .sector-card.active .sec-cnt{color:rgba(255,244,230,.88)}
+
+    /* Koyu Modun Bozulmaması İçin Korumalar */
+    body.dark{background-color:#090a0f;background-image:radial-gradient(ellipse at 12% 0%,rgba(255,69,34,.08),transparent 38%)}
+    body.dark .top-bar{background:rgba(9,10,15,.86);border-bottom-color:var(--border)}
+    body.dark .bottom-nav,body.dark .account-rail,body.dark .sector-card{background:var(--card);border-color:var(--border)}
+    body.dark .ar-item,body.dark .ar-mini-row,body.dark .sc-pill,body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .pay-opt,body.dark .addr-close-btn{background:var(--soft);color:var(--ink)}
+    body.dark .ar-pill{background:var(--card);color:var(--ink)}
+    body.dark .nav-btn.active{background:rgba(255,255,255,.12);color:#fff}
+    body.dark .
+    /* ===== YENİ KIRMIZI HERO + KİBAR RESTORAN KARTI + GENİŞ SICAK SOL MENÜ + YENİ ŞEFFAF DESEN ===== */
+    :root{
+      --bg:#f9edd9;--card:#fffdf9;--soft:#f4e3cc;--soft2:#e8d2b4;
+      --dark:#1d120e;--ink:#1d120e;--ink2:#4a352b;--sub:#7d6558;--muted:#a68e80;
+      --border:rgba(140,68,26,.11);--border-hi:rgba(140,68,26,.22);
+      --accent:#d9261c;--accent2:#b31912;--accent-soft:rgba(217,38,28,.10)
+    }
+
+    /* 1) Daha Sıcak Arka Plan Tonu + Yeni, Daha Şeffaf Zarif Yıldız Deseni */
+    body{
+      background-color:#f9edd9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22144%22%20height=%22144%22%20viewBox=%220%200%20144%20144%22%3E%3Cg%20fill=%22none%22%20stroke=%22%239a3412%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpolygon%20points=%2272,38%2080,58%20100,50%2092,70%20112,72%2092,74%20100,94%2080,86%2072,106%2064,86%2044,94%2052,74%2032,72%2052,70%2044,50%2064,58%22%20stroke-opacity=%220.042%22/%3E%3Ccircle%20cx=%2272%22%20cy=%2272%22%20r=%225%22%20stroke-opacity=%220.045%22/%3E%3Cpath%20d=%22M0,16%20Q16,16%2016,0%20M144,16%20Q128,16%20128,0%20M0,128%20Q16,128%2016,144%20M144,128%20Q128,128%20128,144%22%20stroke-opacity=%220.036%22/%3E%3Ccircle%20cx=%2272%22%20cy=%228%22%20r=%221.6%22%20fill=%22%239a3412%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2272%22%20cy=%22136%22%20r=%221.6%22%20fill=%22%239a3412%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%228%22%20cy=%2272%22%20r=%221.6%22%20fill=%22%239a3412%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%22136%22%20cy=%2272%22%20r=%221.6%22%20fill=%22%239a3412%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 96% 32%,rgba(249,115,22,.16),transparent 46%),
+        radial-gradient(ellipse at 6% 4%,rgba(251,191,36,.24),transparent 44%);
+      background-repeat:repeat,no-repeat,no-repeat;
+      background-size:144px 144px,auto,auto
+    }
+    body.dark{
+      background-color:#0b0a0d;
+      background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22144%22%20height=%22144%22%20viewBox=%220%200%20144%20144%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23fbbf24%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpolygon%20points=%2272,38%2080,58%20100,50%2092,70%20112,72%2092,74%20100,94%2080,86%2072,106%2064,86%2044,94%2052,74%2032,72%2052,70%2044,50%2064,58%22%20stroke-opacity=%220.036%22/%3E%3Ccircle%20cx=%2272%22%20cy=%2272%22%20r=%225%22%20stroke-opacity=%220.04%22/%3E%3Cpath%20d=%22M0,16%20Q16,16%2016,0%20M144,16%20Q128,16%20128,0%20M0,128%20Q16,128%2016,144%20M144,128%20Q128,128%20128,144%22%20stroke-opacity=%220.03%22/%3E%3Ccircle%20cx=%2272%22%20cy=%228%22%20r=%221.6%22%20fill=%22%23fbbf24%22%20fill-opacity=%220.035%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%228%22%20cy=%2272%22%20r=%221.6%22%20fill=%22%23fbbf24%22%20fill-opacity=%220.035%22%20stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 12% 0%,rgba(217,38,28,.11),transparent 40%);
+      background-repeat:repeat,no-repeat;
+      background-size:144px 144px,auto
+    }
+    .top-bar{background:rgba(249,237,217,.88);border-bottom:1px solid rgba(140,68,26,.11)}
+    body.dark .top-bar{background:rgba(11,10,13,.88)}
+
+    /* 2) Hero Paneli: Siyah Kısım Yerine Zengin Kırmızı -> Alev Turuncu Gradyan */
+    .hero{
+      background:
+        radial-gradient(circle at 80% 50%,rgba(255,216,112,.52) 0%,rgba(255,108,42,.22) 34%,transparent 65%),
+        linear-gradient(122deg,#8c0d16 0%,#c4171c 34%,#e53a14 70%,#ff7e1b 100%);
+      border:1px solid rgba(255,236,196,.24);
+      box-shadow:0 20px 48px rgba(176,28,18,.28)
+    }
+    .hero-btn{background:#fffdf9;color:#a81318;box-shadow:0 8px 22px rgba(110,14,12,.26)}
+    .hero-btn:hover{background:#fef3c7;color:#7f1d1d}
+    .hero-btn.ghost{background:rgba(122,12,18,.30);color:#fff;border:1.5px solid rgba(255,240,210,.45)}
+    .hero-btn.ghost:hover{background:rgba(122,12,18,.48)}
+
+    /* 3) Sol Menü & Hesabım Kartı: Daha Geniş (258px), Sıcak Kırmızı-Krem Tonlu */
+    @media(min-width:1100px){
+      .app-main{padding:28px 36px 110px 308px}
+      .bottom-nav{
+        left:max(18px,calc((100vw - 1440px)/2 + 22px));
+        top:150px;width:258px;max-width:258px;padding:12px;gap:8px;border-radius:24px;
+        background:linear-gradient(180deg,#fffaf2 0%,#fcf1e1 100%);
+        border:1px solid rgba(168,78,32,.14);
+        box-shadow:0 10px 30px rgba(126,64,22,.09)
+      }
+      .nav-btn{height:50px;padding:0 14px;gap:13px;border-radius:15px;font-size:14px;font-weight:700;color:#4a352b}
+      .nav-icon-wrap{width:38px;height:38px;border-radius:12px;background:#f4e2ca;color:#9a2a16}
+      .nav-btn:hover{background:rgba(217,38,28,.08);color:#9a1414}
+      .nav-btn.active{background:linear-gradient(135deg,rgba(217,38,28,.13),rgba(249,115,22,.13));color:#9e1612;box-shadow:inset 0 0 0 1px rgba(217,38,28,.16)}
+      .nav-btn.active .nav-icon-wrap{background:linear-gradient(135deg,#b91c1c,#f95c16);color:#fff;box-shadow:0 4px 12px rgba(217,38,28,.28)}
+
+      .account-rail{
+        left:max(18px,calc((100vw - 1440px)/2 + 22px));
+        top:350px;width:258px;max-height:calc(100vh - 372px);
+        padding:16px;gap:11px;border-radius:24px;
+        background:linear-gradient(180deg,#fffaf2 0%,#fcf1e1 100%);
+        border:1px solid rgba(168,78,32,.14);
+        box-shadow:0 10px 30px rgba(126,64,22,.09)
+      }
+      .ar-ava{width:42px;height:42px;border-radius:13px;font-size:15px;background:linear-gradient(135deg,#a8141a 0%,#ea580c 100%);box-shadow:0 6px 14px rgba(185,28,28,.26)}
+      .ar-name{font-size:14px;color:#1d120e}
+      .ar-sub{font-size:11px;color:#7d6558}
+      .ar-item,.ar-mini-row{background:#f5e6d2;border:1px solid rgba(168,78,32,.11);border-radius:13px;padding:10px 12px;font-size:13px;color:#2b1a14}
+      .ar-item:hover,.ar-item.active,.ar-mini-row:hover{background:#f0d8bc;border-color:rgba(217,38,28,.30);color:#9e1612}
+      .ar-pill{background:#fffdf9;color:#b91c1c;border-color:rgba(185,28,28,.16);padding:3px 8px;font-size:11px}
+      .ar-open-btn{padding:11px 14px;border-radius:14px;font-size:13px;background:linear-gradient(135deg,#b91c1c 0%,#e64916 60%,#f59e0b 100%);color:#fff;box-shadow:0 8px 20px rgba(185,28,28,.26)}
+      .ar-open-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+      body.dark .bottom-nav,body.dark .account-rail{background:var(--card);border-color:var(--border)}
+      body.dark .nav-btn{color:var(--ink2)}
+      body.dark .nav-icon-wrap{background:var(--soft);color:var(--ink2)}
+      body.dark .ar-item,body.dark .ar-mini-row{background:var(--soft);color:var(--ink)}
+      body.dark .ar-pill{background:var(--card);color:var(--accent2)}
+    }
+
+    /* 4) Kibar, Temiz Restoran Kartı Tasarımı (2. Fotodaki Stil) */
+    .stores-grid{gap:20px 18px}
+    .store-card{
+      background:transparent;border:none;border-radius:18px;box-shadow:none;overflow:visible;gap:0;
+      transition:transform .2s ease
+    }
+    .store-card:hover{transform:translateY(-3px);box-shadow:none;border-color:transparent}
+    .sc-media{
+      position:relative;width:100%;aspect-ratio:16/10;min-height:158px;
+      border-radius:16px;overflow:hidden;background-size:cover!important;background-position:center!important;
+      box-shadow:0 4px 16px rgba(90,44,18,.10);border:1px solid rgba(120,68,26,.08)
+    }
+    .sc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s ease}
+    .store-card:hover .sc-media img{transform:scale(1.04)}
+    .sc-media::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(15,10,8,.10) 0%,transparent 35%,rgba(15,10,8,.28) 100%);
+      pointer-events:none
+    }
+    .sc-media-top{position:absolute;top:10px;left:10px;right:10px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .sc-media-badges{display:flex;gap:5px;flex-wrap:wrap}
+    .sc-feat-tag{
+      position:absolute;right:10px;bottom:10px;z-index:2;
+      background:rgba(20,16,14,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;letter-spacing:.01em
+    }
+    .sc-body-clean{padding:9px 3px 2px;display:flex;flex-direction:column;gap:4px}
+    .sc-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .sc-title-left{display:flex;align-items:center;gap:6px;min-width:0}
+    .sc-ver-ic{color:#e11d48;display:inline-flex;flex-shrink:0}
+    .sc-name{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sc-rate{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:var(--ink);flex-shrink:0}
+    .sc-rate svg{color:#e11d48;fill:#e11d48;stroke:#e11d48;width:13px;height:13px}
+    .sc-rate small{font-weight:600;color:var(--sub);font-size:12px}
+    .sc-sub-line{
+      font-size:12.5px;font-weight:500;color:var(--sub);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sc-del-line{
+      display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:1px
+    }
+    .sc-del-line svg{width:14px;height:14px;color:var(--sub);flex-shrink:0}
+    .sc-old-fee{text-decoration:line-through;color:var(--muted);font-weight:500}
+    .sc-free-txt{color:#e11d48;font-weight:700}
+    body.dark .sc-free-txt{color:#fb7185}
+    @media(max-width:767px){
+      .sc-media{aspect-ratio:16/9.5;min-height:164px;border-radius:16px}
+      .sc-name{font-size:15px}
+      .sc-sub-line,.sc-del-line{font-size:12px}
+    }
+    /* ===== YENİ ARKA PLAN DESENİ + SEÇİLİ KART RENGİ + GÜÇLÜ HERO IŞIĞI + GENİŞ SOL MENÜ + GÖL HAREKETİ ===== */
+    /* 1) Yeni Sade & Şeffaf Arka Plan Deseni (Kavisli Elmas Dokusu) */
+    body{
+      background-color:#f9edd9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%20viewBox=%220%200%20120%20120%22%3E%3Cg%20fill=%22none%22%20stroke=%22%239a3412%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M60,12%20Q74,46%20108,60%20Q74,74%2060,108%20Q46,74%2012,60%20Q46,46%2060,12%20Z%22%20stroke-opacity=%220.045%22/%3E%3Cpolygon%20points=%2260,44%2076,60%2060,76%2044,60%22%20stroke-opacity=%220.04%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%222.2%22%20fill=%22%239a3412%22%20fill-opacity=%220.045%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M0,18%20Q18,18%2018,0%20M120,18%20Q102,18%20102,0%20M0,102%20Q18,102%2018,120%20M120,102%20Q102,102%20102,120%22%20stroke-opacity=%220.038%22/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 96% 32%,rgba(249,115,22,.16),transparent 46%),
+        radial-gradient(ellipse at 6% 4%,rgba(251,191,36,.24),transparent 44%);
+      background-repeat:repeat,no-repeat,no-repeat;
+      background-size:120px 120px,auto,auto
+    }
+    body.dark{
+      background-color:#0b0a0d;
+      background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%20viewBox=%220%200%20120%20120%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23fbbf24%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M60,12%20Q74,46%20108,60%20Q74,74%2060,108%20Q46,74%2012,60%20Q46,46%2060,12%20Z%22%20stroke-opacity=%220.038%22/%3E%3Cpolygon%20points=%2260,44%2076,60%2060,76%2044,60%22%20stroke-opacity=%220.035%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%222.2%22%20fill=%22%23fbbf24%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M0,18%20Q18,18%2018,0%20M120,18%20Q102,18%20102,0%20M0,102%20Q18,102%2018,120%20M120,102%20Q102,102%20102,120%22%20stroke-opacity=%220.03%22/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 12% 0%,rgba(217,38,28,.11),transparent 40%);
+      background-repeat:repeat,no-repeat;
+      background-size:120px 120px,auto
+    }
+
+    /* 2) Seçili Kategori Kartı: Koyu Siyahlık Yerine Canlı Kızıl -> Mercan -> Sıcak Turuncu */
+    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
+      background:linear-gradient(145deg,#b91c1c 0%,#e03c15 54%,#f58216 100%);
+      color:#ffffff;
+      border-color:rgba(255,244,224,.28);
+      box-shadow:0 12px 26px rgba(217,52,20,.30)
+    }
+
+    /* 3) Hero Yemek Fotoğrafı Arkasındaki Işık Artışı + Akıcı Göl Hareketi */
+    .hero{
+      background:
+        radial-gradient(circle at 77% 50%,rgba(255,238,168,.72) 0%,rgba(255,162,64,.34) 30%,transparent 62%),
+        linear-gradient(122deg,#8c0d16 0%,#c4171c 34%,#e53a14 70%,#ff7e1b 100%)
+    }
+    .hero-backdrop{
+      width:104%;height:104%;
+      background:radial-gradient(circle,rgba(255,250,224,.82) 0%,rgba(255,214,122,.42) 42%,rgba(255,140,60,0) 72%);
+      filter:blur(8px)
+    }
+    @keyframes heroGolFlow{
+      0%{transform:translate(-50%,-50%) rotate(70deg) translate3d(0,0,0)}
+      100%{transform:translate(-50%,-50%) rotate(70deg) translate3d(160px,0,0)}
+    }
+    .hero::before{
+      left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+      width:260%!important;height:520%!important;
+      opacity:.64;
+      will-change:transform;
+      animation:heroGolFlow 28s linear infinite!important
+    }
+
+    /* 4) Sol Menü Sütunu: Biraz Daha Geniş (280px) — Boşluğu Dengeler */
+    @media(min-width:1100px){
+      .app-main{padding:28px 36px 110px 330px}
+      .bottom-nav,.account-rail{
+        left:max(18px,calc((100vw - 1440px)/2 + 22px));
+        width:280px;max-width:280px
+      }
+      .nav-btn{height:52px;font-size:14.5px}
+      .ar-item,.ar-mini-row{padding:11px 13px;font-size:13.5px}
+    }
+
+    /* 5) Hızlı Mutfak / Yemek Filtre Şeridi */
+    .cuisine-rail{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;scrollbar-width:none}
+    .cuisine-rail::-webkit-scrollbar{display:none}
+    .cuisine-chip{
+      border:1px solid rgba(140,68,26,.14);background:var(--card);color:var(--ink2);
+      border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;
+      white-space:nowrap;cursor:pointer;flex-shrink:0;box-shadow:0 2px 6px rgba(110,64,22,.04)
+    }
+    .cuisine-chip:hover{border-color:var(--accent);color:var(--accent)}
+    .cuisine-chip.active{background:linear-gradient(135deg,#b91c1c,#e64916);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(185,28,28,.24)}
+    /* ===== SOL MENÜ & HESABIM: DENGELİ BOŞLUKLAR + ARAMA GİZLENİNCE AKICI HAREKET ===== */
+    @media(min-width:1100px){
+      .bottom-nav{
+        top:148px;
+        transition:top .24s cubic-bezier(.22,1,.36,1)
+      }
+      .account-rail{
+        top:362px;
+        max-height:calc(100vh - 384px);
+        transition:top .24s cubic-bezier(.22,1,.36,1),max-height .24s cubic-bezier(.22,1,.36,1)
+      }
+      /* Arama çubuğu gizlenince (top-bar.compact) iki panel birlikte yumuşakça yukarı kayar */
+      body:has(.top-bar.compact) .bottom-nav{
+        top:78px
+      }
+      body:has(.top-bar.compact) .account-rail{
+        top:292px;
+        max-height:calc(100vh - 314px)
+      }
+    }
   </style>
 </head>
 <body>
@@ -1159,6 +1480,7 @@
         SUPABASE_ANON_KEY: 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l',
         PMTILES_URL: '',   // Örn: 'https://maps.sarga.tm/turkmenistan.pmtiles'
         GEOCODER_URL: '',  // İleride kendi Worker/Photon adresiniz (boşsa önbellekli Nominatim)
+        SHOW_DEMO_STORES: true,
         currency: 'm.'
       };
       let sb = null, sbLoadPromise = null, lastSyncAt = 0;
@@ -1378,9 +1700,36 @@
       let BLACKLIST = loadJSON(K.BLACKLIST, []);
 
       let STORE_BY_ID = {}, PRODUCT_BY_ID = {};
+      const DEMO_STORES = [
+        { id:'altyn_sac', name:'Altyn Saçak', storeType:'restaurant', type:'food', city:'', desc:'Pilav, mantı, kebap', cats:['tagamlar'], coverUrl:'demo-plov.jpg', grad:'linear-gradient(135deg,#c8281c,#f59e0b)', eta:'25–35 dk', rating:'4.9', reviewCount:42, hours:'09:00–23:00', isOpen:true, is24h:false, isFeatured:true, phone:'+993 65 11 11 01', minOrder:30, deliveryFee:10, freeDeliveryOver:100, freeGiftOver:150, freeGiftText:'1 L Soğuk İçecek', firstOrderDiscount:10 },
+        { id:'tazze_bowl', name:'Tazze Bowl & Salata', storeType:'restaurant', type:'food', city:'', desc:'Sağlıklı bowl, salata', cats:['tagamlar'], coverUrl:'demo-bowl.jpg', grad:'linear-gradient(135deg,#16a34a,#65a30d)', eta:'30–40 dk', rating:'4.7', reviewCount:19, hours:'10:00–22:30', isOpen:true, is24h:false, isFeatured:true, phone:'+993 65 11 11 19', minOrder:35, deliveryFee:0, oldDeliveryFee:12, freeDeliveryOver:0, firstOrderFree:true },
+        { id:'dost_pizza', name:'Dost Pizza & Burger', storeType:'restaurant', type:'food', city:'', desc:'Odun fırını pizza, burger', cats:['tagamlar','suw'], coverUrl:'demo-pizza.jpg', grad:'linear-gradient(135deg,#dc2626,#f97316)', eta:'25–35 dk', rating:'4.8', reviewCount:64, hours:'00:00–24:00', isOpen:true, is24h:true, isFeatured:true, phone:'+993 65 11 11 02', minOrder:40, deliveryFee:0, oldDeliveryFee:10, freeDeliveryOver:120, firstOrderFree:true },
+        { id:'kozde_durum', name:'Közde Dürüm & Kebap', storeType:'restaurant', type:'food', city:'', desc:'Izgara dürüm, şiş kebap', cats:['tagamlar'], coverUrl:'demo-doner.jpg', grad:'linear-gradient(135deg,#b91c1c,#ea580c)', eta:'20–30 dk', rating:'4.9', reviewCount:31, hours:'10:00–23:30', isOpen:true, is24h:false, isFeatured:false, phone:'+993 65 11 11 21', minOrder:25, deliveryFee:8, freeDeliveryOver:90 },
+        { id:'tamdyr', name:'Tamdyr Fırın & Pasta', storeType:'restaurant', type:'food', city:'', desc:'Sıcak somsa, tandır, baklava', cats:['corek','tagamlar'], coverUrl:'demo-bakery.jpg', grad:'linear-gradient(135deg,#d97706,#fbbf24)', eta:'20–30 dk', rating:'4.8', reviewCount:27, hours:'07:30–21:30', isOpen:true, is24h:false, isFeatured:true, bakingNextAt:new Date(Date.now()+15*60000).toISOString(), phone:'+993 65 11 11 03', minOrder:20, deliveryFee:0, oldDeliveryFee:8, freeDeliveryOver:80, firstOrderFree:true }
+      ];
+      const DEMO_EXTRA_PRODUCTS = [
+        { id:'tb1', storeId:'tazze_bowl', cat:'Bowl', title:'Avokadolu Izgara Tavuk Bowl', unit:'420 g', price:58, dietTags:['Helal','Glütensiz'], deal:true, inStock:true, options:[{name:'Ekstra Avokado',price:12,stock:15}] },
+        { id:'tb2', storeId:'tazze_bowl', cat:'Salata', title:'Akdeniz Peynirli Çıtır Salata', unit:'350 g', price:44, dietTags:['Vejetaryen'], inStock:true, options:[] },
+        { id:'kd1', storeId:'kozde_durum', cat:'Dürüm', title:'Közde Dana Şiş Dürüm (Çift Lavaş)', unit:'320 g', price:42, oldPrice:48, dietTags:['Helal','Acılı'], deal:true, inStock:true, options:[{name:'Ekstra Köz Biber',price:5,stock:20}] },
+        { id:'kd2', storeId:'kozde_durum', cat:'Kebap', title:'Adana Kebap Porsiyon & Ayran', unit:'450 g', price:64, dietTags:['Helal','Acılı'], inStock:true, options:[] }
+      ];
+
       function rebuild() {
-        // Filter out textiles & archived/hidden products cleanly
-        STORES = (STORES || []).filter(s => s && !isTextileStore(s));
+        let merged = (STORES || []).filter(s => s && !isTextileStore(s));
+        if (CONFIG.SHOW_DEMO_STORES) {
+          const byId = Object.fromEntries(merged.map(s => [s.id, s]));
+          DEMO_STORES.forEach(d => {
+            if (byId[d.id]) {
+              if (!byId[d.id].coverUrl && d.coverUrl) byId[d.id].coverUrl = d.coverUrl;
+              if (!byId[d.id].reviewCount && d.reviewCount) byId[d.id].reviewCount = d.reviewCount;
+            } else {
+              merged.push({ ...d });
+            }
+          });
+          const pById = Object.fromEntries((PRODUCTS || []).map(p => [p.id, p]));
+          DEMO_EXTRA_PRODUCTS.forEach(dp => { if (!pById[dp.id]) PRODUCTS.push({ ...dp }); });
+        }
+        STORES = merged;
         STORE_BY_ID = Object.fromEntries(STORES.map(s => [s.id, s]));
         PRODUCT_BY_ID = Object.fromEntries((PRODUCTS || []).map(p => [p.id, p]));
       }
@@ -1892,7 +2241,7 @@
       }
 
       const SECTOR_SUBCATS = {
-        restaurant: ['Tümü','Ana Yemek','Pizza','Tandır','İçecek'],
+        restaurant: ['Tümü','Et & Kebap','Balık','Makarna','Pilav & Mantı','Pizza & Burger','Tavuk','Salata & Bowl','Fırın & Tatlı','İçecek'],
         market:     ['Tümü','Süt','Kasap','Meyve','Su','Temizlik','Kahvaltılık'],
         hardware:   ['Tümü','El Aletleri','Tesisat','Elektrik','Boya','Şarj'],
         florist:    ['Tümü','Buketler','Aranjman','Hediye'],
@@ -2189,6 +2538,16 @@
         if (state.fltRating45) list = list.filter(s => Number(storeReviewStats(s.id, s.rating).avg) >= 4.5);
         if (state.fltDiscount) list = list.filter(s => PRODUCTS.some(p => p.storeId === s.id && (p.oldPrice || p.flashPrice || p.promoRule)));
         if (state.fltFavOnly) list = list.filter(s => state.favStores.includes(s.id));
+        if (state.sectorSubCat && state.sectorSubCat !== 'all') {
+          const kw = state.sectorSubCat.split('&').map(x => x.trim());
+          list = list.filter(s => {
+            const hay = (s.name + ' ' + s.desc + ' ' + (s.cats||[]).join(' '));
+            const hasStoreMatch = kw.some(k => fuzzyMatch(k, hay));
+            const hasProdMatch = PRODUCTS.some(p => p.storeId === s.id && isProductAvailable(p) && kw.some(k => fuzzyMatch(k, (p.title||'') + ' ' + (p.cat||''))));
+            return hasStoreMatch || hasProdMatch;
+          });
+        }
+
 
         return list.sort((a, b) => {
           const aFar = isStoreTooFar(a) ? 1 : 0, bFar = isStoreTooFar(b) ? 1 : 0;
@@ -2213,33 +2572,54 @@
 
       function storeCardHtml(s) {
         const st = getStoreStatus(s), zt = getZoneTerms(s), rv = storeReviewStats(s.id, s.rating);
+        const revCnt = rv.cnt || Number(s.reviewCount || 0);
         const extraMin = (s.busyExtraMin||0) + (s.weatherMode?15:0);
         const secObj = SECTORS.find(x => x.id === resolveStoreSector(s)) || SECTORS[5];
         const tooFar = isStoreTooFar(s), km = storeDistanceKm(s);
         const isFav = state.favStores.includes(s.id);
-        return '<div class="store-card' + (!st.canOrder || tooFar ? ' is-closed' : '') + '" data-open-store="' + esc(s.id) + '">' +
-          '<div class="sc-cover" style="background:' + (s.coverUrl ? 'url('+esc(s.coverUrl)+')' : (s.grad||'linear-gradient(135deg,#059669,#14b8a6)')) + ';">' +
-            '<span class="sc-emoji">' + storeAvatarHtml(s) + '</span>' +
-            '<div class="sc-top-right">' +
-              (s.isFeatured ? '<span class="sc-badge spon">Öne Çıkan</span>' : '') +
-              (extraMin > 0 && st.canOrder ? '<span class="sc-badge busy">' + ico('flame','ic-sm') + ' +' + extraMin + ' dk</span>' : '') +
-              '<span class="sc-badge ' + (tooFar ? 'closed' : st.cls) + '">' + esc(tooFar ? 'Teslimat Dışı' : st.label) + '</span>' +
+        const etaTxt = esc(s.eta || '30–40 dk') + (extraMin ? ' (+' + extraMin + ' dk)' : '');
+        const minTxt = zt.minOrder > 0 ? ('Min. ' + fmt(zt.minOrder)) : 'Alt limit yok';
+        const subParts = [etaTxt, minTxt, secObj.label + (s.desc ? ' • ' + s.desc : '')];
+        if (km !== null) subParts.splice(1, 0, km + ' km');
+
+        let delHtml = '';
+        if (zt.deliveryFee === 0 || s.firstOrderFree) {
+          const oldFee = Number(s.oldDeliveryFee || (zt.deliveryFee > 0 ? zt.deliveryFee : 10));
+          delHtml = ico('truck','ic-sm') +
+            (oldFee > 0 ? '<span class="sc-old-fee">' + fmt(oldFee) + '</span>' : '') +
+            '<span class="sc-free-txt">' + (s.firstOrderFree ? 'İlk siparişte ücretsiz teslimat' : 'Ücretsiz teslimat') + '</span>';
+        } else if (s.freeDeliveryOver > 0) {
+          delHtml = ico('truck','ic-sm') + '<span>' + fmt(zt.deliveryFee) + '</span> • <span class="sc-free-txt">' + fmt(s.freeDeliveryOver) + '+ ücretsiz</span>';
+        } else {
+          delHtml = ico('truck','ic-sm') + '<span>Teslimat ' + fmt(zt.deliveryFee) + '</span>';
+        }
+
+        const coverContent = s.coverUrl
+          ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />'
+          : '';
+        const rosetteSvg = '<span class="sc-ver-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:2.1;"><path d="M12 3l2.1 1.6 2.6-.3.9 2.5 2.3 1.3-.3 2.6L21 13l-1.4 2.2.3 2.6-2.3 1.3-.9 2.5-2.6-.3L12 21l-2.1-1.6-2.6.3-.9-2.5-2.3-1.3.3-2.6L3 13l1.4-2.2-.3-2.6 2.3-1.3.9-2.5 2.6.3L12 3z"/><circle cx="12" cy="12" r="2.2"/></svg></span>';
+
+        return '<article class="store-card' + (!st.canOrder || tooFar ? ' is-closed' : '') + '" data-open-store="' + esc(s.id) + '">' +
+          '<div class="sc-media" style="background:' + (s.grad || 'linear-gradient(135deg,#c8281c,#f59e0b)') + ';">' +
+            coverContent +
+            '<div class="sc-media-top">' +
+              '<div class="sc-media-badges">' +
+                (tooFar ? '<span class="sc-badge closed">Teslimat Dışı</span>' : (!st.canOrder ? '<span class="sc-badge ' + st.cls + '">' + esc(st.label) + '</span>' : '')) +
+                (extraMin > 0 && st.canOrder ? '<span class="sc-badge busy">' + ico('flame','ic-sm') + ' +' + extraMin + ' dk</span>' : '') +
+              '</div>' +
               '<button type="button" class="sc-fav-btn' + (isFav?' on':'') + '" data-fav-store="' + esc(s.id) + '" aria-label="Favori"><svg class="ic ic-sm' + (isFav?' ic-heart-on':'') + '" viewBox="0 0 24 24">' + ICONS.heart + '</svg></button>' +
             '</div>' +
+            (s.isFeatured ? '<span class="sc-feat-tag">Öne Çıkan</span>' : '') +
           '</div>' +
-          '<div class="sc-body">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-              '<strong style="font-size:15px;letter-spacing:-.02em;">' + esc(s.name) + '</strong>' +
-              '<span style="color:var(--amber);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;">' + starFilled() + esc(rv.avg) + (rv.cnt?' <small style="color:var(--sub);">('+rv.cnt+')</small>':'') + '</span>' +
+          '<div class="sc-body-clean">' +
+            '<div class="sc-title-row">' +
+              '<div class="sc-title-left">' + (s.isFeatured ? rosetteSvg : '') + '<strong class="sc-name">' + esc(s.name) + '</strong></div>' +
+              '<span class="sc-rate">' + starFilled() + '<span>' + esc(rv.avg) + '</span>' + (revCnt ? '<small>(' + revCnt + ')</small>' : '') + '</span>' +
             '</div>' +
-            '<div style="font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:5px;">' + ico(secObj.ic,'ic-sm') + '<span>' + secObj.label + ' • ' + esc(s.desc) + '</span></div>' +
-            '<div class="sc-meta">' +
-              '<span class="sc-pill">' + ico('clock','ic-sm') + ' ' + esc(s.eta||'30–45 dk') + (extraMin?' (+'+extraMin+'m)':'') + '</span>' +
-              (km !== null ? '<span class="sc-pill">' + ico('pin','ic-sm') + ' ' + km + ' km</span>' : '') +
-              (zt.minOrder > 0 ? '<span class="sc-pill">Min. ' + fmt(zt.minOrder) + '</span>' : '<span class="sc-pill free">Alt limit yok</span>') +
-              (zt.deliveryFee === 0 ? '<span class="sc-pill free">Ücretsiz Teslimat</span>' : (s.freeDeliveryOver > 0 ? '<span class="sc-pill free">' + fmt(s.freeDeliveryOver) + '+ Ücretsiz</span>' : '<span class="sc-pill">Teslimat ' + fmt(zt.deliveryFee) + '</span>')) +
-            '</div>' +
-          '</div></div>';
+            '<div class="sc-sub-line">' + subParts.join(' • ') + '</div>' +
+            '<div class="sc-del-line">' + delHtml + '</div>' +
+          '</div>' +
+        '</article>';
       }
 
       function productCardHtml(p, showStore) {
@@ -2295,6 +2675,7 @@
                 '<button type="button" class="hero-btn ghost" id="openToolsBtn2">' + ico('grid','ic-sm') + ' Araçlar & Listeler</button>' +
               '</div><div class="hero-art" aria-hidden="true"><div class="hero-backdrop"></div><img src="' + esc(ACTIVE_HERO_SLIDE.src) + '" alt="' + esc(ACTIVE_HERO_SLIDE.alt) + '" decoding="async" fetchpriority="high" onerror="var n=Number(this.dataset.fb||0);if(n===0){this.dataset.fb=1;this.src=\'burger-hero.webp\';var b=this.nextElementSibling;if(b)b.textContent=\'Sıcak • Taze • Kapında\'}else if(n===1){this.dataset.fb=2;this.src=\'burger-hero.png\'}else{this.style.display=\'none\'}" /><div class="hero-art-badge">' + esc(ACTIVE_HERO_SLIDE.badge) + '</div></div></div>' : '') +
           renderSectorRail() +
+          (state.sector === 'all' ? '<div class="cuisine-rail">' + ['Tümü','Et & Kebap','Balık','Makarna','Pilav & Mantı','Pizza & Burger','Salata & Bowl','Fırın & Tatlı'].map(c => '<button type="button" class="cuisine-chip' + ((state.sectorSubCat==='all'&&c==='Tümü')||state.sectorSubCat===c?' active':'') + '" data-subcat="' + esc(c==='Tümü'?'all':c) + '">' + esc(c) + '</button>').join('') + '</div>' : '') +
           (subCats.length ? '<div class="chips">' + subCats.map(sc => '<button type="button" class="chip' + ((state.sectorSubCat==='all'&&sc==='Tümü')||state.sectorSubCat===sc?' active':'') + '" data-subcat="' + esc(sc==='Tümü'?'all':sc) + '">' + esc(sc) + '</button>').join('') + '</div>' : '') +
           (state.sector === 'hardware' || state.sector === 'florist' ?
             '<div class="chips">' + [['all','Tüm Fiyatlar'],['0-30','≤ 30 m.'],['30-100','30–100 m.'],['100+','100+ m.']].map(([k,l]) => '<button type="button" class="chip'+(state.priceRange===k?' active':'')+'" data-prange="'+k+'">'+l+'</button>').join('') +

@@ -1,9 +1,7 @@
 /* =====================================================================
- * SARGA REALTIME BRIDGE (sarga-bridge.js)
- * Tüm portallara (index.html, kurye.html, sarga-admin.html, dukan-v30.html)
- * tek satırla eklenir: <script src="./sarga-bridge.js"></script>
- * HQ'dan yapılan ayarları, duyuruları, zorunlu hukuki sürümleri ve
- * Force Update sinyallerini Supabase üzerinden tüm cihazlara canlı iletir.
+ * SARGA REALTIME BRIDGE v2 (sarga-bridge.js)
+ * Tüm portallara (Müşteri, Dükkan, Kurye, Kurumsal Admin) eklenir:
+ * <script src="./sarga-bridge.js"></script>
  * ===================================================================== */
 (function () {
   'use strict';
@@ -11,7 +9,6 @@
   const SUPABASE_URL = 'https://zkypuqmwovjuuplirzig.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l';
 
-  // Hangi portalda çalıştığını dosya adından veya başlıktan otomatik algıla
   const path = (location.pathname + ' ' + document.title).toLowerCase();
   const PORTAL = path.includes('admin') || path.includes('hq') ? 'admin'
     : (path.includes('kurye') || path.includes('kurýer') ? 'courier'
@@ -27,6 +24,10 @@
     sarga_hq_cross_sell_v4: 'cross_sell',
     sarga_hq_couriers_v4: 'couriers_cfg'
   };
+
+  function safeRun(queryPromiseLike) {
+    return Promise.resolve(queryPromiseLike).catch(() => null);
+  }
 
   let sbClient = null;
   function getClient() {
@@ -51,7 +52,6 @@
     });
   }
 
-  // 1) ADMIN PANELİNDEN YAPILAN AYAR KAYITLARINI OTOMATİK SUPABASE sarga_config'E YAZ
   if (PORTAL === 'admin') {
     const origSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) {
@@ -62,24 +62,22 @@
           const parsed = JSON.parse(v);
           getClient().then(c => {
             if (!c) return;
-            c.from('sarga_config').upsert([{ key: cfgKey, value: parsed, updated_at: new Date().toISOString() }]).catch(() => {});
+            safeRun(c.from('sarga_config').upsert([{ key: cfgKey, value: parsed, updated_at: new Date().toISOString() }]));
           });
         } catch {}
       }
     };
 
-    // Force Update düğmesine basıldığında tüm cihazlara canlı sinyal gönder
     document.addEventListener('click', e => {
       if (e.target && e.target.closest && e.target.closest('#forceUpdateBtn')) {
         getClient().then(c => {
           if (!c) return;
-          c.from('sarga_config').upsert([{ key: 'force_update', value: { version: 'v' + Date.now(), ts: Date.now() }, updated_at: new Date().toISOString() }]).catch(() => {});
+          safeRun(c.from('sarga_config').upsert([{ key: 'force_update', value: { version: 'v' + Date.now(), ts: Date.now() }, updated_at: new Date().toISOString() }]));
         });
       }
     }, true);
   }
 
-  // 2) TÜM CİHAZLARA CANLI DUYURU BANDI & ZORUNLU HUKUKİ ONAY EKRANI
   function showTopBanner(id, text, bg) {
     let el = document.getElementById(id);
     if (!text) { if (el) el.remove(); return; }
@@ -98,8 +96,7 @@
     const doc = legalObj[docKey];
     if (!doc || !doc.ver) return;
     const accKey = 'sarga_legal_ok_' + docKey;
-    const acceptedVer = localStorage.getItem(accKey);
-    if (acceptedVer === doc.ver) return;
+    if (localStorage.getItem(accKey) === doc.ver) return;
 
     if (!doc.mandatory) {
       showTopBanner('sargaLegalInfo', 'Sözleşme güncellendi (' + doc.ver + '): ' + doc.text, '#2563eb');
@@ -126,7 +123,7 @@
         const prof = localStorage.getItem('sm_kurye_prof_v4') || localStorage.getItem('sm_profile_v1') || '{}';
         let actor = PORTAL;
         try { const p = JSON.parse(prof); actor = (p.name || PORTAL) + (p.phone ? (' (' + p.phone + ')') : ''); } catch {}
-        c.from('legal_acceptances').insert([{ actor, portal: PORTAL, doc_key: docKey, version: doc.ver }]).catch(() => {});
+        safeRun(c.from('legal_acceptances').insert([{ actor, portal: PORTAL, doc_key: docKey, version: doc.ver }]));
       });
     });
   }
@@ -134,23 +131,15 @@
   function applyConfigRow(row) {
     if (!row || !row.key) return;
     const k = row.key, val = row.value;
-
-    // 1) Local mirror so existing modules immediately see updated config
     const reverseKey = Object.keys(KEY_MAP).find(lk => KEY_MAP[lk] === k);
     if (reverseKey && PORTAL !== 'admin') {
       try { localStorage.setItem(reverseKey, JSON.stringify(val)); } catch {}
     }
-
-    // 2) Live announcements per portal
     if (k === 'cms' && val) {
       if (PORTAL === 'courier') showTopBanner('sargaFleetNotice', val.fleetNotice ? ('Operasyon Duyurusu: ' + val.fleetNotice) : '', '#2563eb');
       if (PORTAL === 'store')   showTopBanner('sargaStoreNotice', val.storeNotice ? ('Sarga Merkez: ' + val.storeNotice) : '', '#4f46e5');
     }
-
-    // 3) Legal gate
     if (k === 'legal') checkMandatoryLegal(val);
-
-    // 4) Force Update trigger
     if (k === 'force_update' && val && val.ts && PORTAL !== 'admin') {
       const seenTs = Number(sessionStorage.getItem('sarga_fu_seen') || 0);
       if (seenTs && val.ts > seenTs) {
@@ -161,30 +150,26 @@
     }
   }
 
-  // 3) DÜKKAN PANELİ CANLI ÇEVRİMİÇİ KALP ATIŞI (HEARTBEAT)
   function startStoreHeartbeat(client) {
     if (PORTAL !== 'store') return;
     const ping = () => {
       const sid = localStorage.getItem('sm_active_store_id') || localStorage.getItem('dukan_store_id');
       if (sid && navigator.onLine) {
-        client.from('stores').update({ last_ping_at: new Date().toISOString() }).eq('id', sid).catch(() => {});
+        safeRun(client.from('stores').update({ last_ping_at: new Date().toISOString() }).eq('id', sid));
       }
     };
     ping();
     setInterval(ping, 60000);
   }
 
-  // 4) BAŞLAT & SUPABASE REALTIME DİNLE
   getClient().then(async client => {
     if (!client) return;
     window.SARGA_SB = client;
     window.SARGA_PORTAL = PORTAL;
-
     try {
       const { data } = await client.from('sarga_config').select('*');
       if (Array.isArray(data)) data.forEach(applyConfigRow);
     } catch {}
-
     try {
       client.channel('sarga_global_bridge_' + PORTAL)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'sarga_config' }, payload => {
@@ -192,7 +177,6 @@
         })
         .subscribe();
     } catch {}
-
     startStoreHeartbeat(client);
   });
 })();

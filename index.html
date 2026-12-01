@@ -1282,12 +1282,20 @@
       <div class="sheet-handle"></div>
       <h3 class="sheet-title">Konum, Adres Defteri ve Hesap</h3>
       <div class="gps-box">
-        <div>
-          <div style="font-size:10.5px;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Konumla Belirlenen Şehir</div>
-          <div class="gps-city-lock" style="margin-top:4px;"><span id="gpsCityBadge">Aşgabat (GPS bekleniyor)</span></div>
+        <div style="flex:1;min-width:170px;">
+          <div style="font-size:10.5px;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Şehir (Konum veya Elle Seçim)</div>
+          <input id="aCity" list="sargaCitiesList" style="width:100%;margin-top:5px;border:1px solid var(--border-hi);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;outline:none;" placeholder="Şehir seçin veya yazın..." />
+          <div id="gpsCityBadge" style="font-size:10.5px;color:var(--sub);margin-top:4px;font-weight:600;">Aşgabat (GPS bekleniyor)</div>
         </div>
         <button type="button" class="hero-btn" id="detectGpsBtn" style="background:var(--accent);color:#fff;">Konumumu Algıla</button>
       </div>
+      <datalist id="sargaCitiesList">
+        <option value="Balkanabat"></option>
+        <option value="Aşgabat"></option>
+        <option value="Mary"></option>
+        <option value="Türkmenabat"></option>
+        <option value="Daşoguz"></option>
+      </datalist>
 
       <div style="background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1954,16 +1962,28 @@
         });
         return best.name;
       }
+      function setManualCity(cityVal) {
+        const clean = String(cityVal || '').trim();
+        if (!clean) return;
+        state.city = clean;
+        state.gpsLocked = false;
+        localStorage.setItem('sm_city_v7', state.city);
+        localStorage.setItem('sm_city_manual_v1', '1');
+        updateLocationUi();
+      }
       function updateLocationUi() {
         const a = activeAddress();
         const shortAddr = a.address ? a.address.split(',')[0].trim() : '';
         $('topAddrText').textContent = shortAddr ? (state.city + ' • ' + shortAddr) : state.city;
         const lockEl = $('gpsCityBadge');
-        if (lockEl) lockEl.textContent = state.city + (state.gpsLocked ? ' (GPS doğrulandı)' : ' (Konum bekleniyor)');
+        if (lockEl) lockEl.textContent = state.city + (state.gpsLocked ? ' (GPS ile algılandı)' : (localStorage.getItem('sm_city_manual_v1') === '1' ? ' (Elle seçildi)' : ' (Konum bekleniyor)'));
+        if ($('aCity') && document.activeElement !== $('aCity')) $('aCity').value = state.city;
+        if ($('cCity') && document.activeElement !== $('cCity')) $('cCity').value = state.city;
       }
       function detectGpsLocation(silent) {
+        if (silent && localStorage.getItem('sm_city_manual_v1') === '1') return;
         if (!navigator.geolocation) {
-          if (!silent) toast('Konum servisi desteklenmiyor; adresinizi elle yazabilirsiniz.');
+          if (!silent) toast('Konum servisi desteklenmiyor; şehrinizi elle yazabilirsiniz.');
           return;
         }
         if (!silent) toast('Konumunuz algılanıyor...');
@@ -1987,6 +2007,7 @@
           }
           state.city = detectedCity;
           localStorage.setItem('sm_city_v7', state.city);
+          if (!silent) localStorage.removeItem('sm_city_manual_v1');
           if (!autoAddr) autoAddr = state.city + ' (' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ')';
           const prev = activeAddress();
           if (!prev.address || !silent) {
@@ -2802,7 +2823,7 @@
           '<form id="checkoutForm" class="card-box">' +
             (!state.otpUser ? '<div style="font-size:11.5px;color:var(--sub);background:var(--soft);padding:8px 10px;border-radius:10px;">' + t('guest_fast') + '</div>' : '') +
             '<div class="pay-row"><div class="field"><label>Adınız Soyadınız *</label><input id="cName" required value="' + esc(a.name||state.otpUser?.name||(state.qrTable?(state.qrTable+' Misafiri'):'')) + '" /></div><div class="field"><label>Telefon *</label><input id="cPhone" ' + (state.qrTable?'':'required ') + 'value="' + esc(a.phone||state.otpUser?.phone||'') + '" placeholder="65 12 34 56" /></div></div>' +
-            (!state.qrTable ? '<div class="gps-box" style="padding:9px 11px;"><span style="font-size:12px;font-weight:700;">' + ico('pin','ic-sm') + ' Şehir: <b>' + esc(state.city) + '</b> (Konum)</span><div style="display:flex;gap:5px;"><button type="button" class="section-link" id="chkGpsBtn">Konumdan Doldur</button><button type="button" class="section-link" id="chkAddrBookBtn">Adres Defteri</button></div></div><div class="field"><label>Teslimat Adresi *</label><textarea id="cAddress" required rows="2">' + esc(a.address||'') + '</textarea></div>' : '') +
+            (!state.qrTable ? '<div class="gps-box" style="padding:9px 11px;"><div style="display:flex;align-items:center;gap:6px;flex:1;min-width:170px;">' + ico('pin','ic-sm') + '<span style="font-size:12px;font-weight:700;">Şehir:</span><input id="cCity" list="sargaCitiesList" required value="' + esc(state.city) + '" style="flex:1;min-width:110px;max-width:190px;border:1px solid var(--border-hi);border-radius:9px;padding:5px 9px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700;outline:none;" placeholder="Şehir seçin veya yazın" /></div><div style="display:flex;gap:5px;"><button type="button" class="section-link" id="chkGpsBtn">Konumdan Doldur</button><button type="button" class="section-link" id="chkAddrBookBtn">Adres Defteri</button></div></div><div class="field"><label>Teslimat Adresi *</label><textarea id="cAddress" required rows="2">' + esc(a.address||'') + '</textarea></div>' : '') +
             '<div class="pay-row"><button type="button" class="pay-opt' + (state.payMethod==='cash'?' active':'') + '" data-pay="cash">' + ico('cash','ic-sm') + ' Nakit</button><button type="button" class="pay-opt' + (state.payMethod==='card'?' active':'') + '" data-pay="card">' + ico('card','ic-sm') + ' Kart</button></div>' +
             (mainSec === 'market' || mainSec === 'hardware' ? '<div class="field"><label>Bir Ürün Tükenirse Ne Yapalım?</label><select id="cMissingPref"><option value="call"'+(state.missingPref==='call'?' selected':'')+'>Beni telefonla arayın</option><option value="substitute"'+(state.missingPref==='substitute'?' selected':'')+'>En yakın muadil ürünü koyun</option><option value="cancel_item"'+(state.missingPref==='cancel_item'?' selected':'')+'>Eksik ürünü iptal edip fiyattan düşün</option></select></div>' : '') +
             (showCutlery ? '<div style="display:flex;flex-direction:column;gap:6px;"><label style="display:flex;gap:8px;font-size:12px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cNoCutlery"'+(state.noCutlery?' checked':'')+' /> Plastik çatal-bıçak / peçete istemiyorum</label><label style="display:flex;gap:8px;font-size:12px;font-weight:600;cursor:pointer;"><input type="checkbox" id="cEcoBag"'+(state.ecoBag?' checked':'')+' /> Kağıt / bez poşet tercih ediyorum</label></div>' : '') +
@@ -2850,10 +2871,12 @@
         }).join('');
       }
 
-      async function submitOrder() {
+     async function submitOrder() {
         const name = $('cName').value.trim();
         const phone = ($('cPhone')?.value || '').trim() || '—';
         const address = state.qrTable ? ('Salon — ' + state.qrTable) : ($('cAddress')?.value || '').trim();
+        const typedCity = ($('cCity')?.value || '').trim();
+        if (typedCity && typedCity !== state.city) setManualCity(typedCity);
         const allGs = cartGroups();
         const gs = state.checkoutStoreId ? allGs.filter(g => g.store.id === state.checkoutStoreId) : allGs;
         if (!gs.length) return;
@@ -3268,6 +3291,7 @@
 
       $('topAddrBtn').addEventListener('click', () => {
         const a = activeAddress();
+        if ($('aCity')) $('aCity').value = state.city || '';
         $('aName').value = a.name || '';
         $('aPhone').value = a.phone || '';
         $('aStreet').value = a.street || a.address || '';
@@ -3300,15 +3324,21 @@
         if (el('#copyRefBtn')) { shareDeepLink('Sarga Davet', location.origin + location.pathname + '?ref=' + state.profile.refCode); return; }
         if (el('[data-open-prod]')) { const pid = el('[data-open-prod]').getAttribute('data-open-prod'); $('toolsSheet').classList.remove('open'); state.activeProdId = pid; state.selOpts=[]; state.selWeight=1; renderProductSheet(pid); $('productSheet').classList.add('open'); }
       });
+      $('aCity')?.addEventListener('change', e => {
+        const v = e.target.value.trim();
+        if (v) { setManualCity(v); renderView(false); toast('Şehir değiştirildi: ' + v); }
+      });
       $('saveAddrBtn').addEventListener('click', () => {
         const housing = $('aHousing').value, street =$('aStreet').value.trim();
+        const manualCity = ($('aCity')?.value || '').trim();
+        if (manualCity && manualCity !== state.city) setManualCity(manualCity);
         if (!street) { toast('Mahalle / sokak adresini yazın'); return; }
         const parts = housing === 'house'
           ? [street, $('aHouseNo').value.trim(),$('aLandmark').value.trim()]
           : [street, $('aBldg').value.trim(),$('aFlat').value.trim()];
         const fullAddr = parts.filter(Boolean).join(', ');
         const rec = {
-          label: $('aLabel').value, housing, street,
+          label: $('aLabel').value, housing, city: state.city, street,
           bldg: $('aBldg').value.trim(), flat:$('aFlat').value.trim(),
           houseNo: $('aHouseNo').value.trim(), landmark: $('aLandmark').value.trim(),
           name: $('aName').value.trim(), phone: $('aPhone').value.trim(),
@@ -3319,7 +3349,7 @@
         localStorage.setItem(K.ACTIVE_ADDR_IDX, '0');
         saveJSON(K.ADDRS, state.addresses); saveJSON(K.PROFILE, state.profile);
         updateLocationUi();
-        $('addrSheet').classList.remove('open'); toast('Adres kaydedildi'); renderView(false);
+        $('addrSheet').classList.remove('open'); toast('Adres kaydedildi (' + state.city + ')'); renderView(false);
       });
 
       $('saveRemBtn').addEventListener('click', () => {
@@ -3723,6 +3753,7 @@ function renderSavedAddrList() {
         else if (e.target.id === 'cartNoteInp') { state.cartOrderNote = e.target.value; }
       });
       $('appView').addEventListener('change', e => {
+        if (e.target.id === 'cCity') { setManualCity(e.target.value); return; }
         if (e.target.id === 'cMissingPref') state.missingPref = e.target.value;
         else if (e.target.id === 'cNoCutlery') state.noCutlery = e.target.checked;
         else if (e.target.id === 'cEcoBag') state.ecoBag = e.target.checked;

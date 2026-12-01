@@ -997,7 +997,6 @@
     body.dark .ar-item,body.dark .ar-mini-row,body.dark .sc-pill,body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .pay-opt,body.dark .addr-close-btn{background:var(--soft);color:var(--ink)}
     body.dark .ar-pill{background:var(--card);color:var(--ink)}
     body.dark .nav-btn.active{background:rgba(255,255,255,.12);color:#fff}
-    body.dark .
     /* ===== YENİ KIRMIZI HERO + KİBAR RESTORAN KARTI + GENİŞ SICAK SOL MENÜ + YENİ ŞEFFAF DESEN ===== */
     :root{
       --bg:#f9edd9;--card:#fffdf9;--soft:#f4e3cc;--soft2:#e8d2b4;
@@ -2507,7 +2506,8 @@
           }
           state.liveConnected = true;
           state.loading = false;
-          rebuild(); renderBottomNav(); renderView(false);
+          rebuild(); renderBottomNav();
+          if (state.view !== 'checkout') renderView(false);
 
           // İkincil verileri (yorumlar, kara liste, siparişler) ekran çizildikten sonra arka planda çek
           const secondary = [
@@ -2872,102 +2872,146 @@
       }
 
      async function submitOrder() {
-        const name = $('cName').value.trim();
-        const phone = ($('cPhone')?.value || '').trim() || '—';
-        const address = state.qrTable ? ('Salon — ' + state.qrTable) : ($('cAddress')?.value || '').trim();
-        const typedCity = ($('cCity')?.value || '').trim();
-        if (typedCity && typedCity !== state.city) setManualCity(typedCity);
-        const allGs = cartGroups();
-        const gs = state.checkoutStoreId ? allGs.filter(g => g.store.id === state.checkoutStoreId) : allGs;
-        if (!gs.length) return;
-        const blocked = gs.find(g => BLACKLIST.some(b => b.storeId === g.store.id && b.phone.replace(/\D/g,'') === phone.replace(/\D/g,'')));
-        if (blocked) { toast('Bu dükkan için bu numara kısıtlanmıştır.'); return; }
-        const closedG = gs.find(g => (!g.status.canOrder && !state.qrTable) || g.zoneClosed || g.hasOos || g.minShort > 0);
-        if (closedG) { toast('Sepetteki dükkan kapalı veya stok/limit sorunu var.'); renderView(false); return; }
+        const form = $('checkoutForm');
+        const subBtn = form ? form.querySelector('button[type="submit"]') : null;
+        const origBtnHtml = subBtn ? subBtn.innerHTML : '';
+        const showErr = msg => {
+          toast(msg);
+          if (!form) return;
+          let box = $('checkoutErrBox');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'checkoutErrBox';
+            box.style.cssText = 'background:var(--danger-soft);color:var(--danger);border:1px solid rgba(220,38,38,.3);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;';
+            if (subBtn) form.insertBefore(box, subBtn); else form.appendChild(box);
+          }
+          box.textContent = msg;
+        };
+        if ($('checkoutErrBox')) $('checkoutErrBox').remove();
+        if (subBtn) { subBtn.disabled = true; subBtn.textContent = 'Sipariş gönderiliyor...'; }
 
-        const pin = String(Math.floor(1000 + Math.random()*9000));
-        let earnedCashback = 0;
-        const slotVal = $('cSlot') ? $('cSlot').value : '';
-        const balTot = state.wallet + state.couponBalance;
-        const created = gs.map((g, i) => {
-          const tip = i === 0 ? state.courierTip : 0, dep = i === 0 && state.needDeposit ? 25 : 0;
-          const wDed = i === 0 && state.useWallet ? Math.min(balTot, Math.max(0, g.subtotal - g.discount)) : 0;
-          const tot = Math.max(0, g.total - wDed) + tip + dep;
-          earnedCashback += Math.round(tot * 0.02);
-          return {
-            code: (state.qrTable ? 'QR-' : 'SM-') + Math.floor(100000 + Math.random()*900000),
-            storeId:g.store.id, storeName:g.store.name, status:'new',
-            source: state.qrTable ? 'qr_table' : 'online',
-            channel: state.qrTable ? 'dine_in' : 'online',
-            orderType: state.qrTable ? 'dinein' : state.orderType,
-            tableNo: state.qrTable || '', timeSlot: slotVal,
-            createdAt:Date.now(), customerName:name, customerPhone:phone,
-            address, district: state.district !== 'all' ? state.district : address.split(',')[0].trim(),
-            city:state.city, note:[(state.cartOrderNote||'').trim(), ($('cCourierNote')?.value||'').trim() ? ('Kurye: '+$('cCourierNote').value.trim()) : '', state.noCutlery?'Servis istemiyor':'', state.ecoBag?'Kağıt/bez poşet':'', state.surpriseMode?'Sürpriz/Gönderen gizli':''].filter(Boolean).join(' | '),
-            pay:state.payMethod, courierTip:tip, depositFee:dep, walletUsed:wDed, deliveryPin:pin,
-            contactless:state.contactless, noBell:state.noBell, recipientName:($('cRecip')?.value || '').trim(),
-            requiresCar:g.store.id==='cesme'||g.store.id==='ussat',
-            couponCode:state.appliedCoupon?state.appliedCoupon.code:null, discount:g.discount, deliveryFee:g.deliveryFee,
-            items:g.items.map(it=>({ id:it.p.id, title:it.p.title+(it.p.isWeighted?' ('+it.weight+'kg)':''), unit:it.p.unit, price:it.unitPrice, qty:it.qty, options:it.options })),
-            total:tot, count:g.count
-          };
-        });
+        try {
+          const name = ($('cName')?.value || '').trim();
+          const phone = ($('cPhone')?.value || '').trim() || '—';
+          const address = state.qrTable ? ('Salon — ' + state.qrTable) : ($('cAddress')?.value || '').trim();
+          const typedCity = ($('cCity')?.value || '').trim();
+          if (typedCity && typedCity !== state.city) setManualCity(typedCity);
 
-        // Push to Supabase + Atomic Stock Deduction RPC + Local Sync!
-        const client = await ensureSupabase();
-        for (const o of created) {
-          for (const it of o.items) {
-            const p = PRODUCT_BY_ID[it.id];
-            if (p && p.stockQty !== null && p.stockQty !== undefined) {
-              p.stockQty = Math.max(0, Number(p.stockQty) - Number(it.qty));
-              p.inStock = p.stockQty > 0;
+          const allGs = cartGroups();
+          const gs = state.checkoutStoreId ? allGs.filter(g => g.store.id === state.checkoutStoreId) : allGs;
+          if (!gs.length) { showErr('Sepette geçerli ürün bulunamadı.'); return; }
+
+          const cleanPhNum = phone.replace(/\D/g, '');
+          const blocked = cleanPhNum && gs.find(g => BLACKLIST.some(b => b && b.storeId === g.store.id && String(b.phone || '').replace(/\D/g, '') === cleanPhNum));
+          if (blocked) { showErr('Bu dükkan için bu numara kısıtlanmıştır.'); return; }
+
+          const closedG = gs.find(g => (!g.status.canOrder && !state.qrTable) || g.zoneClosed || g.hasOos || g.minShort > 0);
+          if (closedG) {
+            const why = (!closedG.status.canOrder && !state.qrTable) ? ('Dükkan şu an ' + closedG.status.label)
+              : (closedG.zoneClosed ? 'Seçili teslimat bölgesi kapalı'
+              : (closedG.hasOos ? 'Sepetteki ürünlerden biri tükendi'
+              : ('Minimum sepet tutarı için ' + fmt(closedG.minShort) + ' daha ekleyin')));
+            showErr(why);
+            return;
+          }
+
+          const pin = String(Math.floor(1000 + Math.random() * 9000));
+          let earnedCashback = 0;
+          const slotVal = $('cSlot') ? $('cSlot').value : '';
+          const balTot = state.wallet + state.couponBalance;
+          const created = gs.map((g, i) => {
+            const tip = i === 0 ? state.courierTip : 0, dep = i === 0 && state.needDeposit ? 25 : 0;
+            const wDed = i === 0 && state.useWallet ? Math.min(balTot, Math.max(0, g.subtotal - g.discount)) : 0;
+            const tot = Math.max(0, g.total - wDed) + tip + dep;
+            earnedCashback += Math.round(tot * 0.02);
+            return {
+              code: (state.qrTable ? 'QR-' : 'SM-') + Math.floor(100000 + Math.random() * 900000),
+              storeId: g.store.id, storeName: g.store.name, status: 'new',
+              source: state.qrTable ? 'qr_table' : 'online',
+              channel: state.qrTable ? 'dine_in' : 'online',
+              orderType: state.qrTable ? 'dinein' : state.orderType,
+              tableNo: state.qrTable || '', timeSlot: slotVal,
+              createdAt: Date.now(), customerName: name, customerPhone: phone,
+              address, district: state.district !== 'all' ? state.district : address.split(',')[0].trim(),
+              city: state.city,
+              note: [(state.cartOrderNote || '').trim(), ($('cCourierNote')?.value || '').trim() ? ('Kurye: ' + $('cCourierNote').value.trim()) : '', state.noCutlery ? 'Servis istemiyor' : '', state.ecoBag ? 'Kağıt/bez poşet' : '', state.surpriseMode ? 'Sürpriz/Gönderen gizli' : ''].filter(Boolean).join(' | '),
+              pay: state.payMethod, courierTip: tip, depositFee: dep, walletUsed: wDed, deliveryPin: pin,
+              contactless: state.contactless, noBell: state.noBell, recipientName: ($('cRecip')?.value || '').trim(),
+              requiresCar: g.store.id === 'cesme' || g.store.id === 'ussat',
+              couponCode: state.appliedCoupon ? state.appliedCoupon.code : null, discount: g.discount, deliveryFee: g.deliveryFee,
+              items: g.items.map(it => ({ id: it.p.id, title: it.p.title + (it.p.isWeighted ? (' (' + it.weight + 'kg)') : ''), unit: it.p.unit, price: it.unitPrice, qty: it.qty, options: it.options })),
+              total: tot, count: g.count
+            };
+          });
+
+          const client = await ensureSupabase();
+          for (const o of created) {
+            for (const it of o.items) {
+              const p = PRODUCT_BY_ID[it.id];
+              if (p && p.stockQty !== null && p.stockQty !== undefined) {
+                p.stockQty = Math.max(0, Number(p.stockQty) - Number(it.qty));
+                p.inStock = p.stockQty > 0;
+              }
+              if (client && navigator.onLine) {
+                try { await client.rpc('apply_stock_delta', { p_store_id: o.storeId, p_product_id: it.id, p_delta: -Number(it.qty), p_reason: 'Online ' + o.code }); } catch {}
+              }
             }
             if (client && navigator.onLine) {
-              try { await client.rpc('apply_stock_delta', { p_store_id: o.storeId, p_product_id: it.id, p_delta: -Number(it.qty), p_reason: 'Online ' + o.code }); } catch {}
+              const fullRow = { code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count };
+              const coreRow = { code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, city:o.city, note:o.note, pay_method:o.pay, items:o.items, total:o.total, count:o.count };
+              try {
+                const r1 = await client.from('orders').insert([fullRow]);
+                if (r1 && r1.error) {
+                  const r2 = await client.from('orders').insert([coreRow]);
+                  if (r2 && r2.error) { showErr('Supabase kayıt hatası: ' + r2.error.message); return; }
+                }
+              } catch (dbErr) {
+                showErr('Sunucu bağlantı hatası: ' + (dbErr?.message || String(dbErr)));
+                return;
+              }
             }
-          }
-          if (client && navigator.onLine) {
-            try {
-              const { error } = await client.from('orders').insert([{ code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count }]);
-              if (error) toast('Sunucu kayıt uyarısı: ' + error.message);
-            } catch {}
-          }
-          if (state.qrTable) {
-            const tbls = loadJSON(K.TABLES, []);
-            const tb = tbls.find(x => x.storeId === o.storeId && x.name === state.qrTable);
-            if (tb) {
-              o.items.forEach(it => tb.items.push({ id:it.id, title:it.title, price:it.price, qty:it.qty, course:1, sentToKds:false }));
-              tb.status = 'occupied';
-              saveJSON(K.TABLES, tbls);
+            if (state.qrTable) {
+              const tbls = loadJSON(K.TABLES, []);
+              const tb = tbls.find(x => x.storeId === o.storeId && x.name === state.qrTable);
+              if (tb) {
+                o.items.forEach(it => tb.items.push({ id: it.id, title: it.title, price: it.price, qty: it.qty, course: 1, sentToKds: false }));
+                tb.status = 'occupied';
+                saveJSON(K.TABLES, tbls);
+              }
             }
+            ALL_ORDERS.unshift(o); state.myOrderCodes.unshift(o.code);
           }
-          ALL_ORDERS.unshift(o); state.myOrderCodes.unshift(o.code);
+
+          if (client && navigator.onLine && state.appliedCoupon) {
+            try { await client.from('coupons').update({ used_count: (state.appliedCoupon.usedCount || 0) + 1 }).eq('id', state.appliedCoupon.id); } catch {}
+          }
+          saveJSON(K.PRODUCTS, PRODUCTS); saveJSON(K.ORDERS, ALL_ORDERS); saveJSON(K.MY_CODES, state.myOrderCodes);
+          if (state.useWallet && created[0]?.walletUsed > 0) {
+            let rem = created[0].walletUsed;
+            const fromCp = Math.min(state.couponBalance, rem);
+            state.couponBalance = Math.max(0, state.couponBalance - fromCp); rem -= fromCp;
+            state.wallet = Math.max(0, state.wallet - rem);
+            localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
+          }
+          state.wallet += earnedCashback; localStorage.setItem(K.WALLET, String(state.wallet));
+          if (state.checkoutStoreId) {
+            for (const k in state.cart) { const p = PRODUCT_BY_ID[state.cart[k].productId]; if (p && p.storeId === state.checkoutStoreId) delete state.cart[k]; }
+          } else { state.cart = {}; }
+          state.checkoutStoreId = null; state.cartOrderNote = ''; state.appliedCoupon = null; state.useWallet = false;
+          if (state.refBy && !localStorage.getItem('sm_ref_rewarded')) {
+            state.couponBalance += 15; localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
+            localStorage.setItem('sm_ref_rewarded', '1');
+          }
+          saveJSON(K.CART, state.cart);
+          notifyPanels();
+          renderBottomNav();
+          notifyWebPush('Siparişiniz Alındı', '#' + created[0].code + ' • ' + created[0].storeName);
+          openConfirmSheet(created);
+        } catch (err) {
+          showErr('Sipariş hatası: ' + (err?.message || String(err)));
+        } finally {
+          if (subBtn) { subBtn.disabled = false; subBtn.innerHTML = origBtnHtml; }
         }
-        if (client && navigator.onLine && state.appliedCoupon) {
-          try { await client.from('coupons').update({ used_count:(state.appliedCoupon.usedCount||0)+1 }).eq('id', state.appliedCoupon.id); } catch {}
-        }
-        saveJSON(K.PRODUCTS, PRODUCTS); saveJSON(K.ORDERS, ALL_ORDERS); saveJSON(K.MY_CODES, state.myOrderCodes);
-        if (state.useWallet && created[0]?.walletUsed > 0) {
-          let rem = created[0].walletUsed;
-          const fromCp = Math.min(state.couponBalance, rem);
-          state.couponBalance = Math.max(0, state.couponBalance - fromCp); rem -= fromCp;
-          state.wallet = Math.max(0, state.wallet - rem);
-          localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
-        }
-        state.wallet += earnedCashback; localStorage.setItem(K.WALLET, String(state.wallet));
-        if (state.checkoutStoreId) {
-          for (const k in state.cart) { const p = PRODUCT_BY_ID[state.cart[k].productId]; if (p && p.storeId === state.checkoutStoreId) delete state.cart[k]; }
-        } else { state.cart = {}; }
-        state.checkoutStoreId = null; state.cartOrderNote = ''; state.appliedCoupon = null; state.useWallet = false;
-        if (state.refBy && !localStorage.getItem('sm_ref_rewarded')) {
-          state.couponBalance += 15; localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
-          localStorage.setItem('sm_ref_rewarded', '1');
-        }
-        saveJSON(K.CART, state.cart);
-        notifyPanels();
-        renderBottomNav();
-        notifyWebPush('Siparişiniz Alındı', '#' + created[0].code + ' • ' + created[0].storeName);
-        openConfirmSheet(created);
       }
 
       function renderProductSheet(id) {

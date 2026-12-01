@@ -2914,6 +2914,7 @@
         });
 
         // Push to Supabase + Atomic Stock Deduction RPC + Local Sync!
+        const client = await ensureSupabase();
         for (const o of created) {
           for (const it of o.items) {
             const p = PRODUCT_BY_ID[it.id];
@@ -2921,14 +2922,16 @@
               p.stockQty = Math.max(0, Number(p.stockQty) - Number(it.qty));
               p.inStock = p.stockQty > 0;
             }
-            if (sb && navigator.onLine) {
-              sb.rpc('apply_stock_delta', { p_store_id: o.storeId, p_product_id: it.id, p_delta: -Number(it.qty), p_reason: 'Online ' + o.code }).catch(() => {});
+            if (client && navigator.onLine) {
+              try { await client.rpc('apply_stock_delta', { p_store_id: o.storeId, p_product_id: it.id, p_delta: -Number(it.qty), p_reason: 'Online ' + o.code }); } catch {}
             }
           }
-          if (sb && navigator.onLine) {
-            await sb.from('orders').insert([{ code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count }]).catch(() => {});
+          if (client && navigator.onLine) {
+            try {
+              const { error } = await client.from('orders').insert([{ code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count }]);
+              if (error) toast('Sunucu kayıt uyarısı: ' + error.message);
+            } catch {}
           }
-          // If QR Table order, also add items directly to restoran-pos.html table adisyon!
           if (state.qrTable) {
             const tbls = loadJSON(K.TABLES, []);
             const tb = tbls.find(x => x.storeId === o.storeId && x.name === state.qrTable);
@@ -2940,8 +2943,8 @@
           }
           ALL_ORDERS.unshift(o); state.myOrderCodes.unshift(o.code);
         }
-        if (sb && navigator.onLine && state.appliedCoupon) {
-          await sb.from('coupons').update({ used_count:(state.appliedCoupon.usedCount||0)+1 }).eq('id', state.appliedCoupon.id).catch(() => {});
+        if (client && navigator.onLine && state.appliedCoupon) {
+          try { await client.from('coupons').update({ used_count:(state.appliedCoupon.usedCount||0)+1 }).eq('id', state.appliedCoupon.id); } catch {}
         }
         saveJSON(K.PRODUCTS, PRODUCTS); saveJSON(K.ORDERS, ALL_ORDERS); saveJSON(K.MY_CODES, state.myOrderCodes);
         if (state.useWallet && created[0]?.walletUsed > 0) {

@@ -9,10 +9,18 @@
   const SUPABASE_URL = 'https://zkypuqmwovjuuplirzig.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l';
 
-  const path = (location.pathname + ' ' + document.title).toLowerCase();
-  const PORTAL = path.includes('admin') || path.includes('hq') ? 'admin'
-    : (path.includes('kurye') || path.includes('kurýer') ? 'courier'
-    : (path.includes('dukan') || path.includes('dükkan') ? 'store' : 'customer'));
+  window.SARGA_URLS = {
+    customer: 'https://yagshymamedovm-prog.github.io/Bazar/',
+    store:    'https://yagshymamedovm-prog.github.io/Dukan/',
+    courier:  'https://yagshymamedovm-prog.github.io/Kurye/',
+    admin:    'https://yagshymamedovm-prog.github.io/Admin/'
+  };
+
+  const pLow = (location.pathname || '').toLowerCase();
+  const tLow = (document.title || '').trim().toLowerCase();
+  const PORTAL = (pLow.includes('/admin') || tLow === 'admin') ? 'admin'
+    : ((pLow.includes('/kurye') || tLow === 'kurye') ? 'courier'
+    : ((pLow.includes('/dukan') || tLow === 'dukan') ? 'store' : 'customer'));
 
   const KEY_MAP = {
     sarga_hq_flags_v4: 'flags',

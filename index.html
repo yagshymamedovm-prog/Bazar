@@ -704,54 +704,6 @@
       .sec-arrow-btn{border-radius:16px}
       .store-card{border-radius:22px}
     }
- /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
-    .acc-hero{
-      background:
-        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
-        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
-      border:1px solid rgba(186,230,253,.24);
-      box-shadow:0 16px 38px rgba(11,19,43,.22)
-    }
-
-    /* Siyah Aktif Kart Rengi Yerine Canlı Mercan-Turuncu + Gerçek Kategori Fotoğrafları */
-    .sector-card{background:var(--card);border:1.5px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:rgba(255,69,34,.35)}
-    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
-      background:linear-gradient(135deg,#ff4522 0%,#ff7a1a 100%);
-      color:#fff;border-color:transparent;
-      box-shadow:0 10px 24px rgba(255,69,34,.28)
-    }
-    .sec-ic-box{width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .sec-ic-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
-    .sector-card:hover .sec-ic-box img{transform:scale(1.07)}
-    .sector-card.active .sec-ic-box{background:#fff;box-shadow:0 4px 12px rgba(124,25,10,.22)}
-    .sector-card.active .sec-cnt{color:rgba(255,255,255,.9)}
-
-    .dept-tile{padding:8px 6px 10px;gap:6px;overflow:hidden}
-    .dept-icon{width:100%;height:74px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center}
-    .dept-icon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
-    .dept-tile:hover .dept-icon img{transform:scale(1.05)}
-
-    /* Alt Cam Şeridi Biraz Aşağı Çek + Üst Konum Hapını Mobilde Küçült */
-    @media(max-width:1099px){
-      .app-main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-      .bottom-nav{
-        bottom:max(4px,calc(env(safe-area-inset-bottom) - 20px));
-        height:58px;padding:4px
-      }
-      .float-cart{bottom:calc(72px + max(0px,calc(env(safe-area-inset-bottom) - 20px)))}
-    }
-    @media(max-width:767px){
-      .addr-pill{max-width:128px;padding:5px 8px;font-size:11px;gap:4px;border-radius:10px}
-      .sector-card{padding:8px 4px;border-radius:18px;gap:5px}
-      .sec-ic-box{width:46px;height:46px;border-radius:13px}
-      .dept-icon{height:64px;border-radius:11px}
-    }
-    @media(max-width:375px){
-      .addr-pill{max-width:108px;font-size:10.5px}
-      .sec-ic-box{width:40px;height:40px;border-radius:11px}
-      .dept-icon{height:56px}
-    }
     /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
     .acc-hero{
       background:
@@ -1284,7 +1236,7 @@
         <div style="flex:1;min-width:170px;">
           <div style="font-size:10.5px;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Şehir (Konum veya Elle Seçim)</div>
           <input id="aCity" list="sargaCitiesList" style="width:100%;margin-top:5px;border:1px solid var(--border-hi);border-radius:10px;padding:7px 10px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;outline:none;" placeholder="Şehir seçin veya yazın..." />
-          <div id="gpsCityBadge" style="font-size:10.5px;color:var(--sub);margin-top:4px;font-weight:600;">Aşgabat (GPS bekleniyor)</div>
+          <div id="gpsCityBadge" style="font-size:10.5px;color:var(--sub);margin-top:4px;font-weight:600;">Balkanabat (GPS bekleniyor)</div>
         </div>
         <button type="button" class="hero-btn" id="detectGpsBtn" style="background:var(--accent);color:#fff;">Konumumu Algıla</button>
       </div>
@@ -1330,7 +1282,7 @@
       <div class="field">
         <label>Tam Kapı Konumu (Haritada dokunun veya pini sürükleyin)</label>
         <div id="pinMap" class="pin-map"></div>
-        <div id="pinCoordTxt" style="font-size:10.5px;color:var(--sub);margin-top:4px;">Konum: 37.9601, 58.3261</div>
+        <div id="pinCoordTxt" style="font-size:10.5px;color:var(--sub);margin-top:4px;">Konum: 39.5108, 54.3671</div>
       </div>
 
       <div class="pay-row">
@@ -1706,7 +1658,7 @@
       let REVIEWS = loadJSON(K.REVIEWS, []);
       let BLACKLIST = loadJSON(K.BLACKLIST, []);
 
-      let STORE_BY_ID = {}, PRODUCT_BY_ID = {};
+      let STORE_BY_ID = {}, PRODUCT_BY_ID = {}, hasLiveStores = false;
       const DEMO_STORES = [
         { id:'altyn_sac', name:'Altyn Saçak', storeType:'restaurant', type:'food', city:'', desc:'Pilav, mantı, kebap', cats:['tagamlar'], coverUrl:'demo-plov.jpg', grad:'linear-gradient(135deg,#c8281c,#f59e0b)', eta:'25–35 dk', rating:'4.9', reviewCount:42, hours:'09:00–23:00', isOpen:true, is24h:false, isFeatured:true, phone:'+993 65 11 11 01', minOrder:30, deliveryFee:10, freeDeliveryOver:100, freeGiftOver:150, freeGiftText:'1 L Soğuk İçecek', firstOrderDiscount:10 },
         { id:'tazze_bowl', name:'Tazze Bowl & Salata', storeType:'restaurant', type:'food', city:'', desc:'Sağlıklı bowl, salata', cats:['tagamlar'], coverUrl:'demo-bowl.jpg', grad:'linear-gradient(135deg,#16a34a,#65a30d)', eta:'30–40 dk', rating:'4.7', reviewCount:19, hours:'10:00–22:30', isOpen:true, is24h:false, isFeatured:true, phone:'+993 65 11 11 19', minOrder:35, deliveryFee:0, oldDeliveryFee:12, freeDeliveryOver:0, firstOrderFree:true },
@@ -1723,7 +1675,7 @@
 
       function rebuild() {
         let merged = (STORES || []).filter(s => s && !isTextileStore(s));
-        if (CONFIG.SHOW_DEMO_STORES) {
+        if (CONFIG.SHOW_DEMO_STORES && (!hasLiveStores || new URLSearchParams(location.search).get('demo') === '1')) {
           const byId = Object.fromEntries(merged.map(s => [s.id, s]));
           DEMO_STORES.forEach(d => {
             if (byId[d.id]) {
@@ -1769,7 +1721,7 @@
       const state = {
         lang: localStorage.getItem('sm_lang_v8') || 'tr',
         dark: localStorage.getItem('sm_dark_v7') === '1',
-        city: localStorage.getItem('sm_city_v7') || 'Aşgabat',
+        city: localStorage.getItem('sm_city_v7') || 'Balkanabat',
         district: localStorage.getItem('sm_dist_v9') || 'all',
         sector: 'all', // all | restaurant | market | hardware | florist | other
         openOnly: false,
@@ -1801,6 +1753,9 @@
       const t = k => (I18N[state.lang] && I18N[state.lang][k]) || I18N.tr[k] || k;
       const fmt = v => Number(v||0).toLocaleString(state.lang==='ru'?'ru-RU':'tr-TR', { maximumFractionDigits:2 }) + ' ' + CONFIG.currency;
       const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const sbSafe = q => Promise.resolve(q).catch(e => ({ error: e }));
+      const hqFlags = () => loadJSON('sarga_hq_flags_v4', {});
+      const hqClosedZones = () => loadJSON('sarga_hq_closed_zones_v4', []);
       let toastTimer;
       function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); }
       function fileToDataUrl(file) {
@@ -2053,7 +2008,7 @@
         fltFreeDel: false, fltMin30: false, fltRating45: false, fltDiscount: false, fltFavOnly: false,
         sectorSubCat: 'all', priceRange: 'all', storeSearch: '',
         activeAddrIdx: Number(localStorage.getItem(K.ACTIVE_ADDR_IDX) || 0),
-        pinDraftLat: 37.9601, pinDraftLng: 58.3261,
+        pinDraftLat: 39.5108, pinDraftLng: 54.3671,
         otpUser: loadJSON(K.OTP_USER, null), pendingOtpCode: '',
         checkoutStoreId: null, cartOrderNote: '', missingPref: 'call',
         noCutlery: false, ecoBag: false, surpriseMode: false, surpriseAskRecip: false,
@@ -2402,11 +2357,14 @@
       }
       function getZoneTerms(s) {
         const zs = Array.isArray(s?.deliveryZones) ? s.deliveryZones : [];
+        const closedByHq = hqClosedZones().map(x => String(x || '').toLowerCase());
+        const addrLow = String((activeAddress().address || '') + ' ' + (state.district !== 'all' ? state.district : '')).toLowerCase();
+        const isHqClosed = closedByHq.some(z => z && addrLow.includes(z.split(' ')[0]));
         if (state.district !== 'all' && zs.length) {
           const z = zs.find(x => String(x.name||'').toLowerCase() === state.district.toLowerCase());
-          if (z) return { minOrder:Number(z.min ?? s.minOrder ?? 0), deliveryFee:Number(z.fee ?? s.deliveryFee ?? 0), zoneClosed:z.open === false, zoneName:z.name };
+          if (z) return { minOrder:Number(z.min ?? s.minOrder ?? 0), deliveryFee:Number(z.fee ?? s.deliveryFee ?? 0), zoneClosed:(z.open === false || isHqClosed), zoneName:z.name };
         }
-        return { minOrder:Number(s?.minOrder || 0), deliveryFee:Number(s?.deliveryFee || 0), zoneClosed:false, zoneName:'' };
+        return { minOrder:Number(s?.minOrder || 0), deliveryFee:Number(s?.deliveryFee || 0), zoneClosed:isHqClosed, zoneName:'' };
       }
       function allDistrictsForCity() {
         const base = new Set(['Merkez', 'Mir 7', 'Parahat', 'Köşi', 'Bagyr', 'Änew', 'Berzengi']);
@@ -2459,6 +2417,7 @@
           ]);
           const localStores = Object.fromEntries(loadJSON(K.STORES, DEFAULT_STORES).map(x => [x.id, x]));
           if (sR.data?.length) {
+            hasLiveStores = true;
             STORES = sR.data.map(r => {
               const loc = localStores[r.id] || {};
               return {
@@ -2526,7 +2485,7 @@
             if (oR?.data) {
               const byCode = Object.fromEntries(ALL_ORDERS.map(o => [o.code, o]));
               oR.data.forEach(r => {
-                byCode[r.code] = { code:r.code, storeId:r.store_id, storeName:r.store_name, status:r.status, createdAt:new Date(r.created_at).getTime(), customerName:r.customer_name, customerPhone:r.customer_phone, address:r.address, deliveryPin:r.delivery_pin||'', deliveryPhoto:r.delivery_photo||'', courierLat:r.courier_lat, courierLng:r.courier_lng, cancelReason:r.cancel_reason||'', rated:!!r.rated, items:r.items||[], total:Number(r.total), count:Number(r.count) };
+                byCode[r.code] = { code:r.code, storeId:r.store_id, storeName:r.store_name, status:r.status, createdAt:new Date(r.created_at).getTime(), customerName:r.customer_name, customerPhone:r.customer_phone, address:r.address, deliveryPin:r.delivery_pin||'', deliveryPhoto:r.delivery_photo||'', bouquetPhoto:r.bouquet_photo||'', bouquetApproved:!!r.bouquet_approved, courierName:r.courier_name||'', courierPhone:r.courier_phone||'', courierEtaMin:r.courier_eta_min||null, courierLat:r.courier_lat, courierLng:r.courier_lng, cancelReason:r.cancel_reason||'', rated:!!r.rated, items:r.items||[], total:Number(r.total), count:Number(r.count) };
               });
               ALL_ORDERS = Object.values(byCode).sort((a,b) => b.createdAt - a.createdAt);
               saveJSON(K.ORDERS, ALL_ORDERS);
@@ -2535,7 +2494,7 @@
             }
           }).catch(() => {});
           if (state.groupCode) {
-            client.from('group_carts').select('*').eq('code', state.groupCode).single().then(gR => { if (gR.data) state.groupCart = gR.data; }).catch(() => {});
+            sbSafe(client.from('group_carts').select('*').eq('code', state.groupCode).single()).then(gR => { if (gR && gR.data) state.groupCart = gR.data; });
           }
         } catch { state.loading = false; renderView(false); }
       }
@@ -2796,7 +2755,7 @@
             '<div class="field"><label>Sipariş / Ürün Notu (Mutfağa / Dükkana İletilir)</label><textarea id="cartNoteInp" rows="2" placeholder="Örn: Soğansız olsun, acısız hazırlansın...">' + esc(state.cartOrderNote) + '</textarea></div>' +
             (eligibleCoupons.length ? '<div style="display:flex;flex-direction:column;gap:5px;"><div class="sd-sec-lbl">Kupon Cüzdanı (Tek Tıkla Uygula)</div>' + eligibleCoupons.slice(0,4).map(c => '<button type="button" class="cp-chip" data-pick-cp="' + esc(c.code) + '"><span><b>' + esc(c.code) + '</b> — %' + c.percent + ' indirim</span><span>' + (state.appliedCoupon&&state.appliedCoupon.code===c.code?'Uygulandı':'Uygula') + '</span></button>').join('') + '</div>' : '') +
             '<div style="display:flex;gap:7px;"><input id="cpInp" style="flex:1;border:1px solid var(--border);border-radius:11px;padding:9px 11px;background:var(--soft);font-weight:700;text-transform:uppercase;font-size:12.5px;" placeholder="Kupon kodu" value="' + esc(state.appliedCoupon?state.appliedCoupon.code:'') + '" /><button type="button" class="hero-btn" style="background:var(--dark);color:var(--bg);" id="applyCpBtn">Uygula</button></div>' +
-            (balTot > 0 ? '<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--accent2);cursor:pointer;"><input type="checkbox" id="useWalletChk"' + (state.useWallet?' checked':'') + ' /> ' + ico('wallet','ic-sm') + ' Cüzdan + Davet Kupon Bakiyesi Kullan (' + fmt(balTot) + ')</label>' : '') +
+            (balTot > 0 && hqFlags().wallet !== false ? '<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--accent2);cursor:pointer;"><input type="checkbox" id="useWalletChk"' + (state.useWallet?' checked':'') + ' /> ' + ico('wallet','ic-sm') + ' Cüzdan + Davet Kupon Bakiyesi Kullan (' + fmt(balTot) + ')</label>' : '') +
             '<div style="display:flex;justify-content:space-between;color:var(--ink2);"><span>Ara Toplam</span><b>' + fmt(sub) + '</b></div>' +
             (disc > 0 ? '<div style="display:flex;justify-content:space-between;color:var(--accent2);"><span>Kampanya / Kupon / Çoklu Alım</span><b>-' + fmt(disc) + '</b></div>' : '') +
             (walletDed > 0 ? '<div style="display:flex;justify-content:space-between;color:var(--accent2);"><span>Cüzdan / Kupon Bakiyesi</span><b>-' + fmt(walletDed) + '</b></div>' : '') +
@@ -2835,7 +2794,7 @@
                 '<div class="field"><label>Tebrik Kartı Mesajı</label><textarea id="cRecip" rows="2" placeholder="Alıcı adı ve kart notu..."></textarea><div class="note-tags">' + cardTpls.map((m,i)=>'<button type="button" class="note-tag" data-card-tpl="'+esc(m)+'">'+['Doğum Günü','Yıldönümü','Tebrik','Geçmiş Olsun'][i]+'</button>').join('') + '</div></div>' +
               '</div>' : '') +
             (!state.qrTable ? '<div class="field"><label>Kuryeye Not (Kapı tarifi, zil, bırakma bilgisi)</label><textarea id="cCourierNote" rows="2" placeholder="Örn: Zili çalmayın, güvenliğe bırakabilirsiniz..."></textarea><div class="note-tags">' + ['Zili çalma','Kapıya bırak','POS cihazı getir','Aramadan bırak'].map(tg=>'<button type="button" class="note-tag" data-add-cnote="'+esc(tg)+'">+ '+esc(tg)+'</button>').join('') + '</div></div>' : '') +
-            (!state.qrTable ? '<div class="field"><label>Kurye Bahşişi</label><div class="gram-row">' + [0,5,10,20].map(v=>'<button type="button" class="gram-btn'+(state.courierTip===v?' on':'')+'" data-tip="'+v+'">+'+v+' m.</button>').join('') + '</div></div>' : '') +
+            (!state.qrTable && hqFlags().courierTip !== false ? '<div class="field"><label>Kurye Bahşişi</label><div class="gram-row">' + [0,5,10,20].map(v=>'<button type="button" class="gram-btn'+(state.courierTip===v?' on':'')+'" data-tip="'+v+'">+'+v+' m.</button>').join('') + '</div></div>' : '') +
             '<div style="background:var(--soft);border-radius:13px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:4px;">' +
               '<div style="display:flex;justify-content:space-between;"><span>Ara Toplam</span><b>' + fmt(sub) + '</b></div>' +
               (disc > 0 ? '<div style="display:flex;justify-content:space-between;color:var(--accent2);"><span>İndirimler</span><b>-' + fmt(disc) + '</b></div>' : '') +
@@ -2861,6 +2820,7 @@
             '<div class="track-bar">' + [1,2,3,4,5].map(n=>'<div class="track-seg '+(st>n?'done':(st===n?'active':''))+'"></div>').join('') + '</div>' +
             '<div style="font-size:12px;color:var(--ink2);">' + (o.items||[]).map(i=>i.qty+'× '+esc(i.title)).join(', ') + ' — <b style="color:var(--ink);">' + fmt(o.total) + '</b></div>' +
             (o.bouquetPhoto && !o.bouquetApproved ? '<div style="background:var(--rose-soft);padding:10px;border-radius:12px;"><strong style="font-size:12px;color:var(--rose);">Çiçekçi Buket Onay Fotoğrafı</strong><img src="' + esc(o.bouquetPhoto) + '" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin:7px 0;" /><button type="button" class="checkout-btn" style="height:38px;" data-approve-bouquet="' + esc(o.code) + '">Buketi Onayla — Yola Çıksın</button></div>' : '') +
+            (o.courierName && o.status==='onway' ? '<div style="font-size:12px;color:var(--fresh);font-weight:700;display:flex;align-items:center;gap:5px;">' + ico('truck','ic-sm') + ' Kurye: ' + esc(o.courierName) + (o.courierEtaMin ? (' • ~' + o.courierEtaMin + ' dk') : '') + '</div>' : '') +
             (o.deliveryPin && !o.tableNo ? '<div style="font-size:12px;color:var(--blue);font-weight:700;display:flex;align-items:center;gap:5px;">' + ico('key','ic-sm') + ' Teslimat PIN: ' + esc(o.deliveryPin) + '</div>' : '') +
             (o.status === 'delivered' && !o.npsSent ? '<div style="background:var(--soft);padding:9px 10px;border-radius:12px;"><div style="font-size:11.5px;font-weight:700;">10 Saniyede Memnuniyet (0–10): Bizi tavsiye eder misiniz?</div><div class="nps-row">' + [0,1,2,3,4,5,6,7,8,9,10].map(n=>'<button type="button" class="nps-btn" data-nps-code="'+esc(o.code)+'" data-nps-val="'+n+'">'+n+'</button>').join('') + '</div></div>' : '') +
             '<div style="display:flex;gap:6px;">' +
@@ -2957,7 +2917,8 @@
               }
             }
             if (client && navigator.onLine) {
-              const fullRow = { code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count };
+              const stInfo = STORE_BY_ID[o.storeId] || {}; const uPos = userCoords() || {};
+              const fullRow = { code:o.code, store_id:o.storeId, store_name:o.storeName, store_phone:stInfo.phone||'', store_address:stInfo.city?(stInfo.city+' Merkez'):o.city, status:'new', source:o.source, order_type:o.orderType, table_no:o.tableNo, customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, district:o.district, city:o.city, lat:uPos.lat||null, lng:uPos.lng||null, note:o.note, pay_method:o.pay, courier_tip:o.courierTip, deposit_fee:o.depositFee, wallet_used:o.walletUsed, delivery_pin:o.deliveryPin, contactless:o.contactless, no_bell:o.noBell, recipient_name:o.recipientName, requires_car:o.requiresCar, coupon_code:o.couponCode, discount:o.discount, delivery_fee:o.deliveryFee, items:o.items, total:o.total, count:o.count };
               const coreRow = { code:o.code, store_id:o.storeId, store_name:o.storeName, status:'new', customer_name:o.customerName, customer_phone:o.customerPhone, address:o.address, city:o.city, note:o.note, pay_method:o.pay, items:o.items, total:o.total, count:o.count };
               try {
                 const r1 = await client.from('orders').insert([fullRow]);
@@ -3128,6 +3089,7 @@
             '<div class="track-bar">' + [1,2,3,4,5].map(n => '<div class="track-seg ' + (st>n?'done':(st===n?'active':'')) + '"></div>').join('') + '</div>' +
             '<div style="font-size:12.5px;color:var(--ink2);">' + (o.items || []).map(i => i.qty + '× ' + esc(i.title)).join(', ') + ' — <b style="color:var(--ink);">' + fmt(o.total) + '</b></div>' +
             (o.bouquetPhoto && !o.bouquetApproved ? '<div style="background:var(--rose-soft);padding:10px;border-radius:12px;"><strong style="font-size:12px;color:var(--rose);">Çiçekçi Buket Onay Fotoğrafı</strong><img src="' + esc(o.bouquetPhoto) + '" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin:7px 0;" /><button type="button" class="checkout-btn" style="height:38px;" data-approve-bouquet="' + esc(o.code) + '">Buketi Onayla — Yola Çıksın</button></div>' : '') +
+            (o.courierName && o.status==='onway' ? '<div style="font-size:12px;color:var(--fresh);font-weight:700;display:flex;align-items:center;gap:5px;">' + ico('truck','ic-sm') + ' Kurye: ' + esc(o.courierName) + (o.courierEtaMin ? (' • ~' + o.courierEtaMin + ' dk') : '') + '</div>' : '') +
             (o.deliveryPin && !o.tableNo ? '<div style="font-size:12px;color:var(--blue);font-weight:700;display:flex;align-items:center;gap:5px;">' + ico('key','ic-sm') + ' Teslimat PIN: ' + esc(o.deliveryPin) + '</div>' : '') +
             (o.status === 'delivered' && !o.npsSent ? '<div style="background:var(--soft);padding:9px 10px;border-radius:12px;"><div style="font-size:11.5px;font-weight:700;">10 Saniyede Memnuniyet (0–10): Bizi tavsiye eder misiniz?</div><div class="nps-row">' + [0,1,2,3,4,5,6,7,8,9,10].map(n => '<button type="button" class="nps-btn" data-nps-code="' + esc(o.code) + '" data-nps-val="' + n + '">' + n + '</button>').join('') + '</div></div>' : '') +
             '<div style="display:flex;gap:6px;">' +
@@ -3412,7 +3374,7 @@
         let photo = ''; if ($('inqFile').files[0]) photo = await fileToDataUrl($('inqFile').files[0]);
         const rec = { id:Date.now(), storeId:$('inqStore').value, customerName:$('inqPhone').value.trim()||'Müşteri', customerPhone:$('inqPhone').value.trim()||'', message:msg, photoUrl:photo, createdAt:Date.now() };
         const allInq = loadJSON(K.INQUIRIES, []); allInq.unshift(rec); saveJSON(K.INQUIRIES, allInq);
-        if (sb && navigator.onLine) await sb.from('product_inquiries').insert([{ store_id:rec.storeId, customer_name:rec.customerName, customer_phone:rec.customerPhone, message:rec.message, photo_url:rec.photoUrl }]).catch(() => {});
+        if (sb && navigator.onLine) await sbSafe(sb.from('product_inquiries').insert([{ store_id:rec.storeId, customer_name:rec.customerName, customer_phone:rec.customerPhone, message:rec.message, photo_url:rec.photoUrl }]));
         notifyPanels();
         $('inqSheet').classList.remove('open'); $('inqMsg').value=''; toast('Talebiniz dükkana iletildi');
       });
@@ -3420,14 +3382,14 @@
       $('submitTicketBtn').addEventListener('click', async () => {
         const msg = $('tkMsg').value.trim(); if (!msg) return;
         let photo = ''; if ($('tkPhoto').files[0]) photo = await fileToDataUrl($('tkPhoto').files[0]);
-        if (sb && navigator.onLine) await sb.from('support_tickets').insert([{ order_code:$('tkCode').value, message:msg, photo_url:photo }]).catch(() => {});
+        if (sb && navigator.onLine) await sbSafe(sb.from('support_tickets').insert([{ order_code:$('tkCode').value, message:msg, photo_url:photo }]));
         $('ticketSheet').classList.remove('open'); $('tkMsg').value=''; toast('Destek bildiriminiz iletildi');
       });
 
       $('submitApplyBtn').addEventListener('click', async () => {
         const nm=$('apName').value.trim(), em=$('apEmail').value.trim(), ph=$('apPhone').value.trim();
         if (!nm||!em||!ph) { toast('Tüm zorunlu alanları doldurun'); return; }
-        if (sb && navigator.onLine) await sb.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value, status:'pending' }]).catch(() => {});
+        if (sb && navigator.onLine) await sbSafe(sb.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value, status:'pending' }]));
         $('applySheet').classList.remove('open'); toast('Başvurunuz alındı');
       });
 
@@ -3447,8 +3409,8 @@
         o.rated = true; o.courierRating = state.rateCourierStars;
         saveJSON(K.ORDERS, ALL_ORDERS);
         if (sb && navigator.onLine) {
-          await sb.from('reviews').insert([{ order_code: o.code, store_id: o.storeId, customer_name: o.customerName, rating: state.rateStars, courier_rating: state.rateCourierStars, comment }]).catch(() => {});
-          await sb.from('orders').update({ rated: true }).eq('code', o.code).catch(() => {});
+          await sbSafe(sb.from('reviews').insert([{ order_code: o.code, store_id: o.storeId, customer_name: o.customerName, rating: state.rateStars, courier_rating: state.rateCourierStars, comment }]));
+          await sbSafe(sb.from('orders').update({ rated: true }).eq('code', o.code));
         }
         notifyPanels();
         $('rateSheet').classList.remove('open'); $('rateComment').value = '';
@@ -3492,7 +3454,7 @@
           const p = PRODUCT_BY_ID[state.activeProdId], who = (state.addresses[0]?.name) || 'Arkadaş';
           const items = [...((state.groupCart&&state.groupCart.items)||[]), { id:p.id, title:p.title, price:effectivePrice(p), qty:1, who }];
           state.groupCart = { code:state.groupCode, store_id:p.storeId, items };
-          if (sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:p.storeId, host_name:who, items, status:'open' }]).catch(() => {});
+          if (sb && navigator.onLine) await sbSafe(sb.from('group_carts').upsert([{ code:state.groupCode, store_id:p.storeId, host_name:who, items, status:'open' }]));
           $('productSheet').classList.remove('open'); toast('Ortak sepete eklendi');
         }
       });
@@ -3564,7 +3526,7 @@
         if (el('[data-ticket]')) { $('tkCode').value = el('[data-ticket]').getAttribute('data-ticket'); $('ticketSheet').classList.add('open'); return; }
         if (el('[data-rate]')) { const o=ALL_ORDERS.find(x=>x.code===el('[data-rate]').getAttribute('data-rate')); if(o){state.rateOrderCode=o.code;state.rateStars=5;state.rateCourierStars=5;state.rateProdStars={};renderStarsPicker();renderCourierAndProdRatings(o);$('rateStoreName').textContent=o.storeName;$('rateSheet').classList.add('open');} return; }
         if (el('[data-reorder]')) { const o=ALL_ORDERS.find(x=>x.code===el('[data-reorder]').getAttribute('data-reorder')); if(o){o.items.forEach(i=>{if(PRODUCT_BY_ID[i.id] && isProductAvailable(PRODUCT_BY_ID[i.id]))addToCart(i.id,i.options||[],1,i.qty);});goTab('cart');} return; }
-        if (el('#createGroupBtn')) { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, items:[] }; if(sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', host_name:state.addresses[0]?.name||'Arkadaş', items:[], status:'open' }]).catch(()=>{}); toast('Ortak sepet oluşturuldu: ' + state.groupCode); renderView(false); return; }
+        if (el('#createGroupBtn')) { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, items:[] }; if(sb && navigator.onLine) await sbSafe(sb.from('group_carts').upsert([{ code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', host_name:state.addresses[0]?.name||'Arkadaş', items:[], status:'open' }])); toast('Ortak sepet oluşturuldu: ' + state.groupCode); renderView(false); return; }
         if (el('#joinGroupBtn')) { const c = prompt('Arkadaşınızın Grup kodunu yazın (örn: GRP-1234):'); if(c){ state.groupCode=c.trim().toUpperCase(); await syncSupabase(); renderView(false); } return; }
         if (el('#copyGroupLinkBtn')) { const u = location.origin + location.pathname + '?group=' + state.groupCode; navigator.clipboard?.writeText(u); toast('Ortak sepet linki kopyalandı'); return; }
         if (el('#loadGroupToCartBtn') && state.groupCart) { (state.groupCart.items||[]).forEach(i => { if (PRODUCT_BY_ID[i.id]) addToCart(i.id, [], 1, i.qty); }); goTab('cart'); }
@@ -3779,7 +3741,7 @@ function renderSavedAddrList() {
       $('paintCalcSheet')?.addEventListener('click', e => { if (e.target.id === 'paintCalcSheet' || e.target.closest('[data-close-sheet="paintCalcSheet"]')) { $('paintCalcSheet').classList.remove('open'); return; } const b = e.target.closest('[data-calc-add]'); if (b) { addToCart(b.getAttribute('data-calc-add'), [], 1, 1); toast('Sepete eklendi'); } });
       $('groupSheet')?.addEventListener('click', async e => {
         if (e.target.id === 'groupSheet' || e.target.closest('[data-close-sheet="groupSheet"]')) { $('groupSheet').classList.remove('open'); return; }
-        if (e.target.id === 'createGroupBtn') { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', items:[] }; if(sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:state.groupCart.store_id, host_name:activeAddress().name||'Arkadaş', items:[], status:'open' }]).catch(()=>{}); renderGroupSheet(); toast('Ortak sepet açıldı: ' + state.groupCode); return; }
+        if (e.target.id === 'createGroupBtn') { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', items:[] }; if(sb && navigator.onLine) await sbSafe(sb.from('group_carts').upsert([{ code:state.groupCode, store_id:state.groupCart.store_id, host_name:activeAddress().name||'Arkadaş', items:[], status:'open' }])); renderGroupSheet(); toast('Ortak sepet açıldı: ' + state.groupCode); return; }
         if (e.target.id === 'joinGroupBtn') { const c = prompt('Grup kodunu yazın (örn: GRP-1234):'); if (c) { state.groupCode = c.trim().toUpperCase(); await syncSupabase(); renderGroupSheet(); } return; }
         if (e.target.id === 'copyGroupLinkBtn') { shareDeepLink('Ortak Sepet', location.origin + location.pathname + '?group=' + state.groupCode); return; }
         if (e.target.id === 'loadGroupToCartBtn' && state.groupCart) { (state.groupCart.items||[]).forEach(i => { if (PRODUCT_BY_ID[i.id]) addToCart(i.id, [], 1, i.qty); }); $('groupSheet').classList.remove('open'); goTab('cart'); }
@@ -3787,7 +3749,7 @@ function renderSavedAddrList() {
       $('submitSuggestBtn')?.addEventListener('click', async () => {
         const nm = ($('sgName').value||'').trim(), area = ($('sgArea').value||'').trim(); if (!nm || !area) { toast('Dükkan adı ve semt yazın'); return; }
         const list = loadJSON(K.SUGGESTIONS, []); list.unshift({ id:Date.now(), name:nm, area, sector:$('sgSec').value, city:state.city, ts:Date.now() }); saveJSON(K.SUGGESTIONS, list);
-        if (sb && navigator.onLine) await sb.from('store_applications').insert([{ store_name:nm, store_type:$('sgSec').value, city:state.city, phone:'Müşteri Önerisi: '+area, status:'suggested' }]).catch(()=>{});
+        if (sb && navigator.onLine) await sbSafe(sb.from('store_applications').insert([{ store_name:nm, store_type:$('sgSec').value, city:state.city, phone:'Müşteri Önerisi: '+area, status:'suggested' }]));
         $('suggestStoreSheet').classList.remove('open'); $('sgName').value=''; $('sgArea').value=''; toast('Öneriniz alındı');
       });
       $('confirmSheet')?.addEventListener('click', e => { if (e.target.id === 'confirmSheet' || e.target.id === 'confTrackBtn') { $('confirmSheet').classList.remove('open'); state.accountTab = 'orders'; goTab('account'); } });
@@ -3833,7 +3795,7 @@ function renderSavedAddrList() {
         if (el('[data-pick-cp]')) { $('cpInp').value = el('[data-pick-cp]').getAttribute('data-pick-cp'); $('applyCpBtn').click(); return; }
         if (el('[data-card-tpl]')) { const inp = $('cRecip'); if (inp) inp.value = el('[data-card-tpl]').getAttribute('data-card-tpl'); return; }
         if (el('[data-add-cnote]')) { const inp = $('cCourierNote'); if (inp) { const txt = el('[data-add-cnote]').getAttribute('data-add-cnote'); inp.value = inp.value ? (inp.value + ', ' + txt) : txt; } return; }
-        if (el('[data-approve-bouquet]')) { const code = el('[data-approve-bouquet]').getAttribute('data-approve-bouquet'), o = ALL_ORDERS.find(x=>x.code===code); if (o) { o.bouquetApproved = true; saveJSON(K.ORDERS, ALL_ORDERS); if (sb && navigator.onLine) sb.from('orders').update({ bouquet_approved:true }).eq('code', code).catch(()=>{}); notifyPanels(); toast('Buket onaylandı — kuryeye teslim ediliyor'); renderView(false); } return; }
+        if (el('[data-approve-bouquet]')) { const code = el('[data-approve-bouquet]').getAttribute('data-approve-bouquet'), o = ALL_ORDERS.find(x=>x.code===code); if (o) { o.bouquetApproved = true; saveJSON(K.ORDERS, ALL_ORDERS); if (sb && navigator.onLine) sbSafe(sb.from('orders').update({ bouquet_approved:true }).eq('code', code)); notifyPanels(); toast('Buket onaylandı — kuryeye teslim ediliyor'); renderView(false); } return; }
         if (el('[data-nps-val]')) {
           const b = el('[data-nps-val]'), code = b.getAttribute('data-nps-code'), score = Number(b.getAttribute('data-nps-val'));
           const o = ALL_ORDERS.find(x=>x.code===code); if (!o) return;

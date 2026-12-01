@@ -161,7 +161,10 @@
   function startStoreHeartbeat(client) {
     if (PORTAL !== 'store') return;
     const ping = () => {
-      const sid = localStorage.getItem('sm_active_store_id') || localStorage.getItem('dukan_store_id');
+      let sid = localStorage.getItem('sm_active_store_id') || localStorage.getItem('dukan_store_id') || '';
+      if (!sid) {
+        try { sid = (JSON.parse(localStorage.getItem('sm_partner_session_v1') || 'null') || {}).storeId || ''; } catch {}
+      }
       if (sid && navigator.onLine) {
         safeRun(client.from('stores').update({ last_ping_at: new Date().toISOString() }).eq('id', sid));
       }

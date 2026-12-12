@@ -1,26 +1,18 @@
 /* =====================================================================
- * SARGA REALTIME BRIDGE v2 (sarga-bridge.js)
- * Tüm portallara (Müşteri, Dükkan, Kurye, Kurumsal Admin) eklenir:
+ * SARGA REALTIME BRIDGE v3 (sarga-bridge.js)
+ * Tüm portallara (Müşteri, Dükkan, Kurye, Süper Admin) eklenir:
  * <script src="./sarga-bridge.js"></script>
  * ===================================================================== */
 (function () {
   'use strict';
 
+  const BRIDGE_VERSION = '3.0';
   const SUPABASE_URL = 'https://zkypuqmwovjuuplirzig.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l';
 
-  window.SARGA_URLS = {
-    customer: 'https://yagshymamedovm-prog.github.io/Bazar/',
-    store:    'https://yagshymamedovm-prog.github.io/Dukan/',
-    courier:  'https://yagshymamedovm-prog.github.io/Kurye/',
-    admin:    'https://yagshymamedovm-prog.github.io/Admin/'
-  };
-
-  const pLow = (location.pathname || '').toLowerCase();
-  const tLow = (document.title || '').trim().toLowerCase();
-  const PORTAL = (pLow.includes('/admin') || tLow === 'admin') ? 'admin'
-    : ((pLow.includes('/kurye') || tLow === 'kurye') ? 'courier'
-    : ((pLow.includes('/dukan') || tLow === 'dukan') ? 'store' : 'customer'));
+  const CACHE_KEY = 'sarga_bridge_cfg_cache_v3';
+  const DISMISS_KEY = 'sarga_bridge_dismissed_v3';
+  const FU_SEEN_KEY = 'sarga_fu_seen_v3';
 
   const KEY_MAP = {
     sarga_hq_flags_v4: 'flags',
@@ -30,13 +22,309 @@
     sarga_hq_pricing_v4: 'pricing',
     sarga_hq_flash_sched_v4: 'flash_sched',
     sarga_hq_cross_sell_v4: 'cross_sell',
-    sarga_hq_couriers_v4: 'couriers_cfg'
+    sarga_hq_couriers_v4: 'couriers_cfg',
+    sarga_hq_maintenance_v4: 'maintenance',
+    sarga_hq_direct_notice_v4: 'direct_notice',
+    sarga_hq_store_status_v4: 'store_status'
   };
 
-  function safeRun(queryPromiseLike) {
-    return Promise.resolve(queryPromiseLike).catch(() => null);
+  function detectPortal() {
+    const meta = document.querySelector('meta[name="sarga-portal"]');
+    const mv = meta && meta.getAttribute('content') ? meta.getAttribute('content').trim().toLowerCase() : '';
+    if (['admin', 'store', 'courier', 'customer'].includes(mv)) return mv;
+    const raw = ((location.pathname || '') + ' ' + (document.title || '')).toLowerCase();
+    if (/admin|\bhq\b|superadmin|yönetim merkezi/.test(raw)) return 'admin';
+    if (/kurye|kurýer|courier/.test(raw)) return 'courier';
+    if (/dukan|dükkan|işletme|isletme|\bpanel\b|\bstore\b/.test(raw)) return 'store';
+    return 'customer';
   }
 
+  const PORTAL = detectPortal();
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function simpleHash(str) {
+    const s = String(str || '');
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function loadJson(k, fallback) {
+    try {
+      const r = localStorage.getItem(k);
+      return r ? JSON.parse(r) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJson(k, val) {
+    try {
+      localStorage.setItem(k, JSON.stringify(val));
+    } catch {}
+  }
+
+  function getStoreSession() {
+    const ses = loadJson('sm_partner_session', null);
+    if (ses && ses.storeId) {
+      return {
+        storeId: String(ses.storeId),
+        name: String(ses.name || ses.storeId),
+        email: String(ses.email || ''),
+        role: String(ses.serverRole || 'Eýe')
+      };
+    }
+    const legacySid = localStorage.getItem('sm_active_store_id') || localStorage.getItem('dukan_store_id') || '';
+    if (legacySid) return { storeId: legacySid, name: legacySid, email: '', role: 'Eýe' };
+    return null;
+  }
+
+  function getNetInfo() {
+    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+    return {
+      online: navigator.onLine !== false,
+      effectiveType: c && c.effectiveType ? String(c.effectiveType) : '',
+      downlink: c && typeof c.downlink === 'number' ? c.downlink : null,
+      rtt: c && typeof c.rtt === 'number' ? c.rtt : null,
+      saveData: !!(c && c.saveData)
+    };
+  }
+
+  function getPanelVersion() {
+    const meta = document.querySelector('meta[name="sarga-version"]');
+    return (meta && meta.getAttribute('content')) || window.SARGA_PANEL_VERSION || ('bridge-' + BRIDGE_VERSION);
+  }
+
+  function safeRun(promiseLike) {
+    return Promise.resolve(promiseLike).catch(() => null);
+  }
+
+  // ===== DISMISSAL PERSISTENCE =====
+  const dismissedMap = loadJson(DISMISS_KEY, {});
+  function isDismissed(id, token) {
+    if (!id || !token) return false;
+    return dismissedMap[id] === String(token);
+  }
+  function markDismissed(id, token) {
+    if (!id) return;
+    dismissedMap[id] = String(token || '1');
+    saveJson(DISMISS_KEY, dismissedMap);
+  }
+
+  // ===== BRIDGE STYLES (INJECTED ONCE) =====
+  function injectStyles() {
+    if (document.getElementById('sargaBridgeStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'sargaBridgeStyles';
+    st.textContent =
+      '.main-area>.topbar{order:0}' +
+      '.main-area>#mainContent{order:2}' +
+      '.main-area>#sargaBridgeStack{order:1;max-width:1480px;width:100%;margin:0 auto;padding:10px 22px 0;display:flex;flex-direction:column;gap:7px;box-sizing:border-box}' +
+      '.main-area>#sargaBridgeStack:empty{display:none}' +
+      '#sargaBridgeStack.sb-float{position:fixed;right:16px;bottom:16px;z-index:9990;max-width:390px;width:calc(100vw - 32px);display:flex;flex-direction:column;gap:8px;pointer-events:none}' +
+      '#sargaBridgeStack.sb-float:empty{display:none}' +
+      '#sargaBridgeStack.sb-float>.sb-notice{pointer-events:auto;box-shadow:0 12px 32px rgba(15,23,42,.22)}' +
+      '.sb-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-radius:11px;font-size:12.5px;line-height:1.4;font-weight:600;border:1px solid transparent;font-family:inherit;transition:opacity .15s ease}' +
+      '.sb-notice.sb-info{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}' +
+      '.sb-notice.sb-accent{background:#eef2ff;color:#312e81;border-color:#c7d2fe}' +
+      '.sb-notice.sb-ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}' +
+      '.sb-notice.sb-warn{background:#fffbeb;color:#92400e;border-color:#fde68a}' +
+      '.sb-notice.sb-danger{background:#fef2f2;color:#991b1b;border-color:#fecaca}' +
+      'body.theme-dark .sb-notice.sb-info{background:rgba(37,99,235,.18);color:#bfdbfe;border-color:rgba(96,165,250,.35)}' +
+      'body.theme-dark .sb-notice.sb-accent{background:rgba(79,70,229,.22);color:#c7d2fe;border-color:rgba(129,140,248,.35)}' +
+      'body.theme-dark .sb-notice.sb-ok{background:rgba(16,185,129,.18);color:#a7f3d0;border-color:rgba(52,211,153,.35)}' +
+      'body.theme-dark .sb-notice.sb-warn{background:rgba(245,158,11,.20);color:#fde68a;border-color:rgba(251,191,36,.38)}' +
+      'body.theme-dark .sb-notice.sb-danger{background:rgba(239,68,68,.22);color:#fecaca;border-color:rgba(248,113,113,.4)}' +
+      '.sb-notice-body{display:flex;align-items:center;gap:8px;min-width:0;flex:1}' +
+      '.sb-notice-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:rgba(15,23,42,.08);flex-shrink:0}' +
+      'body.theme-dark .sb-notice-tag{background:rgba(255,255,255,.12)}' +
+      '.sb-notice-txt{min-width:0;word-break:break-word}' +
+      '.sb-notice-acts{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}' +
+      '.sb-btn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:750;cursor:pointer;white-space:nowrap;opacity:.9;transition:opacity .12s,background .12s}' +
+      '.sb-btn:hover{opacity:1;background:rgba(15,23,42,.07)}' +
+      '.sb-btn.sb-solid{background:#059669;border-color:#059669;color:#fff;opacity:1}' +
+      '.sb-btn.sb-solid:hover{filter:brightness(1.06);background:#059669}' +
+      '@media(max-width:920px){.main-area>#sargaBridgeStack{padding:10px 14px 0}}';
+    document.head.appendChild(st);
+  }
+
+  // ===== NON-BLOCKING NOTICE STACK (MORPH-SAFE FOR STORE PANEL) =====
+  const activeNotices = new Map();
+  let stackEl = null;
+
+  function ensureStackMounted() {
+    injectStyles();
+    if (!stackEl) {
+      stackEl = document.createElement('div');
+      stackEl.id = 'sargaBridgeStack';
+    }
+    if (PORTAL === 'store') {
+      const mainArea = document.querySelector('.main-area');
+      if (mainArea && document.getElementById('mainContent')) {
+        stackEl.classList.remove('sb-float');
+        if (stackEl.parentElement !== mainArea || mainArea.lastElementChild !== stackEl) {
+          mainArea.appendChild(stackEl);
+        }
+        return stackEl;
+      }
+    }
+    stackEl.classList.add('sb-float');
+    if (stackEl.parentElement !== document.body) {
+      document.body.appendChild(stackEl);
+    }
+    return stackEl;
+  }
+
+  function renderNoticeStack() {
+    const host = ensureStackMounted();
+    host.innerHTML = '';
+    activeNotices.forEach(item => {
+      const row = document.createElement('div');
+      row.id = item.id;
+      row.className = 'sb-notice sb-' + (item.tone || 'info');
+
+      const body = document.createElement('div');
+      body.className = 'sb-notice-body';
+      if (item.tag) {
+        const tg = document.createElement('span');
+        tg.className = 'sb-notice-tag';
+        tg.textContent = item.tag;
+        body.appendChild(tg);
+      }
+      const txt = document.createElement('span');
+      txt.className = 'sb-notice-txt';
+      txt.textContent = item.text;
+      body.appendChild(txt);
+      row.appendChild(body);
+
+      const acts = document.createElement('div');
+      acts.className = 'sb-notice-acts';
+
+      if (item.actionLabel && typeof item.onAction === 'function') {
+        const ab = document.createElement('button');
+        ab.type = 'button';
+        ab.className = 'sb-btn sb-solid';
+        ab.textContent = item.actionLabel;
+        ab.addEventListener('click', () => item.onAction());
+        acts.appendChild(ab);
+      }
+
+      if (item.dismissible !== false) {
+        const db = document.createElement('button');
+        db.type = 'button';
+        db.className = 'sb-btn';
+        db.textContent = item.dismissLabel || 'Okudum ✕';
+        db.addEventListener('click', () => {
+          markDismissed(item.id, item.token || simpleHash(item.text));
+          activeNotices.delete(item.id);
+          renderNoticeStack();
+          if (typeof item.onDismiss === 'function') item.onDismiss();
+        });
+        acts.appendChild(db);
+      }
+
+      if (acts.childNodes.length) row.appendChild(acts);
+      host.appendChild(row);
+    });
+  }
+
+  function showNotice(opts) {
+    if (!opts || !opts.id) return;
+    if (!opts.text) {
+      if (activeNotices.has(opts.id)) {
+        activeNotices.delete(opts.id);
+        renderNoticeStack();
+      }
+      return;
+    }
+    const token = String(opts.token || simpleHash(opts.text));
+    if (opts.dismissible !== false && isDismissed(opts.id, token)) {
+      if (activeNotices.has(opts.id)) {
+        activeNotices.delete(opts.id);
+        renderNoticeStack();
+      }
+      return;
+    }
+    activeNotices.set(opts.id, { ...opts, token });
+    renderNoticeStack();
+  }
+
+  function removeNotice(id) {
+    if (activeNotices.has(id)) {
+      activeNotices.delete(id);
+      renderNoticeStack();
+    }
+  }
+
+  // Re-attach notice stack seamlessly after store panel render() / morphChildren()
+  let lastBoundStoreId = '';
+  let storeRowChannel = null;
+  let triggerHeartbeatPing = null;
+
+  function syncStoreSessionBinding(client) {
+    if (PORTAL !== 'store') return;
+    const ses = getStoreSession();
+    const sid = ses ? ses.storeId : '';
+    if (sid === lastBoundStoreId) return;
+    lastBoundStoreId = sid;
+
+    if (storeRowChannel && sbClient) {
+      try { sbClient.removeChannel(storeRowChannel); } catch {}
+      storeRowChannel = null;
+    }
+
+    if (!sid) {
+      removeNotice('sargaDirectNotice');
+      removeNotice('sargaStoreSuspend');
+      removeNotice('sargaStoreStatusMsg');
+      return;
+    }
+
+    if (configStore.direct_notice) applyDirectNotice(configStore.direct_notice);
+    if (configStore.store_status) applyStoreStatusConfig(configStore.store_status);
+    if (typeof triggerHeartbeatPing === 'function') triggerHeartbeatPing();
+
+    const c = client || sbClient;
+    if (c) {
+      try {
+        storeRowChannel = c.channel('sarga_store_row_' + sid)
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'stores',
+            filter: 'id=eq.' + sid
+          }, handleLiveStoreRowChange)
+          .subscribe();
+      } catch {}
+    }
+  }
+
+  function watchStoreMount() {
+    if (PORTAL !== 'store') return;
+    let pending = false;
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      queueMicrotask(() => {
+        pending = false;
+        if (activeNotices.size) ensureStackMounted();
+        const ses = getStoreSession();
+        const sid = ses ? ses.storeId : '';
+        if (sid !== lastBoundStoreId) syncStoreSessionBinding();
+      });
+    };
+    const rootEl = document.getElementById('root') || document.body;
+    const obs = new MutationObserver(schedule);
+    obs.observe(rootEl, { childList: true, subtree: true });
+  }
+
+  // ===== SUPABASE CLIENT =====
   let sbClient = null;
   function getClient() {
     if (sbClient) return Promise.resolve(sbClient);
@@ -60,134 +348,496 @@
     });
   }
 
+  // ===== CONFIG STORE & EVENT BUS =====
+  const configStore = loadJson(CACHE_KEY, {});
+  const configJsonCache = {};
+  Object.keys(configStore).forEach(k => {
+    try { configJsonCache[k] = JSON.stringify(configStore[k]); } catch {}
+  });
+
+  function emitConfigUpdated(key, value, source) {
+    try {
+      window.dispatchEvent(new CustomEvent('sarga:config-updated', {
+        detail: { key, value, all: { ...configStore }, portal: PORTAL, source: source || 'remote' }
+      }));
+    } catch {}
+  }
+
+  function publishConfig(key, value) {
+    if (!key) return Promise.resolve(null);
+    configStore[key] = value;
+    try { configJsonCache[key] = JSON.stringify(value); } catch {}
+    saveJson(CACHE_KEY, configStore);
+    emitConfigUpdated(key, value, 'local');
+    return getClient().then(c => {
+      if (!c) return null;
+      return safeRun(c.from('sarga_config').upsert([{ key, value, updated_at: new Date().toISOString() }]));
+    });
+  }
+
+  // ===== ADMIN DEBOUNCED SYNC =====
   if (PORTAL === 'admin') {
     const origSetItem = Storage.prototype.setItem;
+    const debounceTimers = {};
     Storage.prototype.setItem = function (k, v) {
       origSetItem.apply(this, arguments);
       if (this === localStorage && KEY_MAP[k]) {
         const cfgKey = KEY_MAP[k];
-        try {
-          const parsed = JSON.parse(v);
-          getClient().then(c => {
-            if (!c) return;
-            safeRun(c.from('sarga_config').upsert([{ key: cfgKey, value: parsed, updated_at: new Date().toISOString() }]));
-          });
-        } catch {}
+        clearTimeout(debounceTimers[cfgKey]);
+        debounceTimers[cfgKey] = setTimeout(() => {
+          try {
+            const parsed = JSON.parse(v);
+            publishConfig(cfgKey, parsed);
+          } catch {}
+        }, 450);
       }
     };
 
     document.addEventListener('click', e => {
       if (e.target && e.target.closest && e.target.closest('#forceUpdateBtn')) {
-        getClient().then(c => {
-          if (!c) return;
-          safeRun(c.from('sarga_config').upsert([{ key: 'force_update', value: { version: 'v' + Date.now(), ts: Date.now() }, updated_at: new Date().toISOString() }]));
-        });
+        publishConfig('force_update', { version: 'v' + Date.now(), ts: Date.now() });
       }
     }, true);
   }
 
-  function showTopBanner(id, text, bg) {
-    let el = document.getElementById(id);
-    if (!text) { if (el) el.remove(); return; }
-    if (!el) {
-      el = document.createElement('div');
-      el.id = id;
-      el.style.cssText = 'position:sticky;top:0;z-index:9990;padding:8px 14px;text-align:center;font-size:12.5px;font-weight:700;color:#fff;font-family:inherit;background:' + bg;
-      document.body.prepend(el);
+  // ===== LEGAL ACCEPTANCE (REAL STORE NAME & ID) =====
+  function resolveActorLabel() {
+    if (PORTAL === 'store') {
+      const ses = getStoreSession();
+      if (ses) {
+        return ses.name + ' (#' + ses.storeId + ')' + (ses.email ? (' • ' + ses.email) : '');
+      }
     }
-    el.textContent = text;
+    const raw = localStorage.getItem('sm_kurye_prof_v4') || localStorage.getItem('sm_profile_v1') || '{}';
+    try {
+      const p = JSON.parse(raw);
+      if (p && (p.name || p.phone)) return (p.name || PORTAL) + (p.phone ? (' (' + p.phone + ')') : '');
+    } catch {}
+    return PORTAL;
+  }
+
+  function recordLegalAcceptance(docKey, ver) {
+    getClient().then(c => {
+      if (!c) return;
+      safeRun(c.from('legal_acceptances').insert([{
+        actor: resolveActorLabel(),
+        portal: PORTAL,
+        doc_key: docKey,
+        version: ver
+      }]));
+    });
   }
 
   function checkMandatoryLegal(legalObj) {
     if (PORTAL === 'admin' || !legalObj) return;
     const docKey = PORTAL === 'store' ? 'merchantAgr' : 'userTerms';
     const doc = legalObj[docKey];
-    if (!doc || !doc.ver) return;
+    if (!doc || !doc.ver) {
+      removeNotice('sargaLegalInfo');
+      return;
+    }
     const accKey = 'sarga_legal_ok_' + docKey;
-    if (localStorage.getItem(accKey) === doc.ver) return;
-
-    if (!doc.mandatory) {
-      showTopBanner('sargaLegalInfo', 'Sözleşme güncellendi (' + doc.ver + '): ' + doc.text, '#2563eb');
+    if (localStorage.getItem(accKey) === doc.ver) {
+      removeNotice('sargaLegalInfo');
+      const g = document.getElementById('sargaLegalGate');
+      if (g) g.remove();
       return;
     }
 
+    if (!doc.mandatory) {
+      const g = document.getElementById('sargaLegalGate');
+      if (g) g.remove();
+      showNotice({
+        id: 'sargaLegalInfo',
+        tag: 'Sözleşme ' + doc.ver,
+        text: 'Sözleşme güncellendi: ' + String(doc.text || ''),
+        tone: 'info',
+        token: doc.ver + ':' + simpleHash(doc.text || ''),
+        dismissible: true,
+        dismissLabel: 'Okudum ✕',
+        onDismiss: () => {
+          localStorage.setItem(accKey, doc.ver);
+          recordLegalAcceptance(docKey, doc.ver);
+        }
+      });
+      return;
+    }
+
+    removeNotice('sargaLegalInfo');
     if (document.getElementById('sargaLegalGate')) return;
     const ov = document.createElement('div');
     ov.id = 'sargaLegalGate';
     ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(10,12,18,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;';
     ov.innerHTML =
       '<div style="width:100%;max-width:440px;background:#fff;color:#11141c;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;font-family:inherit;">' +
-        '<div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;">Zorunlu Hukuki Güncelleme • ' + doc.ver + '</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;">Zorunlu Hukuki Güncelleme • ' + escHtml(doc.ver) + '</div>' +
         '<h3 style="margin:0;font-size:17px;font-weight:800;">Devam Etmek İçin Onaylayın</h3>' +
-        '<div style="font-size:13px;line-height:1.5;background:#f4f6f9;padding:12px;border-radius:12px;max-height:190px;overflow:auto;">' + String(doc.text || '').replace(/</g, '&lt;') + '</div>' +
+        '<div style="font-size:13px;line-height:1.5;background:#f4f6f9;padding:12px;border-radius:12px;max-height:190px;overflow:auto;">' + escHtml(doc.text || '') + '</div>' +
         '<button id="sargaLegalAcceptBtn" type="button" style="height:44px;border:none;border-radius:12px;background:#11141c;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;">Okudum ve Kabul Ediyorum</button>' +
       '</div>';
     document.body.appendChild(ov);
     document.getElementById('sargaLegalAcceptBtn').addEventListener('click', () => {
       localStorage.setItem(accKey, doc.ver);
       ov.remove();
-      getClient().then(c => {
-        if (!c) return;
-        const prof = localStorage.getItem('sm_kurye_prof_v4') || localStorage.getItem('sm_profile_v1') || '{}';
-        let actor = PORTAL;
-        try { const p = JSON.parse(prof); actor = (p.name || PORTAL) + (p.phone ? (' (' + p.phone + ')') : ''); } catch {}
-        safeRun(c.from('legal_acceptances').insert([{ actor, portal: PORTAL, doc_key: docKey, version: doc.ver }]));
-      });
+      recordLegalAcceptance(docKey, doc.ver);
     });
   }
 
-  function applyConfigRow(row) {
+  // ===== PLANNED MAINTENANCE MODE =====
+  function applyMaintenance(cfg) {
+    const existingOv = document.getElementById('sargaMaintOverlay');
+    if (PORTAL === 'admin' || !cfg || !cfg.enabled) {
+      if (existingOv) existingOv.remove();
+      removeNotice('sargaMaintNotice');
+      return;
+    }
+    const targets = Array.isArray(cfg.portals) && cfg.portals.length ? cfg.portals : ['customer', 'store', 'courier'];
+    if (!targets.includes(PORTAL)) {
+      if (existingOv) existingOv.remove();
+      removeNotice('sargaMaintNotice');
+      return;
+    }
+    const msg = String(cfg.message || 'Planlı sistem bakımı devam ediyor. Kısa süre içinde yeniden hizmetinizdeyiz.');
+    const eta = cfg.eta ? String(cfg.eta).trim() : '';
+    const isBlocking = cfg.blocking === true || (PORTAL === 'customer' && cfg.blocking !== false);
+
+    if (!isBlocking) {
+      if (existingOv) existingOv.remove();
+      showNotice({
+        id: 'sargaMaintNotice',
+        tag: 'Planlı Bakım',
+        text: msg + (eta ? (' • Tahmini bitiş: ' + eta) : ''),
+        tone: 'warn',
+        token: simpleHash(msg + '|' + eta),
+        dismissible: true,
+        dismissLabel: 'Okudum ✕'
+      });
+      return;
+    }
+
+    removeNotice('sargaMaintNotice');
+    if (existingOv) {
+      const mEl = existingOv.querySelector('[data-maint-msg]');
+      const eEl = existingOv.querySelector('[data-maint-eta]');
+      if (mEl) mEl.textContent = msg;
+      if (eEl) eEl.textContent = eta ? ('Tahmini Bitiş Saati: ' + eta) : '';
+      return;
+    }
+    const ov = document.createElement('div');
+    ov.id = 'sargaMaintOverlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(15,23,42,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.innerHTML =
+      '<div style="width:100%;max-width:430px;background:#fff;color:#0f172a;border-radius:20px;padding:26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px;font-family:inherit;">' +
+        '<div style="width:46px;height:46px;border-radius:13px;background:#fef3c7;color:#b45309;display:inline-flex;align-items:center;justify-content:center;margin:0 auto;font-size:20px;font-weight:900;">!</div>' +
+        '<h3 style="margin:0;font-size:19px;font-weight:800;">Planlı Sistem Bakımı</h3>' +
+        '<p data-maint-msg style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">' + escHtml(msg) + '</p>' +
+        '<div data-maint-eta style="font-size:12.5px;font-weight:800;color:#059669;">' + (eta ? ('Tahmini Bitiş Saati: ' + escHtml(eta)) : '') + '</div>' +
+        '<button type="button" id="sargaMaintReloadBtn" style="height:42px;border:none;border-radius:11px;background:#0f172a;color:#fff;font-size:13px;font-weight:750;cursor:pointer;margin-top:4px;">Durumu Kontrol Et</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    document.getElementById('sargaMaintReloadBtn').addEventListener('click', () => location.reload());
+  }
+
+  // ===== DIRECT STORE NOTICE =====
+  function applyDirectNotice(val) {
+    if (PORTAL !== 'store') return;
+    const ses = getStoreSession();
+    const sid = ses ? ses.storeId : '';
+    if (!sid || !val) {
+      removeNotice('sargaDirectNotice');
+      return;
+    }
+    let item = null;
+    if (Array.isArray(val)) {
+      item = val.find(x => x && (x.storeId === sid || x.store_id === sid || x.storeId === '*') && x.text && x.active !== false) || null;
+    } else if (typeof val === 'object') {
+      if (val[sid] && typeof val[sid] === 'object') item = val[sid];
+      else if ((val.storeId === sid || val.store_id === sid || val.storeId === '*') && val.text) item = val;
+    }
+    if (!item || !item.text || item.active === false) {
+      removeNotice('sargaDirectNotice');
+      return;
+    }
+    const toneMap = { info: 'info', ok: 'ok', success: 'ok', warn: 'warn', warning: 'warn', danger: 'danger', error: 'danger' };
+    showNotice({
+      id: 'sargaDirectNotice',
+      tag: item.title || 'Mağazanıza Mesaj',
+      text: String(item.text),
+      tone: toneMap[item.level || item.tone] || 'accent',
+      token: String(item.id || item.ts || simpleHash(item.text)),
+      dismissible: item.dismissible !== false,
+      dismissLabel: 'Okudum ✕'
+    });
+  }
+
+  // ===== LIVE STORE STATUS / APPROVAL NOTICES =====
+  function applyStoreStatusConfig(val) {
+    if (PORTAL !== 'store') return;
+    const ses = getStoreSession();
+    const sid = ses ? ses.storeId : '';
+    if (!sid || !val) return;
+    let rec = null;
+    if (Array.isArray(val)) rec = val.find(x => x && (x.storeId === sid || x.store_id === sid)) || null;
+    else if (typeof val === 'object') rec = val[sid] || ((val.storeId === sid || val.store_id === sid) ? val : null);
+    if (!rec) return;
+
+    if (rec.suspended === true || rec.status === 'suspended' || rec.type === 'suspended') {
+      showNotice({
+        id: 'sargaStoreSuspend',
+        tag: 'Hesap Askıda',
+        text: String(rec.text || rec.reason || 'Mağazanız Sarga Yönetimi tarafından geçici olarak askıya alındı. Detay için Sarga Destek ile iletişime geçin.'),
+        tone: 'danger',
+        token: String(rec.ts || 'suspended'),
+        dismissible: false
+      });
+      return;
+    }
+    removeNotice('sargaStoreSuspend');
+
+    if (rec.text && (rec.type === 'profile_approved' || rec.type === 'product_approved' || rec.type === 'active')) {
+      showNotice({
+        id: 'sargaStoreStatusMsg',
+        tag: rec.type === 'product_approved' ? 'Ürün Onayı' : (rec.type === 'profile_approved' ? 'Profil Onayı' : 'Mağaza Durumu'),
+        text: String(rec.text),
+        tone: 'ok',
+        token: String(rec.id || rec.ts || simpleHash(rec.text)),
+        dismissible: true,
+        dismissLabel: 'Okudum ✕'
+      });
+    }
+  }
+
+  // ===== APPLY CONFIG ROW =====
+  function applyConfigRow(row, source) {
     if (!row || !row.key) return;
     const k = row.key, val = row.value;
+    let serialized = '';
+    try { serialized = JSON.stringify(val); } catch {}
+    const changed = configJsonCache[k] !== serialized;
+
+    configStore[k] = val;
+    if (changed) {
+      configJsonCache[k] = serialized;
+      saveJson(CACHE_KEY, configStore);
+    }
+
     const reverseKey = Object.keys(KEY_MAP).find(lk => KEY_MAP[lk] === k);
-    if (reverseKey && PORTAL !== 'admin') {
-      try { localStorage.setItem(reverseKey, JSON.stringify(val)); } catch {}
+    if (reverseKey && PORTAL !== 'admin' && (changed || source === 'cache')) {
+      try { localStorage.setItem(reverseKey, serialized); } catch {}
     }
+
     if (k === 'cms' && val) {
-      if (PORTAL === 'courier') showTopBanner('sargaFleetNotice', val.fleetNotice ? ('Operasyon Duyurusu: ' + val.fleetNotice) : '', '#2563eb');
-      if (PORTAL === 'store')   showTopBanner('sargaStoreNotice', val.storeNotice ? ('Sarga Merkez: ' + val.storeNotice) : '', '#4f46e5');
-    }
-    if (k === 'legal') checkMandatoryLegal(val);
-    if (k === 'force_update' && val && val.ts && PORTAL !== 'admin') {
-      const seenTs = Number(sessionStorage.getItem('sarga_fu_seen') || 0);
-      if (seenTs && val.ts > seenTs) {
-        showTopBanner('sargaForceUpd', 'Yeni Sarga sürümü yayınlandı — sayfa güncelleniyor...', '#059669');
-        setTimeout(() => location.reload(), 1600);
+      if (PORTAL === 'courier') {
+        showNotice({
+          id: 'sargaFleetNotice',
+          tag: 'Operasyon',
+          text: val.fleetNotice ? String(val.fleetNotice) : '',
+          tone: 'info',
+          token: simpleHash(val.fleetNotice || ''),
+          dismissible: true,
+          dismissLabel: 'Okudum ✕'
+        });
       }
-      sessionStorage.setItem('sarga_fu_seen', String(val.ts));
+      if (PORTAL === 'store') {
+        showNotice({
+          id: 'sargaStoreNotice',
+          tag: 'Sarga Merkez',
+          text: val.storeNotice ? String(val.storeNotice) : '',
+          tone: 'accent',
+          token: simpleHash(val.storeNotice || ''),
+          dismissible: true,
+          dismissLabel: 'Okudum ✕'
+        });
+      }
+    }
+
+    if (k === 'legal') checkMandatoryLegal(val);
+    if (k === 'maintenance') applyMaintenance(val);
+    if (k === 'direct_notice') applyDirectNotice(val);
+    if (k === 'store_status') applyStoreStatusConfig(val);
+
+    if (k === 'force_update' && val && val.ts && PORTAL !== 'admin') {
+      const seenTs = Number(localStorage.getItem(FU_SEEN_KEY) || 0);
+      if (!seenTs) {
+        localStorage.setItem(FU_SEEN_KEY, String(val.ts));
+      } else if (Number(val.ts) > seenTs) {
+        showNotice({
+          id: 'sargaForceUpd',
+          tag: 'Güncelleme',
+          text: 'Yeni Sarga sürümü hazır — aktif işleminiz bittiğinde yenileyebilirsiniz.',
+          tone: 'ok',
+          token: String(val.ts),
+          dismissible: false,
+          actionLabel: 'Şimdi Yenile',
+          onAction: () => {
+            localStorage.setItem(FU_SEEN_KEY, String(val.ts));
+            location.reload();
+          }
+        });
+      }
+    }
+
+    if (changed || source === 'realtime') {
+      emitConfigUpdated(k, val, source || 'remote');
     }
   }
 
+  // ===== STORE HEARTBEAT+ (PAUSE WHEN HIDDEN, SCHEMA-SAFE) =====
   function startStoreHeartbeat(client) {
     if (PORTAL !== 'store') return;
-    const ping = () => {
-      let sid = localStorage.getItem('sm_active_store_id') || localStorage.getItem('dukan_store_id') || '';
-      if (!sid) {
-        try { sid = (JSON.parse(localStorage.getItem('sm_partner_session_v1') || 'null') || {}).storeId || ''; } catch {}
-      }
-      if (sid && navigator.onLine) {
-        safeRun(client.from('stores').update({ last_ping_at: new Date().toISOString() }).eq('id', sid));
+    let extPingSupported = true;
+    let lastPingAt = 0;
+
+    const ping = async () => {
+      if (document.visibilityState === 'hidden' || !navigator.onLine) return;
+      const ses = getStoreSession();
+      if (!ses || !ses.storeId) return;
+      lastPingAt = Date.now();
+      const nowIso = new Date().toISOString();
+      if (extPingSupported) {
+        const net = getNetInfo();
+        const res = await safeRun(
+          client.from('stores').update({
+            last_ping_at: nowIso,
+            panel_version: getPanelVersion(),
+            net_status: net.effectiveType || (net.online ? 'online' : 'offline')
+          }).eq('id', ses.storeId)
+        );
+        if (res && res.error) {
+          extPingSupported = false;
+          await safeRun(client.from('stores').update({ last_ping_at: nowIso }).eq('id', ses.storeId));
+        }
+      } else {
+        await safeRun(client.from('stores').update({ last_ping_at: nowIso }).eq('id', ses.storeId));
       }
     };
+
+    triggerHeartbeatPing = ping;
     ping();
     setInterval(ping, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && (Date.now() - lastPingAt) > 20000) {
+        ping();
+      }
+    });
   }
 
-  getClient().then(async client => {
-    if (!client) return;
-    window.SARGA_SB = client;
-    window.SARGA_PORTAL = PORTAL;
+  // ===== STORE LIVE ROW LISTENER (SUSPENSION & APPROVAL) =====
+  function handleLiveStoreRowChange(payload) {
+    if (!payload || !payload.new) return;
+    const nw = payload.new, od = payload.old || {};
+    const ses = getStoreSession();
+    if (!ses || nw.id !== ses.storeId) return;
+
+    const nowSusp = nw.suspended === true || nw.is_suspended === true || nw.status === 'suspended' || nw.active === false;
+    const wasSusp = od.suspended === true || od.is_suspended === true || od.status === 'suspended' || od.active === false;
+
+    if (nowSusp) {
+      showNotice({
+        id: 'sargaStoreSuspend',
+        tag: 'Hesap Askıda',
+        text: String(nw.suspend_reason || 'Mağazanız Sarga Yönetimi tarafından geçici olarak askıya alındı. Detay için Sarga Destek ile iletişime geçin.'),
+        tone: 'danger',
+        token: 'susp:' + String(nw.updated_at || nw.suspend_reason || '1'),
+        dismissible: false
+      });
+    } else if (wasSusp && !nowSusp) {
+      removeNotice('sargaStoreSuspend');
+      showNotice({
+        id: 'sargaStoreStatusMsg',
+        tag: 'Mağaza Aktif',
+        text: 'Mağazanız Sarga Yönetimi tarafından yeniden aktif edildi.',
+        tone: 'ok',
+        token: 'act:' + String(nw.updated_at || Date.now()),
+        dismissible: true,
+        dismissLabel: 'Okudum ✕'
+      });
+    }
+
+    const hadPending = od.pending_profile_changes && Object.keys(od.pending_profile_changes).length > 0;
+    const hasPending = nw.pending_profile_changes && Object.keys(nw.pending_profile_changes).length > 0;
+    if (hadPending && !hasPending) {
+      showNotice({
+        id: 'sargaProfApproved',
+        tag: 'Profil Onayı',
+        text: 'Mağaza profil / görsel değişiklikleriniz Admin tarafından onaylandı ve vitrine yansıdı.',
+        tone: 'ok',
+        token: 'prof:' + String(nw.updated_at || Date.now()),
+        dismissible: true,
+        dismissLabel: 'Okudum ✕'
+      });
+    }
+
+    try {
+      window.dispatchEvent(new CustomEvent('sarga:store-updated', {
+        detail: { storeId: nw.id, record: nw, oldRecord: od }
+      }));
+    } catch {}
+  }
+
+  // ===== STANDARD PUBLIC BRIDGE API =====
+  async function refreshConfigs() {
+    const client = await getClient();
+    if (!client) return configStore;
     try {
       const { data } = await client.from('sarga_config').select('*');
-      if (Array.isArray(data)) data.forEach(applyConfigRow);
+      if (Array.isArray(data)) {
+        data.forEach(r => applyConfigRow(r, 'remote'));
+      }
     } catch {}
-    try {
-      client.channel('sarga_global_bridge_' + PORTAL)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'sarga_config' }, payload => {
-          if (payload && payload.new) applyConfigRow(payload.new);
-        })
-        .subscribe();
-    } catch {}
-    startStoreHeartbeat(client);
-  });
+    return configStore;
+  }
+
+  window.SARGA_BRIDGE = {
+    version: BRIDGE_VERSION,
+    getPortal: () => PORTAL,
+    getStoreSession,
+    getConfig: key => (key ? configStore[key] : { ...configStore }),
+    isFlagOn: (key, defaultVal) => {
+      const fl = configStore.flags;
+      if (fl && typeof fl === 'object' && fl[key] !== undefined) return !!fl[key];
+      return !!defaultVal;
+    },
+    dismissNotice: (id, token) => {
+      markDismissed(id, token || 'manual');
+      removeNotice(id);
+    },
+    showNotice,
+    removeNotice,
+    publishConfig,
+    refresh: refreshConfigs,
+    getNetInfo
+  };
+  window.SARGA_PORTAL = PORTAL;
+
+  // ===== BOOT SEQUENCE (CACHE-FIRST FOR 256 KBIT/S) =====
+  function boot() {
+    watchStoreMount();
+    Object.keys(configStore).forEach(k => {
+      applyConfigRow({ key: k, value: configStore[k] }, 'cache');
+    });
+
+    getClient().then(async client => {
+      if (!client) return;
+      window.SARGA_SB = client;
+      await refreshConfigs();
+
+      try {
+        client.channel('sarga_global_bridge_' + PORTAL)
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'sarga_config' }, payload => {
+            if (payload && payload.new) applyConfigRow(payload.new, 'realtime');
+          })
+          .subscribe();
+      } catch {}
+
+      startStoreHeartbeat(client);
+      syncStoreSessionBinding(client);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
 })();

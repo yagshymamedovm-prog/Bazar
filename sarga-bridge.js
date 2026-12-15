@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const BRIDGE_VERSION = '3.0';
+  const BRIDGE_VERSION = '3.1';
   const SUPABASE_URL = 'https://zkypuqmwovjuuplirzig.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l';
 
@@ -25,7 +25,17 @@
     sarga_hq_couriers_v4: 'couriers_cfg',
     sarga_hq_maintenance_v4: 'maintenance',
     sarga_hq_direct_notice_v4: 'direct_notice',
-    sarga_hq_store_status_v4: 'store_status'
+    sarga_hq_store_status_v4: 'store_status',
+    sarga_hq_guard_cfg_v5: 'guard_cfg',
+    sarga_hq_fin_cfg_v5: 'fin_cfg',
+    sarga_hq_mkt_growth_v5: 'mkt_growth',
+    sarga_hq_cat_tree_v5: 'cat_tree',
+    sarga_hq_synonyms_v5: 'synonyms',
+    sarga_hq_diet_tags_v5: 'diet_tags',
+    sarga_hq_i18n_prod_v5: 'prod_translations',
+    sarga_hq_districts_v7: 'districts_cfg',
+    sarga_hq_search_pins_v7: 'search_pins',
+    sarga_hq_remote_cmd_v7: 'remote_cmd'
   };
 
   function detectPortal() {
@@ -174,6 +184,7 @@
         return stackEl;
       }
     }
+    // Login screen or customer/courier portals -> unobtrusive corner card
     stackEl.classList.add('sb-float');
     if (stackEl.parentElement !== document.body) {
       document.body.appendChild(stackEl);
@@ -286,6 +297,7 @@
       return;
     }
 
+    // Re-evaluate store-scoped cached configs immediately upon login
     if (configStore.direct_notice) applyDirectNotice(configStore.direct_notice);
     if (configStore.store_status) applyStoreStatusConfig(configStore.store_status);
     if (typeof triggerHeartbeatPing === 'function') triggerHeartbeatPing();
@@ -607,6 +619,154 @@
     }
   }
 
+  // ===== COURIER SESSION, 3-PORTAL TELEMETRY, REMOTE CMD & COURIER GPS/BATTERY =====
+  function getCourierSession() {
+    const c = loadJson('sm_kurye_prof_v4', null) || loadJson('sm_courier_session', null) || loadJson('sarga_courier_sess', null);
+    if (c && (c.id || c.name || c.phone)) {
+      return { id: String(c.id || c.phone || c.name), name: String(c.name || 'Kurye'), phone: String(c.phone || '') };
+    }
+    const nm = localStorage.getItem('sm_courier_name') || '';
+    return nm ? { id: nm, name: nm, phone: localStorage.getItem('sm_courier_phone') || '' } : null;
+  }
+
+  let lastErrSentTs = 0;
+  function reportPortalError(source, msg) {
+    if (PORTAL === 'admin') return;
+    const now = Date.now();
+    if (now - lastErrSentTs < 4000) return;
+    lastErrSentTs = now;
+    const net = getNetInfo();
+    const rec = {
+      id: 'pe_' + now + '_' + Math.floor(Math.random() * 999),
+      portal: PORTAL,
+      actor: resolveActorLabel(),
+      source: String(source || 'runtime').slice(0, 60),
+      msg: String(msg || 'Bilinmeyen hata').slice(0, 220),
+      net: net.effectiveType || (net.online ? 'online' : 'offline'),
+      path: (location.pathname || '').split('/').pop() || PORTAL,
+      resolved: false,
+      ts: now
+    };
+    getClient().then(async client => {
+      if (!client || !navigator.onLine) return;
+      try {
+        const { data } = await client.from('sarga_config').select('value').eq('key', 'portal_telemetry_live').maybeSingle();
+        const prev = Array.isArray(data && data.value) ? data.value : [];
+        const next = [rec, ...prev].slice(0, 80);
+        await safeRun(client.from('sarga_config').upsert([{ key: 'portal_telemetry_live', value: next, updated_at: new Date().toISOString() }]));
+      } catch {}
+    });
+  }
+
+  if (PORTAL !== 'admin') {
+    window.addEventListener('error', ev => reportPortalError('window.error', ev.message || (ev.error && ev.error.message)));
+    window.addEventListener('unhandledrejection', ev => reportPortalError('promise', ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason)));
+  }
+
+  function applyRemoteCommand(cmd) {
+    if (!cmd || !cmd.ts || PORTAL === 'admin') return;
+    const cmdTs = Number(cmd.ts);
+    const seen = Number(localStorage.getItem('sarga_remote_cmd_seen_v7') || 0);
+    if (cmdTs <= seen) return;
+    // Ignore stale commands older than 2 minutes so fresh logins never loop
+    if ((Date.now() - cmdTs) > 120000) {
+      localStorage.setItem('sarga_remote_cmd_seen_v7', String(cmdTs));
+      return;
+    }
+    if (cmd.targetPortal && cmd.targetPortal !== 'all' && cmd.targetPortal !== PORTAL) return;
+    const ses = PORTAL === 'store' ? getStoreSession() : (PORTAL === 'courier' ? getCourierSession() : null);
+    const myId = ses ? String(ses.storeId || ses.id || ses.name) : '*';
+    if (cmd.targetId && cmd.targetId !== '*' && cmd.targetId !== myId && (!ses || cmd.targetId !== ses.name)) return;
+
+    localStorage.setItem('sarga_remote_cmd_seen_v7', String(cmdTs));
+
+    if (cmd.action === 'clear_cache' || cmd.action === 'force_logout') {
+      try {
+        Object.keys(localStorage).forEach(lk => {
+          if (lk.startsWith('sm_db_') || lk === CACHE_KEY || lk === DISMISS_KEY) localStorage.removeItem(lk);
+        });
+      } catch {}
+    }
+    if (cmd.action === 'force_logout') {
+      try {
+        [
+          'sm_partner_session', 'sm_active_store_id', 'dukan_store_id',
+          'sm_kurye_prof_v4', 'sm_courier_session', 'sarga_courier_sess',
+          'sm_courier_name', 'sm_user_session'
+        ].forEach(k => localStorage.removeItem(k));
+        sessionStorage.clear();
+      } catch {}
+      alert('Yönetici tarafından oturumunuz uzaktan sonlandırıldı.');
+      location.reload();
+      return;
+    }
+    if (cmd.action === 'clear_cache') {
+      location.reload();
+    }
+  }
+
+  function startCourierTelemetry(client) {
+    if (PORTAL !== 'courier') return;
+    let lowBatWarned = false;
+    const sendBeat = async () => {
+      if (!navigator.onLine) return;
+      const cr = getCourierSession();
+      if (!cr) return;
+      const net = getNetInfo();
+      let batPct = null, charging = false;
+      try {
+        if (navigator.getBattery) {
+          const b = await navigator.getBattery();
+          batPct = Math.round(b.level * 100);
+          charging = !!b.charging;
+        }
+      } catch {}
+      if (batPct !== null && batPct < 15 && !charging && !lowBatWarned) {
+        lowBatWarned = true;
+        showNotice({
+          id: 'sargaLowBat',
+          tag: 'Düşük Şarj',
+          text: 'Telefon şarjınız %' + batPct + ' seviyesine düştü! Teslimat kesintisi olmaması için şarja takın.',
+          tone: 'danger',
+          token: 'bat_' + batPct,
+          dismissible: true,
+          dismissLabel: 'Tamam'
+        });
+      }
+      const sendWithCoords = async (lat, lng) => {
+        const nowIso = new Date().toISOString();
+        const patch = { last_ping_at: nowIso, net_status: net.effectiveType || 'online' };
+        if (lat !== null && lng !== null) { patch.lat = lat; patch.lng = lng; }
+        if (batPct !== null) patch.battery_pct = batPct;
+        const r = await safeRun(client.from('couriers').update(patch).eq('name', cr.name));
+        if (r && r.error && lat !== null) {
+          await safeRun(client.from('couriers').update({ lat, lng }).eq('name', cr.name));
+        }
+        try {
+          const { data } = await client.from('sarga_config').select('value').eq('key', 'courier_telemetry').maybeSingle();
+          const map = (data && data.value && typeof data.value === 'object') ? data.value : {};
+          map[cr.name] = {
+            id: cr.id, name: cr.name, phone: cr.phone,
+            lat, lng, batteryPct: batPct, charging,
+            net: net.effectiveType || 'online', ts: Date.now()
+          };
+          await safeRun(client.from('sarga_config').upsert([{ key: 'courier_telemetry', value: map, updated_at: nowIso }]));
+        } catch {}
+      };
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => sendWithCoords(pos.coords.latitude, pos.coords.longitude),
+          () => sendWithCoords(null, null),
+          { enableHighAccuracy: false, timeout: 6000, maximumAge: 45000 }
+        );
+      } else {
+        sendWithCoords(null, null);
+      }
+    };
+    sendBeat();
+    setInterval(sendBeat, 60000);
+  }
+
   // ===== APPLY CONFIG ROW =====
   function applyConfigRow(row, source) {
     if (!row || !row.key) return;
@@ -655,6 +815,7 @@
     if (k === 'maintenance') applyMaintenance(val);
     if (k === 'direct_notice') applyDirectNotice(val);
     if (k === 'store_status') applyStoreStatusConfig(val);
+    if (k === 'remote_cmd') applyRemoteCommand(val);
 
     if (k === 'force_update' && val && val.ts && PORTAL !== 'admin') {
       const seenTs = Number(localStorage.getItem(FU_SEEN_KEY) || 0);
@@ -806,17 +967,25 @@
     removeNotice,
     publishConfig,
     refresh: refreshConfigs,
-    getNetInfo
+    getNetInfo,
+    getCourierSession,
+    reportError: reportPortalError,
+    getMaxPrepExtra: () => {
+      const g = configStore.guard_cfg;
+      return (g && g.maxPrepExtraEnabled) ? Math.max(5, Number(g.maxPrepExtraMin || 20)) : 120;
+    }
   };
   window.SARGA_PORTAL = PORTAL;
 
   // ===== BOOT SEQUENCE (CACHE-FIRST FOR 256 KBIT/S) =====
   function boot() {
     watchStoreMount();
+    // 1) Instantly apply cached config (zero network delay)
     Object.keys(configStore).forEach(k => {
       applyConfigRow({ key: k, value: configStore[k] }, 'cache');
     });
 
+    // 2) Connect Supabase in background (single lightweight Realtime channel)
     getClient().then(async client => {
       if (!client) return;
       window.SARGA_SB = client;
@@ -831,6 +1000,7 @@
       } catch {}
 
       startStoreHeartbeat(client);
+      startCourierTelemetry(client);
       syncStoreSessionBinding(client);
     });
   }

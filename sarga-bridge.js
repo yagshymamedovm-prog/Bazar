@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const BRIDGE_VERSION = '3.1';
+  const BRIDGE_VERSION = '3.2';
   const SUPABASE_URL = 'https://zkypuqmwovjuuplirzig.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_Rhlt7E7dYumty3PpE6Sp6Q_AzkHOp-l';
 
@@ -35,7 +35,14 @@
     sarga_hq_i18n_prod_v5: 'prod_translations',
     sarga_hq_districts_v7: 'districts_cfg',
     sarga_hq_search_pins_v7: 'search_pins',
-    sarga_hq_remote_cmd_v7: 'remote_cmd'
+    sarga_hq_remote_cmd_v7: 'remote_cmd',
+    sarga_hq_cms_pro_v8: 'cms_pro',
+    sarga_hq_veh_rules_v8: 'vehicle_rules',
+    sarga_hq_sanctions_v8: 'graduated_sanctions',
+    sarga_hq_opt_pool_v8: 'ops_options',
+    sarga_hq_pin_spots_v8: 'pin_blacklist',
+    sarga_hq_sms_esc_v8: 'sms_escalation',
+    sarga_hq_incidents_v8: 'incident_log'
   };
 
   function detectPortal() {
@@ -767,6 +774,125 @@
     setInterval(sendBeat, 60000);
   }
 
+  // ===== V3.2: ANTI-SPAM CHECKOUT FUNNEL, SLOW QUERY RADAR (>3s) & PRO HELPERS =====
+  const checkoutErrCooldown = {};
+  function reportCheckoutError(reason, district, detail) {
+    if (PORTAL === 'admin') return;
+    const rKey = String(reason || 'diger').slice(0, 40);
+    const dist = String(district || '').trim().slice(0, 60);
+    const dedupeKey = rKey + '|' + dist.toLowerCase();
+    const now = Date.now();
+    // Anti-spam: same device + same reason/district max once per 60 seconds
+    if (checkoutErrCooldown[dedupeKey] && (now - checkoutErrCooldown[dedupeKey]) < 60000) return;
+    checkoutErrCooldown[dedupeKey] = now;
+    const net = getNetInfo();
+    const rec = {
+      id: 'ce_' + now + '_' + Math.floor(Math.random() * 999),
+      reason: rKey,
+      district: dist || (rKey === 'bolge_kapali' ? 'Belirtilmedi' : ''),
+      detail: String(detail || '').slice(0, 140),
+      portal: PORTAL,
+      net: net.effectiveType || (net.online ? 'online' : 'offline'),
+      ts: now
+    };
+    getClient().then(async client => {
+      if (!client || !navigator.onLine) return;
+      try {
+        const { data } = await client.from('sarga_config').select('value').eq('key', 'checkout_errors').maybeSingle();
+        const cur = (data && data.value && typeof data.value === 'object') ? data.value : { counts: {}, closedDistricts: {}, recent: [] };
+        cur.counts = cur.counts || {};
+        cur.closedDistricts = cur.closedDistricts || {};
+        cur.counts[rKey] = Number(cur.counts[rKey] || 0) + 1;
+        if (rKey === 'bolge_kapali' && dist) {
+          cur.closedDistricts[dist] = Number(cur.closedDistricts[dist] || 0) + 1;
+        }
+        cur.recent = [rec, ...(Array.isArray(cur.recent) ? cur.recent : [])].slice(0, 50);
+        await safeRun(client.from('sarga_config').upsert([{ key: 'checkout_errors', value: cur, updated_at: new Date().toISOString() }]));
+      } catch {}
+    });
+  }
+
+  let lastSlowReportTs = 0;
+  function installSlowQueryRadar() {
+    if (typeof window.fetch !== 'function' || window.__sargaSlowFetchWrapped) return;
+    window.__sargaSlowFetchWrapped = true;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+      const isSb = url.indexOf(SUPABASE_URL) === 0 && url.indexOf('slow_queries') === -1;
+      if (!isSb) return origFetch(input, init);
+      const t0 = performance.now();
+      return origFetch(input, init).then(res => {
+        const ms = Math.round(performance.now() - t0);
+        if (ms >= 3000 && (Date.now() - lastSlowReportTs) > 30000) {
+          lastSlowReportTs = Date.now();
+          const m = url.match(/\/rest\/v1\/([a-zA-Z0-9_]+)/);
+          const tbl = m ? m[1] : 'rpc/auth';
+          const net = getNetInfo();
+          const entry = {
+            id: 'sq_' + Date.now(),
+            portal: PORTAL,
+            table: tbl,
+            ms: ms,
+            net: net.effectiveType || (net.online ? 'online' : 'offline'),
+            ts: Date.now()
+          };
+          try {
+            const loc = loadJson('sarga_hq_slow_queries_v8', []);
+            loc.unshift(entry);
+            saveJson('sarga_hq_slow_queries_v8', loc.slice(0, 60));
+          } catch {}
+          if (PORTAL !== 'admin') {
+            getClient().then(async client => {
+              if (!client || !navigator.onLine) return;
+              try {
+                const { data } = await client.from('sarga_config').select('value').eq('key', 'slow_queries').maybeSingle();
+                const prev = Array.isArray(data && data.value) ? data.value : [];
+                await safeRun(client.from('sarga_config').upsert([{ key: 'slow_queries', value: [entry, ...prev].slice(0, 60), updated_at: new Date().toISOString() }]));
+              } catch {}
+            });
+          }
+        }
+        return res;
+      });
+    };
+  }
+  installSlowQueryRadar();
+
+  function isSectorHiddenNow(sectorKey) {
+    const cp = configStore.cms_pro;
+    if (!cp || !cp.nightHideEnabled || !Array.isArray(cp.nightHideSectors)) return false;
+    if (!cp.nightHideSectors.includes(sectorKey)) return false;
+    const hr = new Date().getHours();
+    const start = Number(cp.nightHideStart ?? 22);
+    const end = Number(cp.nightHideEnd ?? 8);
+    return start > end ? (hr >= start || hr < end) : (hr >= start && hr < end);
+  }
+
+  function getCustomerSanction(phone) {
+    const clean = String(phone || '').replace(/[^\d]/g, '');
+    if (!clean) return null;
+    const list = Array.isArray(configStore.graduated_sanctions) ? configStore.graduated_sanctions : [];
+    const now = Date.now();
+    return list.find(x => x && String(x.phone || '').replace(/[^\d]/g, '') === clean && (!x.untilTs || Number(x.untilTs) > now)) || null;
+  }
+
+  function getVehicleRuleForCart(items) {
+    const rules = Array.isArray(configStore.vehicle_rules) ? configStore.vehicle_rules : [];
+    const arr = Array.isArray(items) ? items : [];
+    for (const r of rules) {
+      if (!r || r.active === false) continue;
+      const kws = String(r.keywords || '').split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
+      let matchedQty = 0;
+      arr.forEach(it => {
+        const t = String((it && (it.title || it.cat)) || '').toLowerCase();
+        if (kws.some(w => t.includes(w))) matchedQty += Number(it.qty || 1);
+      });
+      if (matchedQty >= Number(r.minQty || 1)) return r.vehicle || 'Araba';
+    }
+    return null;
+  }
+
   // ===== APPLY CONFIG ROW =====
   function applyConfigRow(row, source) {
     if (!row || !row.key) return;
@@ -973,7 +1099,13 @@
     getMaxPrepExtra: () => {
       const g = configStore.guard_cfg;
       return (g && g.maxPrepExtraEnabled) ? Math.max(5, Number(g.maxPrepExtraMin || 20)) : 120;
-    }
+    },
+    reportCheckoutError,
+    isSectorHiddenNow,
+    getCustomerSanction,
+    getVehicleRuleForCart,
+    getWasteDealsConfig: () => (configStore.cms_pro && configStore.cms_pro.wasteDeals) || null,
+    getWeatherPromoConfig: () => (configStore.cms_pro && configStore.cms_pro.weatherPromo) || null
   };
   window.SARGA_PORTAL = PORTAL;
 

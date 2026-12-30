@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f5f6f8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="sarga-portal" content="customer" />
@@ -2401,6 +2401,114 @@
       .sum-sheet{padding:15px;gap:12px}
       .co-city-field input{width:105px}
     }
+
+    /* =========================================================================
+     * SARGA v2.8 — iOS ZOOM ENGELİ, TEMİZ MOBİL HEADER, ALT BAR & DATE FİX
+     * ========================================================================= */
+    /* Doğum günü (type="date") iOS taşma düzeltmesi */
+    .st-card,.ad-pane,.field,.pay-row>*{min-width:0}
+    .st-card{overflow:hidden}
+    input[type="date"]{
+      display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+      height:42px!important;line-height:22px!important;
+      -webkit-appearance:none!important;appearance:none!important;
+      box-sizing:border-box!important
+    }
+
+    /* #addrSheet alt çubuğu: Tek şık tam genişlikli Kaydet butonu */
+    #addrSheet .addr-sheet-footer{
+      padding:10px 18px calc(12px + env(safe-area-inset-bottom))!important;
+      justify-content:stretch!important
+    }
+    #addrSheet .addr-save-btn{
+      width:100%!important;max-width:none!important;min-width:0!important;flex:1!important;
+      height:46px!important;border-radius:14px!important;font-size:14px!important;font-weight:800!important
+    }
+
+    /* Yüzen Sepet Hapı: Asla 2 satıra kırılmasın */
+    .float-cart,.float-cart span,.float-cart strong{white-space:nowrap!important}
+    .float-cart{padding:9px 15px!important;gap:12px!important}
+
+    /* Klavye açıkken sabit alt barları gizle (iOS altta çubuk kalma hatasını önler) */
+    body.kb-open .bottom-nav,
+    body.kb-open .float-cart,
+    body.kb-open .app-shell::after{display:none!important}
+
+    @media(max-width:767px){
+      /* iOS otomatik yakınlaştırma engeli: Tüm form elemanları >= 16px */
+      input,textarea,select,
+      .search-input,.field input,.field textarea,.field select,
+      .cp-input-bar input,.cart-note-inline input,.co-loc-in input,.co-city-field input{
+        font-size:16px!important
+      }
+
+      /* 1) İnce, Modern Mobil Üst Çubuk (Abartılı Logo Kalktı, Adres & Arama Ferahladı) */
+      .top-bar{
+        padding:6px 14px 9px!important;gap:7px!important;
+        background:rgba(245,246,248,.94)!important;
+        border-bottom:1px solid var(--border)!important
+      }
+      body.dark .top-bar{background:rgba(11,12,16,.94)!important}
+      .top-bar.compact{padding:6px 14px!important}
+      .top-row{gap:8px!important;min-height:34px}
+      .brand{display:none!important}
+      .addr-pill{gap:6px!important;padding:0!important}
+      .addr-pin-wrap{
+        width:22px!important;height:22px!important;border-radius:0!important;
+        background:transparent!important;color:var(--accent)!important
+      }
+      .addr-pin-wrap .ic{width:17px!important;height:17px!important}
+      .addr-caption{font-size:10px!important;font-weight:650!important;color:var(--sub)!important}
+      .addr-val-row{font-size:14px!important;font-weight:800!important;margin-top:0!important}
+      #openToolsBtn{
+        width:34px!important;height:34px!important;min-width:34px!important;
+        border-radius:50%!important;background:var(--soft)!important;
+        border:1px solid var(--border)!important;box-shadow:none!important
+      }
+
+      /* Yumuşak, çerçevesiz modern arama kutusu */
+      .search-input{
+        height:40px!important;border-radius:12px!important;
+        background:var(--soft)!important;border:1px solid transparent!important;
+        box-shadow:none!important;padding:0 36px 0 36px!important
+      }
+      .search-input:focus{
+        background:var(--card)!important;border-color:var(--border-hi)!important;
+        box-shadow:0 2px 10px rgba(17,19,24,.06)!important
+      }
+      .search-icon{left:11px!important}
+
+      /* 2) Alt Menü Çubuğu: Havada Durmasın, iOS & Android'de Tabana Dengeli Otursun */
+      .app-main{padding:10px 14px calc(78px + env(safe-area-inset-bottom))!important}
+      .app-shell::after{
+        height:calc(62px + max(0px,calc(env(safe-area-inset-bottom) - 18px)))!important
+      }
+      .bottom-nav{
+        left:12px!important;right:12px!important;
+        bottom:max(6px,calc(env(safe-area-inset-bottom) - 22px))!important;
+        height:56px!important;padding:4px!important;border-radius:20px!important
+      }
+      .nav-btn{min-height:44px!important;border-radius:14px!important;font-size:10px!important}
+
+      /* Tek satır, kibar yüzen sepet hapı */
+      .float-cart{
+        bottom:calc(68px + max(0px,calc(env(safe-area-inset-bottom) - 20px)))!important;
+        min-width:0!important;max-width:calc(100% - 28px)!important;
+        padding:8px 15px!important;font-size:12.5px!important;gap:12px!important
+      }
+    }
+  /* Pencere (Sheet) açıkken arka plan ve iOS rubber-band kaydırma kilidi */
+    html:has(.sheet-overlay.open),
+    body.sheet-lock{
+      overflow:hidden!important;
+      overscroll-behavior:none!important
+    }
+    body.sheet-lock{
+      position:fixed!important;left:0;right:0;width:100%;
+      touch-action:none
+    }
+    .sheet-overlay{overscroll-behavior:contain;touch-action:none}
+    .sheet-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   </style>
 </head>
 <body>
@@ -2590,7 +2698,6 @@
       </div>
 
       <div class="addr-sheet-footer">
-        <button type="button" class="addr-close-btn" data-close-sheet="addrSheet">Kapat</button>
         <button type="button" class="checkout-btn addr-save-btn" id="saveAddrBtn">Kaydet</button>
       </div>
     </div>
@@ -5346,7 +5453,7 @@ function renderSavedAddrList() {
       let lastScrollY = 0, scrollLockUntil = 0;
       window.addEventListener('scroll', () => {
         const now = Date.now(), y = window.scrollY || 0, tb = $('topBar');
-        if (!tb) return;
+        if (!tb || document.body.classList.contains('sheet-lock')) return;
         if (document.activeElement === $('searchInput') || $('searchDrop')?.classList.contains('open')) {
           tb.classList.remove('compact'); lastScrollY = y; return;
         }
@@ -5368,6 +5475,7 @@ function renderSavedAddrList() {
       let geoRaf = 0, launchRatio = 0;
       function syncGeoBg() {
         geoRaf = 0;
+        if (document.body.classList.contains('sheet-lock')) return;
         const sy = window.scrollY || 0;
         const tr = $('launchTrack');
         if (tr) {
@@ -5398,7 +5506,7 @@ function renderSavedAddrList() {
       }, { passive: true, capture: true });
       syncGeoBg();
       let ptrY = 0, ptrOn = false;
-      window.addEventListener('touchstart', e => { if (window.scrollY === 0 && e.touches.length === 1) { ptrY = e.touches[0].clientY; ptrOn = true; } }, { passive: true });
+      window.addEventListener('touchstart', e => { if (!document.body.classList.contains('sheet-lock') && window.scrollY === 0 && e.touches.length === 1) { ptrY = e.touches[0].clientY; ptrOn = true; } }, { passive: true });
       window.addEventListener('touchmove', e => { if (ptrOn && (e.touches[0].clientY - ptrY) > 65) $('ptrBar')?.classList.add('pull'); }, { passive: true });
       window.addEventListener('touchend', () => { if ($('ptrBar')?.classList.contains('pull')) syncSupabase().finally(() => setTimeout(() => $('ptrBar')?.classList.remove('pull'), 500)); ptrOn = false; });
       const updateNetStrip = () => $('netStrip')?.classList.toggle('show', !navigator.onLine);
@@ -5635,6 +5743,45 @@ function renderSavedAddrList() {
      };
      card.addEventListener('touchend', endSwipe, { passive: true });
         card.addEventListener('touchcancel', endSwipe, { passive: true });
+      });
+
+      // iOS / Android klavye açılış-kapanış viewport sıfırlama
+      const isTextField = el => !!(el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox','radio','file','button','submit'].includes(el.type))));
+      document.addEventListener('focusin', e => {
+        if (isTextField(e.target)) document.body.classList.add('kb-open');
+      });
+      document.addEventListener('focusout', e => {
+        if (!isTextField(e.target)) return;
+        setTimeout(() => {
+          if (!isTextField(document.activeElement)) {
+            document.body.classList.remove('kb-open');
+            window.scrollTo(window.scrollX, Math.max(0, window.scrollY));
+          }
+        }, 80);
+      });
+    // Açılır pencereler için iOS / Android tam arka plan kaydırma kilidi
+      let sheetLockY = 0;
+      function syncSheetScrollLock() {
+        const anyOpen = !!document.querySelector('.sheet-overlay.open');
+        const locked = document.body.classList.contains('sheet-lock');
+        if (anyOpen && !locked) {
+          sheetLockY = window.scrollY || 0;
+          document.body.classList.add('sheet-lock');
+          document.body.style.top = '-' + sheetLockY + 'px';
+        } else if (!anyOpen && locked) {
+          document.body.classList.remove('sheet-lock');
+          document.body.style.top = '';
+          window.scrollTo(0, sheetLockY);
+        }
+      }
+      const sheetLockObs = new MutationObserver(syncSheetScrollLock);
+      document.querySelectorAll('.sheet-overlay').forEach(ov => {
+        sheetLockObs.observe(ov, { attributes: true, attributeFilter: ['class'] });
+        ov.addEventListener('touchmove', e => {
+          if (e.target.closest('.pin-map,.leaflet-container')) return;
+          const card = e.target.closest('.sheet-card');
+          if (!card || card.scrollHeight <= card.clientHeight + 1) e.preventDefault();
+        }, { passive: false });
       });
     })();
   </script>

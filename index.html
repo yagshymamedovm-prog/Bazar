@@ -2607,6 +2607,148 @@
       .acc-seg-btn{padding:8px 4px;font-size:11.5px;gap:4px}
       .acc-seg-cnt{min-width:18px;height:18px;font-size:10px;padding:0 5px}
     }
+
+    /* =========================================================================
+     * SARGA v3.0 — NET TİPOGRAFİ ÖLÇEĞİ + TEK SATIR MOBİL HEADER + ESTETİK KART
+     * ========================================================================= */
+    .mob-search-btn{display:none}
+
+    /* Restoran Kartı: 3 Katmanlı Sade & Dengeli Tipografi (PC + Mobil) */
+    .sc-desc-line{
+      font-size:12px;font-weight:500;color:var(--sub);line-height:1.3;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sc-foot-row{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-top:3px;padding-top:7px;border-top:1px solid var(--border);
+      font-size:11.5px;color:var(--sub)
+    }
+    .sc-foot-meta{
+      display:inline-flex;align-items:center;gap:4px;min-width:0;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      font-weight:600;color:var(--ink2)
+    }
+    .sc-foot-meta .ic{width:12px;height:12px;color:var(--sub);flex-shrink:0}
+    .sc-foot-meta .sc-min-muted{color:var(--sub);font-weight:500}
+    .sc-free-pill{
+      flex-shrink:0;padding:2px 8px;border-radius:999px;
+      background:var(--fresh-soft);color:var(--fresh);
+      font-size:10.5px;font-weight:800;letter-spacing:.01em
+    }
+    .sc-fee-pill{
+      flex-shrink:0;font-size:11px;font-weight:700;color:var(--sub)
+    }
+
+    /* Açılır Pencerelerde Net Yazı Hiyerarşisi (Önemli / Yardımcı Ayrımı) */
+    .sheet-title{font-size:15.5px!important;font-weight:800!important;letter-spacing:-.02em}
+    .st-top-sub{font-size:11px!important;color:var(--sub)!important;font-weight:500!important}
+    .st-sec-lbl{font-size:10px!important;font-weight:750!important;letter-spacing:.06em;color:var(--muted)!important}
+    .field label{font-size:11px!important;font-weight:650!important;color:var(--sub)!important;margin-bottom:4px!important}
+    .st-seg-btn{font-size:11.5px!important;padding:6px 8px!important}
+    .ad-lbl-chip{font-size:11.5px!important;padding:6px 4px!important}
+    .ad-map-wrap .pin-map{height:155px!important}
+    .ad-coord-pill{font-size:10px!important;padding:3px 8px!important}
+    #addrSheet .st-card{padding:11px!important;gap:9px!important;border-radius:15px!important}
+    #addrSheet .ad-saved-item{padding:8px 10px!important;border-radius:12px!important}
+    #addrSheet .addr-save-btn{height:42px!important;font-size:13.5px!important;border-radius:13px!important}
+
+    @media(max-width:767px){
+      /* Net Form Yazı Boyutu (Dev 16px kalktı; viewport maximum-scale=1.0 zoom'u engeller) */
+      input,textarea,select,
+      .search-input,.field input,.field textarea,.field select,
+      .cp-input-bar input,.cart-note-inline input,.co-loc-in input,.co-city-field input{
+        font-size:13.5px!important
+      }
+      input::placeholder,textarea::placeholder{font-size:12.5px!important}
+      .field input,.field select,input[type="date"]{
+        height:38px!important;padding:7px 11px!important;border-radius:11px!important
+      }
+      .field textarea{padding:8px 11px!important;border-radius:11px!important}
+      .cp-input-bar button{padding:7px 12px!important;font-size:11.5px!important}
+      .co-mini-btn{padding:6px 10px!important;font-size:11.5px!important}
+
+      /* Tek Satır Ultra-İnce Üst Bar: Sol Adres + Sağ [🔍] [⊞] */
+      .top-bar{padding:6px 14px!important;gap:0!important}
+      .top-bar.search-open{padding:6px 14px 9px!important;gap:8px!important}
+      .top-row{min-height:32px!important;gap:6px!important}
+      .addr-pill{gap:5px!important}
+      .addr-pin-wrap{width:16px!important;height:16px!important}
+      .addr-pin-wrap .ic{width:14px!important;height:14px!important}
+      .addr-val-row{font-size:12.5px!important;font-weight:750!important;letter-spacing:-.015em}
+      .addr-chev{width:12px!important;height:12px!important}
+
+      .mob-search-btn{
+        display:inline-flex!important;order:2;
+        width:31px!important;height:31px!important;min-width:31px!important;padding:0!important;
+        border-radius:50%!important;background:var(--card)!important;
+        border:1px solid var(--border-hi)!important;color:var(--ink)!important;
+        box-shadow:0 1px 3px rgba(17,19,24,.05)!important
+      }
+      .top-bar.search-open .mob-search-btn{
+        background:var(--dark)!important;color:var(--bg)!important;border-color:transparent!important
+      }
+      #openToolsBtn{
+        order:3;width:31px!important;height:31px!important;min-width:31px!important;
+        background:var(--card)!important;border:1px solid var(--border-hi)!important;
+        box-shadow:0 1px 3px rgba(17,19,24,.05)!important
+      }
+
+      /* Arama Çubuğu: Varsayılan Gizli, 🔍 İkonuna Basınca Belirgin Beyaz Kart Olarak Açılır */
+      .top-bar:not(.search-open) .search-wrap{
+        max-height:0!important;opacity:0!important;overflow:hidden!important;
+        margin:0!important;pointer-events:none!important
+      }
+      .top-bar.search-open .search-wrap{
+        display:block!important;max-height:52px!important;opacity:1!important;
+        pointer-events:auto!important
+      }
+      .search-input{
+        height:38px!important;border-radius:12px!important;
+        background:var(--card)!important;border:1.5px solid var(--border-hi)!important;
+        box-shadow:0 4px 14px rgba(17,19,24,.07)!important;
+        padding:0 34px 0 34px!important
+      }
+      .search-input:focus{border-color:var(--ink)!important}
+
+      /* Mobil Restoran Kartı: Kesilmesiz, Ferah 3 Katman */
+      .store-card{padding:9px!important;gap:11px!important;border-radius:17px!important}
+      .sc-media{
+        width:80px!important;min-width:80px!important;height:80px!important;min-height:80px!important;
+        border-radius:13px!important;border:1px solid rgba(17,19,24,.05)!important
+      }
+      .sc-fav-btn{width:22px!important;height:22px!important}
+      .sc-fav-btn .ic{width:11px!important;height:11px!important}
+      .sc-body-clean{gap:3px!important}
+      .sc-name{font-size:14px!important;font-weight:800!important;letter-spacing:-.02em}
+      .sc-rate{padding:2px 6px!important;font-size:11px!important}
+      .sc-desc-line{font-size:11.5px!important;color:var(--sub)!important}
+      .sc-foot-row{
+        margin-top:3px!important;padding-top:0!important;border-top:none!important;
+        font-size:11px!important
+      }
+      .sc-free-pill{padding:2px 7px!important;font-size:10px!important}
+    }
+
+    /* Güncelleme Bildirim Rozeti (#openToolsBtn & Ayarlar Satırı) */
+    #openToolsBtn{position:relative;overflow:visible!important}
+    .upd-badge{
+      display:none;position:absolute;top:-4px;right:-4px;z-index:3;
+      min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+      background:#ff3b30;color:#fff;font-size:9.5px;font-weight:800;line-height:1;
+      align-items:center;justify-content:center;
+      border:2px solid var(--bg);box-shadow:0 2px 6px rgba(255,59,48,.42)
+    }
+    .upd-badge.show{display:inline-flex}
+    .st-list-item.has-upd{background:var(--accent-soft)}
+    .st-item-ic{position:relative}
+    .upd-mini-dot{
+      position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;
+      background:#ff3b30;border:2px solid var(--card)
+    }
+    .st-status-pill.upd{
+      background:#ff3b30;color:#fff;
+      box-shadow:0 3px 10px rgba(255,59,48,.28)
+    }
   </style>
 </head>
 <body>
@@ -2650,7 +2792,8 @@
               <span class="addr-val-row"><span id="topAddrText">Adres Seç</span><svg class="ic ic-sm addr-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
             </span>
           </button>
-          <button type="button" class="icon-pill" id="openToolsBtn" aria-label="Araçlar ve Fırsatlar" title="Araçlar ve Fırsatlar"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="icon-pill mob-search-btn" id="mobSearchBtn" aria-label="Ara" title="Ara"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          <button type="button" class="icon-pill" id="openToolsBtn" aria-label="Araçlar ve Fırsatlar" title="Araçlar ve Fırsatlar"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="upd-badge" id="toolsUpdDot" aria-hidden="true">1</span></button>
         </div>
       </div>
       <div class="search-wrap">
@@ -3448,13 +3591,13 @@
                 '<span class="st-item-l"><span class="st-item-ic c-grn">' + ico('box','ic-sm') + '</span><span><b>Ana Ekrana Ekle</b><small>iPhone &amp; Android uygulama kurulumu</small></span></span>' +
                 '<span class="st-status-pill">Kur</span>' +
               '</button>' +
-              '<button type="button" class="st-list-item" id="tlForceRefreshBtn">' +
-                '<span class="st-item-l"><span class="st-item-ic c-blu">' + ico('repeat','ic-sm') + '</span><span><b>Uygulamayı Güncelle</b><small>Önbelleği temizle ve en yeni sürümü yükle</small></span></span>' +
-                '<span class="st-status-pill">Yenile</span>' +
+              '<button type="button" class="st-list-item' + (state.updateAvailable ? ' has-upd' : '') + '" id="tlForceRefreshBtn">' +
+                '<span class="st-item-l"><span class="st-item-ic ' + (state.updateAvailable ? 'c-red' : 'c-blu') + '">' + ico('repeat','ic-sm') + (state.updateAvailable ? '<span class="upd-mini-dot"></span>' : '') + '</span><span><b>' + (state.updateAvailable ? 'Yeni Güncelleme Hazır' : 'Uygulama Güncelliği') + '</b><small>' + (state.updateChecking ? 'Güncelleme kontrol ediliyor...' : (state.updateAvailable ? 'Yeni sürüm algılandı · dokunup yükle' : 'En güncel sürümü kullanıyorsunuz')) + '</small></span></span>' +
+                '<span class="st-status-pill ' + (state.updateAvailable ? 'upd' : (state.updateChecking ? '' : 'on')) + '">' + (state.updateChecking ? 'Kontrol...' : (state.updateAvailable ? 'Güncelle' : 'Güncel ✓')) + '</span>' +
               '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="st-ver-foot">Sarga • Güncel Sürüm</div>';
+          '<div class="st-ver-foot">Sarga • ' + (state.updateAvailable ? 'Yeni sürüm mevcut' : 'Güncel sürüm') + '</div>';
       }
 
       // ===== KONUM (GPS) İLE OTOMATİK ŞEHİR VE ADRES BELİRLEME =====
@@ -4154,31 +4297,22 @@
       function storeCardHtml(s) {
         const st = getStoreStatus(s), zt = getZoneTerms(s), rv = storeReviewStats(s.id, s.rating);
         const revCnt = rv.cnt || Number(s.reviewCount || 0);
-        const extraMin = (s.busyExtraMin||0) + (s.weatherMode?15:0);
+        const extraMin = (s.busyExtraMin || 0) + (s.weatherMode ? 15 : 0);
         const secObj = SECTORS.find(x => x.id === resolveStoreSector(s)) || SECTORS[5];
         const tooFar = isStoreTooFar(s), km = storeDistanceKm(s);
         const isFav = state.favStores.includes(s.id);
         const etaTxt = esc(s.eta || '30–40 dk') + (extraMin ? ' (+' + extraMin + ' dk)' : '');
-        const minTxt = zt.minOrder > 0 ? ('Min. ' + fmt(zt.minOrder)) : 'Alt limit yok';
-        const subParts = [etaTxt, minTxt, secObj.label + (s.desc ? ' • ' + s.desc : '')];
-        if (km !== null) subParts.splice(1, 0, km + ' km');
+        const descTxt = s.desc ? esc(s.desc) : esc(secObj.label);
+        const metaRight = (km !== null ? (' · ' + km + ' km') : '') + (zt.minOrder > 0 ? (' · Min. ' + fmt(zt.minOrder)) : '');
 
-        let delHtml = '';
-        if (zt.deliveryFee === 0 || s.firstOrderFree) {
-          const oldFee = Number(s.oldDeliveryFee || (zt.deliveryFee > 0 ? zt.deliveryFee : 10));
-          delHtml = ico('truck','ic-sm') +
-            (oldFee > 0 ? '<span class="sc-old-fee">' + fmt(oldFee) + '</span>' : '') +
-            '<span class="sc-free-txt">' + (s.firstOrderFree ? 'İlk siparişte ücretsiz teslimat' : 'Ücretsiz teslimat') + '</span>';
-        } else if (s.freeDeliveryOver > 0) {
-          delHtml = ico('truck','ic-sm') + '<span>' + fmt(zt.deliveryFee) + '</span> • <span class="sc-free-txt">' + fmt(s.freeDeliveryOver) + '+ ücretsiz</span>';
-        } else {
-          delHtml = ico('truck','ic-sm') + '<span>Teslimat ' + fmt(zt.deliveryFee) + '</span>';
-        }
+        const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
+        const delBadgeHtml = isFreeDel
+          ? '<span class="sc-free-pill">Ücretsiz</span>'
+          : '<span class="sc-fee-pill">' + fmt(zt.deliveryFee) + '</span>';
 
         const coverContent = s.coverUrl
           ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />'
           : '';
-        const rosetteSvg = '<span class="sc-ver-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:2.1;"><path d="M12 3l2.1 1.6 2.6-.3.9 2.5 2.3 1.3-.3 2.6L21 13l-1.4 2.2.3 2.6-2.3 1.3-.9 2.5-2.6-.3L12 21l-2.1-1.6-2.6.3-.9-2.5-2.3-1.3.3-2.6L3 13l1.4-2.2-.3-2.6 2.3-1.3.9-2.5 2.6.3L12 3z"/><circle cx="12" cy="12" r="2.2"/></svg></span>';
 
         return '<article class="store-card' + (!st.canOrder || tooFar ? ' is-closed' : '') + '" data-open-store="' + esc(s.id) + '">' +
           '<div class="sc-media" style="background:' + (s.grad || 'linear-gradient(135deg,#c8281c,#f59e0b)') + ';">' +
@@ -4188,18 +4322,21 @@
                 (tooFar ? '<span class="sc-badge closed">Teslimat Dışı</span>' : (!st.canOrder ? '<span class="sc-badge ' + st.cls + '">' + esc(st.label) + '</span>' : '')) +
                 (extraMin > 0 && st.canOrder ? '<span class="sc-badge busy">' + ico('flame','ic-sm') + ' +' + extraMin + ' dk</span>' : '') +
               '</div>' +
-              '<button type="button" class="sc-fav-btn' + (isFav?' on':'') + '" data-fav-store="' + esc(s.id) + '" aria-label="Favori"><svg class="ic ic-sm' + (isFav?' ic-heart-on':'') + '" viewBox="0 0 24 24">' + ICONS.heart + '</svg></button>' +
+              '<button type="button" class="sc-fav-btn' + (isFav ? ' on' : '') + '" data-fav-store="' + esc(s.id) + '" aria-label="Favori"><svg class="ic ic-sm' + (isFav ? ' ic-heart-on' : '') + '" viewBox="0 0 24 24">' + ICONS.heart + '</svg></button>' +
             '</div>' +
             '<span class="sc-eta-tag">' + ico('clock','ic-sm') + ' ' + etaTxt + '</span>' +
             (s.isFeatured ? '<span class="sc-feat-tag">Öne Çıkan</span>' : '') +
           '</div>' +
           '<div class="sc-body-clean">' +
             '<div class="sc-title-row">' +
-              '<div class="sc-title-left">' + (s.isFeatured ? rosetteSvg : '') + '<strong class="sc-name">' + esc(s.name) + '</strong></div>' +
+              '<div class="sc-title-left"><strong class="sc-name">' + esc(s.name) + '</strong></div>' +
               '<span class="sc-rate">' + starFilled() + '<span>' + esc(rv.avg) + '</span>' + (revCnt ? '<small>(' + revCnt + ')</small>' : '') + '</span>' +
             '</div>' +
-            '<div class="sc-sub-line">' + subParts.join(' • ') + '</div>' +
-            '<div class="sc-del-line">' + delHtml + '</div>' +
+            '<div class="sc-desc-line">' + descTxt + '</div>' +
+            '<div class="sc-foot-row">' +
+              '<span class="sc-foot-meta">' + ico('clock','ic-sm') + '<span>' + etaTxt + '</span><span class="sc-min-muted">' + metaRight + '</span></span>' +
+              delBadgeHtml +
+            '</div>' +
           '</div>' +
         '</article>';
       }
@@ -5072,6 +5209,18 @@
         $('searchDrop')?.classList.remove('open');
         if (state.view === 'search') goTab('home');
       });
+      $('mobSearchBtn')?.addEventListener('click', () => {
+        const tb = $('topBar'); if (!tb) return;
+        const willOpen = !tb.classList.contains('search-open');
+        tb.classList.toggle('search-open', willOpen);
+        if (willOpen) {
+          tb.classList.remove('compact');
+          setTimeout(() => { $('searchInput')?.focus(); renderSearchDropdown(); }, 40);
+        } else {
+          $('searchDrop')?.classList.remove('open');
+          $('searchInput')?.blur();
+        }
+      });
 
       function setAddrSheetTab(tab) {
         const isProf = tab === 'profile';
@@ -5138,7 +5287,7 @@
         document.querySelectorAll('#accPetSeg [data-apet]').forEach(x => x.classList.toggle('on', x === b));
       });
       $('detectGpsBtn').addEventListener('click', () => detectGpsLocation(false));
-      $('openToolsBtn').addEventListener('click', () => { renderToolsSheet(); $('toolsSheet').classList.add('open'); });
+      $('openToolsBtn').addEventListener('click', () => { renderToolsSheet(); $('toolsSheet').classList.add('open'); checkAppUpdate(false); });
       $('partnerSeg')?.addEventListener('click', e => {
         const b = e.target.closest('[data-partner-tab]');
         if (b) setPartnerTab(b.getAttribute('data-partner-tab'));
@@ -5150,15 +5299,12 @@
         if (el('[data-set-lang]')) { setAppLang(el('[data-set-lang]').getAttribute('data-set-lang')); renderToolsSheet(); return; }
         if (el('#tlPartnerBtn')) { $('toolsSheet').classList.remove('open'); setPartnerTab('apply'); $('applySheet').classList.add('open'); return; }
         if (el('#tlForceRefreshBtn')) {
-          toast('Güncelleme kontrol ediliyor...');
-          try {
-            if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
-            if ('serviceWorker' in navigator) {
-              const regs = await navigator.serviceWorker.getRegistrations();
-              await Promise.all(regs.map(r => r.update().catch(() => {})));
-            }
-          } catch {}
-          location.reload();
+          if (state.updateAvailable) { applyAppUpdate(); return; }
+          const found = await checkAppUpdate(true);
+          if (found) { applyAppUpdate(); return; }
+          if (Date.now() < (state.forceReloadArmed || 0)) { applyAppUpdate(); return; }
+          state.forceReloadArmed = Date.now() + 6000;
+          toast('Uygulama güncel · zorla yenilemek için tekrar dokun');
           return;
         }
         if (el('#tlInqBtn')) { $('toolsSheet').classList.remove('open'); $('inqStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''); $('inqSheet').classList.add('open'); return; }
@@ -5645,7 +5791,12 @@ function renderSavedAddrList() {
         if (el('[data-sd-store]')) { const id = el('[data-sd-store]').getAttribute('data-sd-store'); $('searchDrop').classList.remove('open'); trackRecentStore(id); go('store', id); return; }
         if (el('[data-sd-prod]')) { const pid = el('[data-sd-prod]').getAttribute('data-sd-prod'); $('searchDrop').classList.remove('open'); state.activeProdId = pid; state.selOpts = []; state.selWeight = 1; renderProductSheet(pid); $('productSheet').classList.add('open'); }
       });
-      document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) $('searchDrop')?.classList.remove('open'); });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-wrap') && !e.target.closest('#mobSearchBtn')) {
+          $('searchDrop')?.classList.remove('open');
+          if (!$('searchInput')?.value.trim() && state.view !== 'search') $('topBar')?.classList.remove('search-open');
+        }
+      });
 
       // Apartman / Müstakil Ev + OTP + Çoklu Adres
       $('aHousing')?.addEventListener('change', e => { const h = e.target.value === 'house'; $('aptFields').style.display = h?'none':'grid';$('houseFields').style.display = h?'grid':'none'; });
@@ -5777,8 +5928,87 @@ function renderSavedAddrList() {
           renderProductSheet(DEEP_PROD_ID); $('productSheet').classList.add('open');
         }
       });
+      function hashCodeText(str) {
+        const s = String(str || '').replace(/\r\n/g, '\n').trim();
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return (h >>> 0).toString(36) + '_' + s.length;
+      }
+      function getRunningCodeSig() {
+        const stEl = [...document.querySelectorAll('head style')].find(x => (x.textContent || '').includes('--accent'));
+        const scEl = [...document.querySelectorAll('script:not([src])')].find(x => (x.textContent || '').includes('sahermarket_studio_sync'));
+        if (!stEl || !scEl) return '';
+        return hashCodeText(stEl.textContent) + '|' + hashCodeText(scEl.textContent);
+      }
+      function extractRemoteCodeSig(htmlTxt) {
+        const stMatches = [...String(htmlTxt || '').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]);
+        const scMatches = [...String(htmlTxt || '').matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+        const stTxt = stMatches.find(x => x.includes('--accent')) || '';
+        const scTxt = scMatches.find(x => x.includes('sahermarket_studio_sync')) || '';
+        if (!stTxt || !scTxt) return '';
+        return hashCodeText(stTxt) + '|' + hashCodeText(scTxt);
+      }
+
+      const LOCAL_CODE_SIG = getRunningCodeSig();
+      let bootRemoteFullSig = '', swRegRef = null, swReloaded = false;
+      state.updateAvailable = false;
+      state.updateChecking = false;
+      state.updateCheckedAt = 0;
+      state.waitingSw = null;
+
+      function setUpdateBadge(avail) {
+        state.updateAvailable = !!avail;
+        const dot = $('toolsUpdDot');
+        if (dot) dot.classList.toggle('show', state.updateAvailable);
+        if ($('toolsSheet')?.classList.contains('open')) renderToolsSheet();
+      }
+
+      async function checkAppUpdate(force) {
+        if (!navigator.onLine || !location.protocol.startsWith('http')) return false;
+        if (!force && state.updateCheckedAt && (Date.now() - state.updateCheckedAt) < 25000) return state.updateAvailable;
+        state.updateChecking = true;
+        if ($('toolsSheet')?.classList.contains('open')) renderToolsSheet();
+        let found = !!state.waitingSw;
+        try {
+          if (swRegRef) {
+            await swRegRef.update().catch(() => {});
+            if (swRegRef.waiting) { state.waitingSw = swRegRef.waiting; found = true; }
+          }
+          const checkUrl = location.href.split('#')[0];
+          const sep = checkUrl.includes('?') ? '&' : '?';
+          const res = await fetch(checkUrl + sep + '_chk=' + Date.now(), { cache: 'no-store' });
+          if (res && res.ok) {
+            const txt = await res.text();
+            const fullSig = hashCodeText(txt);
+            if (!bootRemoteFullSig) bootRemoteFullSig = fullSig;
+            const remSig = extractRemoteCodeSig(txt);
+            if ((LOCAL_CODE_SIG && remSig && remSig !== LOCAL_CODE_SIG) || (bootRemoteFullSig && fullSig !== bootRemoteFullSig)) {
+              found = true;
+            }
+          }
+        } catch {}
+        state.updateChecking = false;
+        state.updateCheckedAt = Date.now();
+        setUpdateBadge(found);
+        return state.updateAvailable;
+      }
+
+      async function applyAppUpdate() {
+        toast('Yeni sürüm yükleniyor...');
+        try {
+          if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+          if (state.waitingSw) { state.waitingSw.postMessage({ type: 'SKIP_WAITING' }); }
+          else if (swRegRef) { await swRegRef.update().catch(() => {}); if (swRegRef.waiting) swRegRef.waiting.postMessage({ type: 'SKIP_WAITING' }); }
+        } catch {}
+        setTimeout(() => { if (!swReloaded) { swReloaded = true; location.reload(); } }, 450);
+      }
+
+      window.addEventListener('sarga:config-updated', ev => {
+        const k = ev && ev.detail && ev.detail.key;
+        if (k === 'force_update' || k === 'force_update_ts') setUpdateBadge(true);
+      });
+
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        let swReloaded = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (swReloaded) return;
           swReloaded = true;
@@ -5786,21 +6016,23 @@ function renderSavedAddrList() {
         });
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
-            reg.update().catch(() => {});
-            if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            swRegRef = reg;
+            if (reg.waiting) { state.waitingSw = reg.waiting; setUpdateBadge(true); }
             reg.addEventListener('updatefound', () => {
               const nw = reg.installing;
               if (!nw) return;
               nw.addEventListener('statechange', () => {
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                  nw.postMessage({ type: 'SKIP_WAITING' });
+                  state.waitingSw = nw;
+                  setUpdateBadge(true);
                 }
               });
             });
-            document.addEventListener('visibilitychange', () => {
-              if (document.visibilityState === 'visible') reg.update().catch(() => {});
-            });
           }).catch(() => {});
+          setTimeout(() => checkAppUpdate(false), 3000);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') checkAppUpdate(false);
+          });
         });
       }
       function saveAccountExtras() {

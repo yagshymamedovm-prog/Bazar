@@ -2509,6 +2509,104 @@
     }
     .sheet-overlay{overscroll-behavior:contain;touch-action:none}
     .sheet-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+
+    /* =========================================================================
+     * SARGA v2.9 — İNCE MOBİL ÜST BAR + KİBAR PROFİL KARTI
+     * ========================================================================= */
+    /* Kibar, Ferah Profil Kartı (Sıkışık Siyah Kutu Yerine) */
+    .acc-card-clean{
+      background:var(--card);border:1px solid var(--border);border-radius:18px;
+      box-shadow:var(--sh);overflow:hidden;margin-bottom:12px
+    }
+    .acc-top-row{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:13px 14px
+    }
+    .acc-id-compact{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+    .acc-ava-sm{
+      width:42px;height:42px;border-radius:13px;flex-shrink:0;
+      background:var(--accent-soft);color:var(--accent);
+      font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center
+    }
+    .acc-name-lg{
+      font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .acc-sub-sm{
+      font-size:11.5px;color:var(--sub);margin-top:1px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .acc-edit-pill{
+      border:1px solid var(--border-hi);background:var(--soft);color:var(--ink);
+      border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:750;
+      cursor:pointer;flex-shrink:0;white-space:nowrap
+    }
+    .acc-edit-pill:hover{border-color:var(--ink)}
+
+    .acc-mini-grid{
+      display:grid;grid-template-columns:1fr 1fr;
+      border-top:1px solid var(--border)
+    }
+    .acc-mini-cell{
+      border:none;background:transparent;color:var(--ink);text-align:left;
+      padding:10px 14px;cursor:pointer;min-width:0;
+      display:flex;flex-direction:column;gap:2px
+    }
+    .acc-mini-cell + .acc-mini-cell{border-left:1px solid var(--border)}
+    .acc-mini-cell:hover{background:var(--soft)}
+    .acc-mini-lbl{
+      font-size:10.5px;font-weight:700;color:var(--sub);
+      display:inline-flex;align-items:center;gap:4px
+    }
+    .acc-mini-lbl .ic{width:12px;height:12px;color:var(--accent)}
+    .acc-mini-val{
+      font-size:12.5px;font-weight:800;color:var(--ink);
+      display:flex;align-items:center;gap:6px;min-width:0
+    }
+    .acc-mini-val span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .acc-mini-tag{
+      font-size:10px;font-weight:750;color:var(--accent);
+      background:var(--accent-soft);padding:1.5px 6px;border-radius:999px;flex-shrink:0
+    }
+
+    @media(max-width:767px){
+      /* Üst Çubuk: Tek Satır Zarif Adres + Kompakt 36px Arama */
+      .top-bar{padding:5px 12px 7px!important;gap:6px!important}
+      .top-bar.compact{padding:5px 12px!important}
+      .top-row{min-height:30px!important;gap:6px!important}
+      .addr-caption{display:none!important}
+      .addr-pill{gap:5px!important}
+      .addr-pin-wrap{width:18px!important;height:18px!important}
+      .addr-pin-wrap .ic{width:15px!important;height:15px!important}
+      .addr-val-row{font-size:13px!important;font-weight:750!important}
+      .addr-chev{width:13px!important;height:13px!important}
+      #openToolsBtn{width:30px!important;height:30px!important;min-width:30px!important}
+      #openToolsBtn .ic{width:13px!important;height:13px!important}
+
+      /* Arama Çubuğu: İnce 36px (Zoom engeli için 16px, placeholder zarif 13px) */
+      .search-input{
+        height:36px!important;border-radius:10px!important;
+        padding:0 32px 0 32px!important
+      }
+      .search-input::placeholder{font-size:13px!important}
+      .search-icon{left:10px!important}
+      .search-icon .ic{width:14px!important;height:14px!important}
+
+      /* Hesabım, Sepet ve Onay sekmelerinde gereksiz arama çubuğunu gizle */
+      body[data-view="account"] .search-wrap,
+      body[data-view="cart"] .search-wrap,
+      body[data-view="checkout"] .search-wrap,
+      body[data-view="orders"] .search-wrap{display:none!important}
+      body[data-view="account"] .top-bar,
+      body[data-view="cart"] .top-bar,
+      body[data-view="checkout"] .top-bar,
+      body[data-view="orders"] .top-bar{padding-bottom:6px!important}
+
+      /* Hesabım Sekme Barı Daha Kibar */
+      .acc-seg-bar{padding:4px;border-radius:14px;margin-bottom:10px}
+      .acc-seg-btn{padding:8px 4px;font-size:11.5px;gap:4px}
+      .acc-seg-cnt{min-width:18px;height:18px;font-size:10px;padding:0 5px}
+    }
   </style>
 </head>
 <body>
@@ -2912,9 +3010,9 @@
       const notifyPanels = () => { try { syncBc && syncBc.postMessage({ ts: Date.now(), from: 'client' }); } catch {} };
 
       const I18N = {
-        tr:{ nav_home:'Ana Sayfa', nav_stores:'Dükkanlar', nav_group:'Ortak', nav_cart:'Sepet', nav_orders:'Siparişler', nav_account:'Hesabım', search_ph:'Yemek, market, nalbur, çiçek veya dükkan ara...', go_cart:'Sepete Git', hero_t:'Şehrin tüm dükkanları — <span>tek tıkla kapınızda</span>', hero_sub:'Yemek, market, nalbur, çiçekçi ve mahalle esnafı canlı stokla elinizin altında.' },
-        tk:{ nav_home:'Baş sahypa', nav_stores:'Dükanlar', nav_group:'Ortak', nav_cart:'Sebet', nav_orders:'Sargytlar', nav_account:'Hasabym', search_ph:'Tagam, market, nalbur, gül ýa-da dükan gözle...', go_cart:'Sebete geç', hero_t:'Şäheriň ähli dükanlary — <span>bir basyşda</span>', hero_sub:'Gyzgyn tagamlar, marketler, hojalyk, güller we şäher dükanlary.' },
-        ru:{ nav_home:'Главная', nav_stores:'Магазины', nav_group:'Группа', nav_cart:'Корзина', nav_orders:'Заказы', nav_account:'Профиль', search_ph:'Еда, маркет, хозтовары, цветы или магазин...', go_cart:'В корзину', hero_t:'Все магазины города — <span>в один клик</span>', hero_sub:'Еда, продукты, хозтовары, цветы и локальные магазины с живыми остатками.' }
+        tr:{ nav_home:'Ana Sayfa', nav_stores:'Dükkanlar', nav_group:'Ortak', nav_cart:'Sepet', nav_orders:'Siparişler', nav_account:'Hesabım', search_ph:'Yemek, market veya dükkan ara...', go_cart:'Sepete Git', hero_t:'Şehrin tüm dükkanları — <span>tek tıkla kapınızda</span>', hero_sub:'Yemek, market, nalbur, çiçekçi ve mahalle esnafı canlı stokla elinizin altında.' },
+        tk:{ nav_home:'Baş sahypa', nav_stores:'Dükanlar', nav_group:'Ortak', nav_cart:'Sebet', nav_orders:'Sargytlar', nav_account:'Hasabym', search_ph:'Tagam, market ýa-da dükan gözle...', go_cart:'Sebete geç', hero_t:'Şäheriň ähli dükanlary — <span>bir basyşda</span>', hero_sub:'Gyzgyn tagamlar, marketler, hojalyk, güller we şäher dükanlary.' },
+        ru:{ nav_home:'Главная', nav_stores:'Магазины', nav_group:'Группа', nav_cart:'Корзина', nav_orders:'Заказы', nav_account:'Профиль', search_ph:'Поиск блюд и магазинов...', go_cart:'В корзину', hero_t:'Все магазины города — <span>в один клик</span>', hero_sub:'Еда, продукты, хозтовары, цветы и локальные магазины с живыми остатками.' }
       };
 
       // ===== MINIMALIST SVG ICON LIBRARY (ZERO EMOJIS) =====
@@ -4781,21 +4879,28 @@
           '</div>';
         }).join('') + '</div>' : '<div class="acc-empty-slim"><div class="empty-ic">' + ico('box','ic-lg') + '</div><strong>Henüz siparişiniz yok</strong><span>Sipariş verdiğinizde canlı takip ve geçmiş siparişleriniz burada yer alır.</span></div>';
 
+        const addrShort = a.address ? a.address.split(',')[0].trim() : '';
         return '<div class="fade-in">' +
-          '<div class="acc-card-hero">' +
-            '<div class="acc-id-row">' +
-              '<div class="acc-ava-lg">' + esc(initials) + '</div>' +
-              '<div style="min-width:0;">' +
-                '<div style="font-size:18px;font-weight:800;letter-spacing:-.02em;">' + esc(userName) + '</div>' +
-                '<div style="font-size:12px;color:rgba(255,255,255,.74);margin-top:2px;">' + (state.otpUser ? ('Doğrulandı · ' + esc(state.otpUser.phone)) : (a.phone || 'Telefon veya adres ekleyin')) + '</div>' +
-                '<div class="acc-meta-pills">' +
-                  '<button type="button" class="acc-meta-pill" id="accCopyRefBox">' + ico('wallet','ic-sm') + ' Bakiye: ' + fmt(bal) + ' · Davet Et</button>' +
-                  (a.address ? '<span class="acc-meta-pill">' + ico('pin','ic-sm') + ' ' + esc(a.label || state.city) + '</span>' : '') +
+          '<div class="acc-card-clean">' +
+            '<div class="acc-top-row">' +
+              '<div class="acc-id-compact">' +
+                '<div class="acc-ava-sm">' + esc(initials) + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<div class="acc-name-lg">' + esc(userName) + '</div>' +
+                  '<div class="acc-sub-sm">' + (state.otpUser ? esc(state.otpUser.phone) : (a.phone || 'Misafir hesap')) + '</div>' +
                 '</div>' +
               '</div>' +
+              '<button type="button" class="acc-edit-pill" id="accEditProfBtn">Düzenle</button>' +
             '</div>' +
-            '<div class="acc-hero-acts">' +
-              '<button type="button" class="acc-edit-btn" id="accEditProfBtn">Profil &amp; Adresler</button>' +
+            '<div class="acc-mini-grid">' +
+              '<button type="button" class="acc-mini-cell" id="accCopyRefBox">' +
+                '<span class="acc-mini-lbl">' + ico('wallet','ic-sm') + ' Bakiye</span>' +
+                '<span class="acc-mini-val"><span>' + fmt(bal) + '</span><span class="acc-mini-tag">Davet Et</span></span>' +
+              '</button>' +
+              '<button type="button" class="acc-mini-cell" id="chkAddrBookBtn">' +
+                '<span class="acc-mini-lbl">' + ico('pin','ic-sm') + ' ' + esc(a.label || 'Adres') + '</span>' +
+                '<span class="acc-mini-val"><span>' + esc(addrShort || 'Adres ekle') + '</span></span>' +
+              '</button>' +
             '</div>' +
           '</div>' +
           '<div class="acc-seg-bar">' +
@@ -4873,6 +4978,7 @@
           },
           cart:renderCart, checkout:renderCheckout, orders:renderOrders, account:renderAccount
         };
+        document.body.dataset.view = state.view;
         $('appView').innerHTML = (map[state.view] || renderHome)();
         if (top) window.scrollTo(0, 0);
       }

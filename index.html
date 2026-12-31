@@ -4210,24 +4210,30 @@
 
         return rails.map((rail, idx) => {
           const rid = 'hmRail_' + (rail.id || idx);
+          const lim = Math.max(2, Math.min(20, Number(rail.limit || 10)));
+          const secMatch = s => !rail.sector || rail.sector === 'all' || resolveStoreSector(s) === rail.sector;
+          const scopedStores = openStores.filter(secMatch);
+          const scopedIds = new Set(scopedStores.map(s => s.id));
           let cardsHtml = '';
           let count = 0;
 
           if (rail.type === 'products') {
-            let list = PRODUCTS.filter(p => isProductAvailable(p) && openIds.has(p.storeId));
+            let list = PRODUCTS.filter(p => isProductAvailable(p) && scopedIds.has(p.storeId));
             if (Array.isArray(rail.ids) && rail.ids.length) {
               const idSet = new Set(rail.ids);
               list = list.filter(p => idSet.has(p.id));
-            } else if (rail.filter === 'coupon_deals') {
-              list = list.filter(p => p.deal || p.oldPrice || p.flashPrice || p.promoRule || activeCouponStoreIds.has(p.storeId) || hasGlobalCoupon);
+            } else if (rail.filter === 'only_coupons') {
+              list = list.filter(p => activeCouponStoreIds.has(p.storeId));
             } else if (rail.filter === 'discount_products') {
               list = list.filter(p => p.oldPrice || p.flashPrice || p.promoRule);
+            } else if (rail.filter === 'coupon_deals') {
+              list = list.filter(p => p.deal || p.oldPrice || p.flashPrice || p.promoRule || activeCouponStoreIds.has(p.storeId));
             }
-            list = list.slice(0, 12);
+            list = list.slice(0, lim);
             count = list.length;
             cardsHtml = list.map(squareProdCardHtml).join('');
           } else {
-            let list = [...openStores];
+            let list = [...scopedStores];
             if (Array.isArray(rail.ids) && rail.ids.length) {
               const idSet = new Set(rail.ids);
               list = list.filter(s => idSet.has(s.id));
@@ -4238,7 +4244,7 @@
             } else if (rail.filter === 'high_rating') {
               list = list.filter(s => Number(storeReviewStats(s.id, s.rating).avg) >= 4.7);
             }
-            list = list.slice(0, 12);
+            list = list.slice(0, lim);
             count = list.length;
             cardsHtml = list.map(squareStoreCardHtml).join('');
           }

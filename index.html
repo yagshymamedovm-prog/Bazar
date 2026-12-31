@@ -2937,6 +2937,14 @@
             .on('postgres_changes', { event:'*', schema:'public', table:'stores' }, () => syncSupabase(true))
             .on('postgres_changes', { event:'*', schema:'public', table:'products' }, () => syncSupabase(true))
             .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, () => { if (state.myOrderCodes.length) syncSupabase(true); })
+            .on('postgres_changes', { event:'*', schema:'public', table:'sarga_config' }, payload => {
+              const row = payload && payload.new;
+              if (row && row.key === 'home_rails' && Array.isArray(row.value)) {
+                state.homeRails = row.value; saveJSON(K.HOME_RAILS, state.homeRails); renderView(false);
+              } else if (row && row.key === 'cms' && row.value && Array.isArray(row.value.homeRails)) {
+                state.homeRails = row.value.homeRails; saveJSON(K.HOME_RAILS, state.homeRails); renderView(false);
+              }
+            })
             .subscribe();
         } catch {}
       }
@@ -2947,7 +2955,7 @@
         COUPONS:'sm_db_coupons_v1', REVIEWS:'sm_db_reviews_v1', BLACKLIST:'sm_db_blacklist_v5',
         INQUIRIES:'sm_db_inquiries_v8', TABLES:'sm_tables_v11', ABANDONED:'sm_db_abandoned_v8',
         CART:'sm_client_cart_v8', ADDRS:'sm_client_addrs_v8', PROFILE:'sm_client_prof_v8',
-        MY_CODES:'sm_client_mycodes_v1', REMS:'sm_client_reminders_v8', WALLET:'sm_wallet_v7'
+        MY_CODES:'sm_client_mycodes_v1', REMS:'sm_client_reminders_v8', WALLET:'sm_wallet_v7', HOME_RAILS:'sm_client_home_rails_v1'
       };
       const syncBc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('sahermarket_studio_sync') : null;
       const notifyPanels = () => { try { syncBc && syncBc.postMessage({ ts: Date.now(), from: 'client' }); } catch {} };
@@ -3181,6 +3189,7 @@
         groupCode: URLQ.get('group') || '',
         groupCart: null,
         activeProdId: null, selOpts: [], selWeight: 1, rateOrderCode: null, rateStars: 5,
+        homeRails: loadJSON(K.HOME_RAILS, null),
         chkFileUrl: '', liveConnected: false, gpsLocked: false, gpsLat: null, gpsLng: null
       };
       if (state.dark) document.body.classList.add('dark');
@@ -3922,11 +3931,21 @@
         if (!client) { state.loading = false; return; }
         lastSyncAt = Date.now();
         try {
-          const [sR, pR, cR] = await Promise.all([
+          const [sR, pR, cR, cfgR] = await Promise.all([
             client.from('stores').select('*'),
             client.from('products').select('*'),
-            client.from('coupons').select('*').eq('active', true)
+            client.from('coupons').select('*').eq('active', true),
+            client.from('sarga_config').select('key,value').in('key', ['home_rails', 'cms'])
           ]);
+          if (Array.isArray(cfgR?.data)) {
+            const hrRow = cfgR.data.find(x => x.key === 'home_rails');
+            const cmsRow = cfgR.data.find(x => x.key === 'cms');
+            if (hrRow && Array.isArray(hrRow.value)) {
+              state.homeRails = hrRow.value; saveJSON(K.HOME_RAILS, state.homeRails);
+            } else if (cmsRow && cmsRow.value && Array.isArray(cmsRow.value.homeRails)) {
+              state.homeRails = cmsRow.value.homeRails; saveJSON(K.HOME_RAILS, state.homeRails);
+            }
+          }
           const localStores = Object.fromEntries(loadJSON(K.STORES, DEFAULT_STORES).map(x => [x.id, x]));
           if (sR.data?.length) {
             STORES = sR.data.map(r => {
@@ -4159,9 +4178,11 @@
       function getHomeRailsConfig() {
         const br = window.SARGA_BRIDGE;
         const fromCfg = br && typeof br.getConfig === 'function' ? br.getConfig('home_rails') : null;
-        const fromCms = br && typeof br.getConfig === 'function' ? (br.getConfig('cms_pro')?.homeRails) : null;
-        const list = Array.isArray(fromCfg) && fromCfg.length ? fromCfg : (Array.isArray(fromCms) && fromCms.length ? fromCms : DEFAULT_HOME_RAILS);
-        return list.filter(r => r && r.active !== false);
+        const fromCms = br && typeof br.getConfig === 'function' ? (br.getConfig('cms')?.homeRails) : null;
+        const list = Array.isArray(state.homeRails)
+          ? state.homeRails
+          : (Array.isArray(fromCfg) ? fromCfg : (Array.isArray(fromCms) ? fromCms : DEFAULT_HOME_RAILS));
+        return list.filter(r => r && r.active !== false && (!r.city || r.city === 'ALL' || normTxt(r.city) === normTxt(state.city)));
       }
 
       function squareStoreCardHtml(s) {
@@ -5867,7 +5888,12 @@ function renderSavedAddrList() {
 
       window.addEventListener('sarga:config-updated', ev => {
         const k = ev && ev.detail && ev.detail.key;
-        if (!k || ['store_status','closed_zones','paused_cities','pricing','cms_pro','home_rails','flags','coupon_meta'].includes(k)) {
+        if (k === 'home_rails' || k === 'cms') {
+          const br = window.SARGA_BRIDGE;
+          const hr = br && typeof br.getConfig === 'function' ? br.getConfig('home_rails') : null;
+          if (Array.isArray(hr)) { state.homeRails = hr; saveJSON(K.HOME_RAILS, hr); }
+        }
+        if (!k || ['store_status','closed_zones','paused_cities','pricing','cms','cms_pro','home_rails','flags','coupon_meta'].includes(k)) {
           renderBottomNav();
           if (state.view !== 'checkout') renderView(false);
         }

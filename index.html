@@ -472,286 +472,7 @@
       .hero-art{width:136px;height:132px;right:0}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-    /* ===== ÇOK TONLU ZENGİN ARAYÜZ + ŞEFFAF TÜRKMEN GÖL DESENİ ===== */
-    body{background-image:radial-gradient(ellipse at 6% 0%,rgba(220,47,22,.08),transparent 36%),radial-gradient(ellipse at 94% 6%,rgba(15,118,110,.09),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(245,158,11,.07),transparent 42%)}
-    body.dark{background-image:radial-gradient(ellipse at 6% 0%,rgba(220,47,22,.12),transparent 36%),radial-gradient(ellipse at 94% 6%,rgba(20,184,166,.10),transparent 38%)}
-    .top-bar{background:rgba(250,246,240,.90);border-bottom:1px solid rgba(15,118,110,.12)}
-    body.dark .top-bar{background:rgba(18,15,14,.90);border-bottom:1px solid rgba(45,212,191,.14)}
-    .addr-pill{border-color:rgba(15,118,110,.22)}
-    .addr-pill svg{color:var(--teal)}
-    .addr-pill:hover{border-color:var(--teal);background:var(--teal-soft)}
-
-    /* ===== 70° EĞİK TÜRKMEN SAÇAK + GÖL DESENLİ HERO ===== */
-    .hero{
-      position:relative;isolation:isolate;overflow:hidden;
-      background:
-        radial-gradient(circle at 78% 52%,rgba(254,226,120,.56) 0%,rgba(245,158,11,.22) 34%,transparent 64%),
-        radial-gradient(circle at 10% 94%,rgba(15,118,110,.45) 0%,transparent 48%),
-        linear-gradient(122deg,#4c0b14 0%,#981b1b 34%,#dc3812 68%,#f59e0b 100%);
-      border:1px solid rgba(254,240,138,.28);
-      box-shadow:0 24px 56px rgba(120,22,16,.34),inset 0 1px 0 rgba(255,245,205,.35)
-    }
-    /* 70° Eğik Şeffaf Saçak Dokuması (Çizgili Kumaş + Zikzak Keşde + Noktalı Dikiş + Göl) */
-    .hero::before{
-      content:"";position:absolute;z-index:0;left:50%;top:50%;right:auto;bottom:auto;
-      width:220%;height:460%;border-radius:0;border:none;
-      transform:translate(-50%,-50%) rotate(70deg);
-      background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22150%22%20viewBox=%220%200%20160%20150%22%3E%3Cg%20fill=%22none%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%3Crect%20x=%220%22%20y=%224%22%20width=%22160%22%20height=%229%22%20fill=%22%23450a0a%22%20fill-opacity=%220.16%22/%3E%3Cline%20x1=%220%22%20y1=%224%22%20x2=%22160%22%20y2=%224%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cline%20x1=%220%22%20y1=%228.5%22%20x2=%22160%22%20y2=%228.5%22%20stroke=%22%23fde68a%22%20stroke-width=%221.15%22%20stroke-opacity=%220.34%22%20stroke-dasharray=%223%205%22/%3E%3Cline%20x1=%220%22%20y1=%2213%22%20x2=%22160%22%20y2=%2213%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%220,21%208,16%2016,21%2024,16%2032,21%2040,16%2048,21%2056,16%2064,21%2072,16%2080,21%2088,16%2096,21%20104,16%20112,21%20120,16%20128,21%20136,16%20144,21%20152,16%20160,21%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.32%22/%3E%3Cline%20x1=%220%22%20y1=%2228%22%20x2=%22160%22%20y2=%2228%22%20stroke=%22%231c1917%22%20stroke-width=%221.8%22%20stroke-opacity=%220.14%22/%3E%3Cline%20x1=%220%22%20y1=%2231.5%22%20x2=%22160%22%20y2=%2231.5%22%20stroke=%22%23fef3c7%22%20stroke-width=%220.75%22%20stroke-opacity=%220.22%22/%3E%3Cpolygon%20points=%2280,41%2088,48%2096,48%2096,55%20104,55%20104,62%20112,62%20112,69%20120,75%20112,81%20112,88%20104,88%20104,95%2096,95%2096,102%2088,102%2080,109%2072,102%2064,102%2064,95%2056,95%2056,88%2048,88%2048,81%2040,75%2048,69%2048,62%2056,62%2056,55%2064,55%2064,48%2072,48%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.25%22%20stroke-opacity=%220.38%22/%3E%3Cpolygon%20points=%2280,53%20102,75%2080,97%2058,75%22%20stroke=%22%23fde68a%22%20stroke-width=%221.05%22%20stroke-opacity=%220.28%22/%3E%3Cpolygon%20points=%2280,62%2093,75%2080,88%2067,75%22%20fill=%22%23fde68a%22%20fill-opacity=%220.14%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.38%22/%3E%3Cpolygon%20points=%2280,69%2086,75%2080,81%2074,75%22%20fill=%22%23fff7d6%22%20fill-opacity=%220.24%22/%3E%3Cpolyline%20points=%220,61%2014,75%200,89%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.1%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%22160,61%20146,75%20160,89%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.1%22%20stroke-opacity=%220.30%22/%3E%3Cpolyline%20points=%220,68%207,75%200,82%22%20stroke=%22%23fde68a%22%20stroke-width=%220.95%22%20stroke-opacity=%220.26%22/%3E%3Cpolyline%20points=%22160,68%20153,75%20160,82%22%20stroke=%22%23fde68a%22%20stroke-width=%220.95%22%20stroke-opacity=%220.26%22/%3E%3Cline%20x1=%220%22%20y1=%22118.5%22%20x2=%22160%22%20y2=%22118.5%22%20stroke=%22%23fef3c7%22%20stroke-width=%220.75%22%20stroke-opacity=%220.22%22/%3E%3Cline%20x1=%220%22%20y1=%22122%22%20x2=%22160%22%20y2=%22122%22%20stroke=%22%231c1917%22%20stroke-width=%221.8%22%20stroke-opacity=%220.14%22/%3E%3Cpolyline%20points=%220,129%208,134%2016,129%2024,134%2032,129%2040,134%2048,129%2056,134%2064,129%2072,134%2080,129%2088,134%2096,129%20104,134%20112,129%20120,134%20128,129%20136,134%20144,129%20152,134%20160,129%22%20stroke=%22%23fff7d6%22%20stroke-width=%221.1%22%20stroke-opacity=%220.32%22/%3E%3Crect%20x=%220%22%20y=%22137%22%20width=%22160%22%20height=%229%22%20fill=%22%23450a0a%22%20fill-opacity=%220.16%22/%3E%3Cline%20x1=%220%22%20y1=%22137%22%20x2=%22160%22%20y2=%22137%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3Cline%20x1=%220%22%20y1=%22141.5%22%20x2=%22160%22%20y2=%22141.5%22%20stroke=%22%23fde68a%22%20stroke-width=%221.15%22%20stroke-opacity=%220.34%22%20stroke-dasharray=%223%205%22/%3E%3Cline%20x1=%220%22%20y1=%22146%22%20x2=%22160%22%20y2=%22146%22%20stroke=%22%23fef3c7%22%20stroke-width=%221.05%22%20stroke-opacity=%220.30%22/%3E%3C/g%3E%3C/svg%3E") repeat center/160px 150px;
-      opacity:.88;pointer-events:none;
-      -webkit-mask-image:radial-gradient(ellipse at 65% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.35) 100%);
-      mask-image:radial-gradient(ellipse at 65% 50%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.35) 100%)
-    }
-    /* Yemek Görselinin Arkasından 70° Eğik Geçen Saçak Şeridi Vurgusu */
-    .hero::after{
-      content:"";position:absolute;z-index:1;left:auto;right:18%;top:-40%;bottom:auto;
-      width:54px;height:210%;border-radius:0;
-      transform:rotate(70deg);
-      background:linear-gradient(90deg,transparent 0%,rgba(254,243,199,.12) 18%,rgba(127,29,29,.22) 50%,rgba(254,243,199,.12) 82%,transparent 100%);
-      border-left:1px dashed rgba(254,240,138,.28);
-      border-right:1px dashed rgba(254,240,138,.28);
-      pointer-events:none
-    }
-    .hero-pill{background:rgba(255,252,245,.96);color:#6b1019;border:1.5px solid rgba(254,240,138,.9)}
-    .hero h1 span{background:linear-gradient(90deg,#fef08a 0%,#fde047 50%,#fff7d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-btn{background:#fffdf8;color:#9e1918;box-shadow:0 10px 24px rgba(72,10,12,.30)}
-    .hero-btn:hover{background:#fef3c7;color:#7f1d1d}
-    .hero-btn.ghost{background:rgba(15,118,110,.36);color:#fff;border:1.5px solid rgba(254,240,138,.48);backdrop-filter:blur(8px)}
-    .hero-btn.ghost:hover{background:rgba(15,118,110,.54)}
-    .hero-art-badge{background:rgba(24,14,12,.86);color:#fde68a;border:1.5px solid rgba(253,230,138,.55)}
-
-    /* Çok Renkli Denge: Sol Menü, Hesabım ve Sekmeler Zümrüt-Turkuaz; Satın Alma & Fırsatlar Kırmızı-Altın */
-    .nav-btn.active{color:var(--teal)}
-    @media(min-width:1100px){
-      .nav-btn.active{background:var(--teal-soft);color:var(--teal)}
-      .nav-btn.active .nav-icon-wrap{background:var(--grad-teal);color:#fff}
-      .ar-ava{background:var(--grad-teal)}
-      .ar-item:hover,.ar-item.active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
-      .ar-pill{color:var(--teal)}
-      .ar-open-btn{background:var(--grad-teal)}
-    }
-    .acc-hero{background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22110%22%20viewBox=%220%200%20160%20110%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23fef3c7%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%3Cpolygon%20points=%2280,11%20114,21%20136,41%20136,69%20114,89%2080,99%2046,89%2024,69%2024,41%2046,21%22%20stroke-width=%221.25%22%20stroke-opacity=%220.22%22/%3E%3Cpolygon%20points=%2280,19%20108,27%20126,44%20126,66%20108,83%2080,91%2052,83%2034,66%2034,44%2052,27%22%20stroke-width=%220.9%22%20stroke-opacity=%220.15%22/%3E%3Cpath%20d=%22M24,55%20H136%20M80,11%20V99%22%20stroke-width=%221%22%20stroke-opacity=%220.18%22/%3E%3Cpolygon%20points=%2280,41%2096,55%2080,69%2064,55%22%20stroke-width=%221.15%22%20stroke-opacity=%220.24%22/%3E%3C/g%3E%3C/svg%3E") repeat center/150px 104px,linear-gradient(135deg,#132a28 0%,#0f766e 56%,#b45309 100%)}
-
-    /* Her Kategori Kartı Kendi Mücevher Rengiyle Öne Çıkar */
-    .sector-card{border:1.5px solid var(--border);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-    .sector-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(42,24,16,.11)}
-    .sec-all.active{background:linear-gradient(135deg,#0f766e,#14b8a6);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(15,118,110,.30)}
-    .sec-restaurant .sec-ic-box{background:rgba(220,47,22,.13);color:#dc2f16}
-    .sec-restaurant:hover{border-color:#dc2f16}
-    .sec-restaurant.active{background:linear-gradient(135deg,#b91c1c,#f97316);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(220,47,22,.32)}
-    .sec-market .sec-ic-box{background:rgba(15,118,110,.13);color:#0f766e}
-    .sec-market:hover{border-color:#0f766e}
-    .sec-market.active{background:linear-gradient(135deg,#047857,#10b981);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(5,150,105,.30)}
-    .sec-hardware .sec-ic-box{background:rgba(217,119,6,.15);color:#b45309}
-    .sec-hardware:hover{border-color:#d97706}
-    .sec-hardware.active{background:linear-gradient(135deg,#b45309,#f59e0b);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(217,119,6,.30)}
-    .sec-florist .sec-ic-box{background:rgba(225,29,72,.13);color:#e11d48}
-    .sec-florist:hover{border-color:#e11d48}
-    .sec-florist.active{background:linear-gradient(135deg,#be123c,#fb7185);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(225,29,72,.30)}
-    .sec-other .sec-ic-box{background:rgba(109,40,217,.12);color:#6d28d9}
-    .sec-other:hover{border-color:#6d28d9}
-    .sec-other.active{background:linear-gradient(135deg,#5b21b6,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(109,40,217,.30)}
-
-    /* Satın Alma Butonları Kırmızı-Turuncu, Ücretsiz & Filtre Seçimleri Zümrüt-Turkuaz */
-    .sc-pill.free{background:var(--teal-soft);color:var(--teal);font-weight:700}
-    .section-link.on,.q-pill.on,.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-    .add-btn{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(220,47,22,.28)}
-    .step-btn.plus{background:var(--accent);color:#fff}
-    .checkout-btn{background:var(--grad);box-shadow:0 8px 22px rgba(220,47,22,.30)}
-    .float-cart{background:var(--grad);box-shadow:0 14px 32px rgba(220,47,22,.34)}
-    .ab-bar{background:linear-gradient(120deg,#1c1412,#5e0b15);color:#fff8f1;border:1px solid rgba(254,240,138,.22)}
-    body.dark .ab-bar{background:var(--grad);color:#fff}
-    .toast,.undo-bar{background:#1c1412;color:#fff8f1}
-    .store-card{border:1px solid rgba(42,24,16,.09)}
-    .store-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(42,24,16,.14);border-color:rgba(217,119,6,.38)}
-    .product-thumb{background:linear-gradient(145deg,#fff7ed,#f5ead9)}
-    body.dark .product-thumb{background:linear-gradient(145deg,#27201d,#1c1715)}
-    .store-card,.product-card{content-visibility:auto;contain-intrinsic-size:260px}
-    @media(max-width:1099px){
-      .bottom-nav{background:rgba(250,246,240,.97);box-shadow:0 -4px 20px rgba(42,24,16,.09)}
-      body.dark .bottom-nav{background:rgba(18,15,14,.97);box-shadow:0 -4px 22px rgba(0,0,0,.5)}
-    }
-/* ===== TEMİZ MODERN PALET + APPLE LIQUID GLASS ALT ŞERİT + YENİ HESABIM DESENİ ===== */
-    body{background-image:none}
-    body.dark{background-image:radial-gradient(ellipse at 12% 0%,rgba(255,69,34,.08),transparent 38%)}
-    .top-bar{background:rgba(245,246,248,.86);border-bottom:1px solid var(--border);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
-    body.dark .top-bar{background:rgba(9,10,15,.86);border-bottom:1px solid var(--border)}
-    .addr-pill{background:var(--card);border-color:var(--border);box-shadow:0 2px 8px rgba(15,23,42,.04)}
-    .addr-pill svg{color:var(--accent)}
-    .addr-pill:hover{border-color:var(--accent);background:var(--card)}
-
-    /* Hero: Resim Arkasındaki Şeffaf Çizgi (.hero::after) Kaldırıldı, Kontrast Modernleştirildi */
-    .hero{
-      position:relative;isolation:isolate;overflow:hidden;
-      background:
-        radial-gradient(circle at 82% 50%,rgba(255,180,84,.48) 0%,rgba(255,94,43,.22) 34%,transparent 65%),
-        linear-gradient(125deg,#18181f 0%,#3a1419 30%,#d9341a 72%,#ff7b1c 100%);
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow:0 18px 42px rgba(24,24,31,.18)
-    }
-    .hero::before{opacity:.58}
-    .hero::after{display:none!important;content:none!important}
-    .hero-pill{background:rgba(255,255,255,.94);color:#111318;border:none;box-shadow:0 4px 14px rgba(0,0,0,.14)}
-    .hero h1 span{background:linear-gradient(90deg,#fff 0%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-btn{background:#ffffff;color:#111318;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-    .hero-btn:hover{background:#f3f4f6;color:#111318}
-    .hero-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px)}
-    .hero-btn.ghost:hover{background:rgba(255,255,255,.24)}
-    .hero-art-badge{background:rgba(17,19,24,.78);color:#fff;border:1px solid rgba(255,255,255,.22)}
-
-    /* Hesabım Başlığı: 2. Fotodaki Geleneksel Nakış Deseni + Derin Safir-Okyanus Tonu */
-    .acc-hero{
-      background:
-        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22100%22%20viewBox=%220%200%20120%20100%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23e0f2fe%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cg%20transform=%22translate%2828,26%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%2888,26%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%2858,52%29%20rotate%28-20%29%22%3E%3Cpath%20d=%22M-10,-4%20c4,0%205,2%202,4%20c3,2%202,4%20-2,4%20M-8,0%20h4%22%20stroke-width=%221.8%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M10,-4%20c-4,0%20-5,2%20-2,4%20c-3,2%20-2,4%202,4%20M8,0%20h-4%22%20stroke-width=%221.8%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cpolygon%20points=%220,48%204,52%200,56%20-4,52%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Cpolygon%20points=%22120,48%20124,52%20120,56%20116,52%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2211%22%20cy=%2246%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.26%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%22109%22%20cy=%2258%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.26%22%20stroke=%22none%22/%3E%3Cg%20transform=%22translate%2858,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3Cpath%20d=%22M-16,1%20c-3,0%20-4,3%20-2,5%22%20stroke-width=%221.5%22%20stroke-opacity=%220.25%22/%3E%3C/g%3E%3Cg%20transform=%22translate%280,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cg%20transform=%22translate%28120,78%29%20rotate%28-26%29%22%3E%3Cpath%20d=%22M-16,1%20Q0,-3%2015,0%22%20stroke-width=%222%22%20stroke-opacity=%220.30%22/%3E%3Cpath%20d=%22M-12,-4%20v9%20M-7,-6%20v11%20M-2,-6.5%20v11.5%20M3,-6%20v10.5%20M8,-4.5%20v8%20M12,-2.5%20v5%22%20stroke-width=%221.65%22%20stroke-opacity=%220.28%22/%3E%3C/g%3E%3Cpolygon%20points=%2258,14%2061.5,17.5%2058,21%2054.5,17.5%22%20fill=%22%237dd3fc%22%20fill-opacity=%220.22%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2226%22%20cy=%2264%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2292%22%20cy=%2264%22%20r=%221.4%22%20fill=%22%23e0f2fe%22%20fill-opacity=%220.24%22%20stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E") repeat center/120px 100px,
-        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
-        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
-      border:1px solid rgba(186,230,253,.24);
-      box-shadow:0 16px 38px rgba(11,19,43,.22)
-    }
-    .acc-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-    @media(max-width:640px){.acc-stat-grid{grid-template-columns:repeat(2,1fr)}}
-
-    /* Temiz, Çatışmasız Renk Hiyerarşisi */
-    .sector-card{background:var(--card);border:1px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:var(--border-hi)}
-    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
-      background:#111318;color:#fff;border-color:#111318;box-shadow:0 10px 24px rgba(17,19,24,.22)
-    }
-    body.dark .sector-card.active,body.dark .sec-all.active,body.dark .sec-restaurant.active,body.dark .sec-market.active,body.dark .sec-hardware.active,body.dark .sec-florist.active,body.dark .sec-other.active{
-      background:var(--grad);color:#fff;border-color:transparent
-    }
-    .sec-restaurant .sec-ic-box{background:rgba(255,69,34,.11);color:#ff4522}
-    .sec-market .sec-ic-box{background:rgba(16,185,129,.12);color:#059669}
-    .sec-hardware .sec-ic-box{background:rgba(245,158,11,.13);color:#d97706}
-    .sec-florist .sec-ic-box{background:rgba(244,63,94,.11);color:#e11d48}
-    .sec-other .sec-ic-box{background:rgba(99,102,241,.11);color:#4f46e5}
-
-    .sc-pill{background:var(--soft);color:var(--ink2)}
-    .sc-pill.free{background:var(--fresh-soft);color:#047857;font-weight:700}
-    body.dark .sc-pill.free{color:#34d399}
-    .section-link.on,.q-pill.on,.chip.active{background:#111318;color:#fff;border-color:#111318}
-    body.dark .section-link.on,body.dark .q-pill.on,body.dark .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-    .add-btn,.checkout-btn,.float-cart{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(255,69,34,.28)}
-    .step-btn.plus{background:var(--accent);color:#fff}
-    .ab-bar{background:#111318;color:#fff;border:none}
-    .toast,.undo-bar{background:#111318;color:#fff}
-    .store-card{border:1px solid var(--border);box-shadow:var(--sh)}
-    .store-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--border-hi)}
-    .product-thumb{background:var(--soft)}
-    .store-card,.product-card{content-visibility:auto;contain-intrinsic-size:260px}
-
-    @media(min-width:1100px){
-      .nav-btn.active{background:var(--soft);color:var(--ink)}
-      .nav-btn.active .nav-icon-wrap{background:#111318;color:#fff}
-      body.dark .nav-btn.active .nav-icon-wrap{background:var(--accent);color:#fff}
-      .ar-ava{background:linear-gradient(135deg,#0b132b,#0e7490)}
-      .ar-item:hover,.ar-item.active{border-color:var(--ink);background:var(--soft);color:var(--ink)}
-      .ar-pill{color:var(--ink)}
-      .ar-open-btn{background:#111318;color:#fff}
-      body.dark .ar-open-btn{background:var(--grad)}
-    }
-
-    /* ===== APPLE LIQUID GLASS (iOS YÜZEN CAM ALT ŞERİT) ===== */
-    @media(max-width:1099px){
-      .app-main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-      .bottom-nav{
-        position:fixed;
-        bottom:calc(12px + env(safe-area-inset-bottom));
-        left:16px;right:16px;margin:0 auto;transform:none;
-        width:auto;max-width:430px;height:62px;padding:5px;
-        border-radius:999px;
-        background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.52) 100%);
-        backdrop-filter:blur(26px) saturate(200%);
-        -webkit-backdrop-filter:blur(26px) saturate(200%);
-        border:1px solid rgba(255,255,255,.82);
-        box-shadow:0 12px 34px rgba(15,23,42,.14),0 2px 8px rgba(15,23,42,.06),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(15,23,42,.05);
-        display:grid;grid-template-columns:repeat(4,1fr);gap:2px;z-index:40
-      }
-      body.dark .bottom-nav{
-        background:linear-gradient(180deg,rgba(32,35,46,.76) 0%,rgba(20,22,30,.62) 100%);
-        border:1px solid rgba(255,255,255,.16);
-        box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.18)
-      }
-      .nav-btn{
-        height:100%;border-radius:999px;gap:2px;font-size:10px;font-weight:700;
-        color:rgba(17,19,24,.62);position:relative;transition:background .2s,color .2s,transform .15s
-      }
-      .nav-btn:active{transform:scale(.95)}
-      .nav-btn.active{
-        color:#111318;
-        background:rgba(17,19,24,.09);
-        box-shadow:inset 0 1px 1px rgba(255,255,255,.72),0 2px 8px rgba(15,23,42,.06)
-      }
-      body.dark .nav-btn{color:rgba(248,250,252,.60)}
-      body.dark .nav-btn.active{
-        color:#fff;
-        background:rgba(255,255,255,.15);
-        box-shadow:inset 0 1px 1px rgba(255,255,255,.22)
-      }
-      .nav-btn svg{width:19px;height:19px}
-      .float-cart{bottom:calc(84px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:430px;border-radius:999px;padding:13px 20px}
-    }
-
-    /* Mobilde Daha Ferah & Orantılı Hero ve Kartlar */
-    @media(max-width:767px){
-      .hero{min-height:158px;padding:18px 16px;border-radius:24px;margin-bottom:14px}
-      .hero h1{font-size:19.5px;line-height:1.18;max-width:56%}
-      .hero-btn{padding:8px 15px;font-size:12px;border-radius:999px}
-      .hero-art{right:2px;width:152px;height:142px}
-      .hero-backdrop{width:118px;height:118px;opacity:.55}
-      .sector-rail{gap:8px;padding:2px 0 12px}
-      .sector-card{border-radius:18px;padding:10px 4px}
-      .sec-arrow-btn{border-radius:16px}
-      .store-card{border-radius:22px}
-    }
  /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
-    .acc-hero{
-      background:
-        radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
-        linear-gradient(135deg,#0b132b 0%,#163a5f 55%,#0e7490 100%);
-      border:1px solid rgba(186,230,253,.24);
-      box-shadow:0 16px 38px rgba(11,19,43,.22)
-    }
-
-    /* Siyah Aktif Kart Rengi Yerine Canlı Mercan-Turuncu + Gerçek Kategori Fotoğrafları */
-    .sector-card{background:var(--card);border:1.5px solid var(--border);box-shadow:0 2px 10px rgba(15,23,42,.04);transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
-    .sector-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08);border-color:rgba(255,69,34,.35)}
-    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
-      background:linear-gradient(135deg,#ff4522 0%,#ff7a1a 100%);
-      color:#fff;border-color:transparent;
-      box-shadow:0 10px 24px rgba(255,69,34,.28)
-    }
-    .sec-ic-box{width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .sec-ic-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
-    .sector-card:hover .sec-ic-box img{transform:scale(1.07)}
-    .sector-card.active .sec-ic-box{background:#fff;box-shadow:0 4px 12px rgba(124,25,10,.22)}
-    .sector-card.active .sec-cnt{color:rgba(255,255,255,.9)}
-
-    .dept-tile{padding:8px 6px 10px;gap:6px;overflow:hidden}
-    .dept-icon{width:100%;height:74px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center}
-    .dept-icon img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
-    .dept-tile:hover .dept-icon img{transform:scale(1.05)}
-
-    /* Alt Cam Şeridi Biraz Aşağı Çek + Üst Konum Hapını Mobilde Küçült */
-    @media(max-width:1099px){
-      .app-main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-      .bottom-nav{
-        bottom:max(4px,calc(env(safe-area-inset-bottom) - 20px));
-        height:58px;padding:4px
-      }
-      .float-cart{bottom:calc(72px + max(0px,calc(env(safe-area-inset-bottom) - 20px)))}
-    }
-    @media(max-width:767px){
-      .addr-pill{max-width:128px;padding:5px 8px;font-size:11px;gap:4px;border-radius:10px}
-      .sector-card{padding:8px 4px;border-radius:18px;gap:5px}
-      .sec-ic-box{width:46px;height:46px;border-radius:13px}
-      .dept-icon{height:64px;border-radius:11px}
-    }
-    @media(max-width:375px){
-      .addr-pill{max-width:108px;font-size:10.5px}
-      .sec-ic-box{width:40px;height:40px;border-radius:11px}
-      .dept-icon{height:56px}
-    }
-    /* ===== HESABIM DESENSİZ + SİYAH YERİNE MERCAN + ALT ŞERİT & KONUM AYARI ===== */
     .acc-hero{
       background:
         radial-gradient(circle at 88% 20%,rgba(56,189,248,.28),transparent 48%),
@@ -900,102 +621,7 @@
       .sec-ic-box{height:56px}
       .sc-cover{height:134px}
     }
-    /* ===== SICAK KREM ARKA PLAN + ŞAMPANYA BUTON TONLARI + DERİN GRADYAN AKTİF KATEGORİ ===== */
-    :root{
-      --bg:#fdf7eb;--card:#ffffff;--soft:#f7ecdc;--soft2:#ece0cc;
-      --dark:#111218;--ink:#111218;--ink2:#3c342e;--sub:#73675f;--muted:#9e9289;
-      --border:rgba(120,82,42,.10);--border-hi:rgba(120,82,42,.20);
-      --sh:0 2px 10px rgba(110,72,32,.05),0 10px 26px rgba(110,72,32,.06);
-      --sh-lg:0 18px 44px rgba(90,56,22,.13)
-    }
 
-    /* Sıcak Krem/Fildişi Zemin + Sağ Kenarda Hafif Sıcak Işıltı */
-    body{
-      background-color:var(--bg);
-      background-image:
-        radial-gradient(ellipse at 98% 42%,rgba(249,168,116,.16),transparent 42%),
-        radial-gradient(ellipse at 8% 0%,rgba(253,224,171,.22),transparent 40%)
-    }
-    .top-bar{
-      background:rgba(253,247,235,.88);
-      border-bottom:1px solid rgba(120,82,42,.10)
-    }
-    .search-input,.addr-pill,.icon-pill,.section-link,.q-pill,.chip{
-      background:var(--card);
-      border-color:rgba(120,82,42,.13);
-      color:var(--ink)
-    }
-    .icon-pill:hover,.addr-pill:hover{background:var(--soft);border-color:rgba(120,82,42,.26)}
-
-    /* Sol Menü, Hesabım ve İç Satırlarda Sıcak Şampanya-Krem Dolgu (#f7ecdc) + Mat Siyah Vurgu */
-    @media(min-width:1100px){
-      .bottom-nav,.account-rail{
-        background:#ffffff;
-        border:1px solid rgba(120,82,42,.08);
-        box-shadow:0 8px 28px rgba(110,72,32,.07)
-      }
-      .nav-btn{color:var(--ink2)}
-      .nav-icon-wrap{background:var(--soft);color:var(--ink)}
-      .nav-btn:hover{background:rgba(247,236,220,.55);color:var(--ink)}
-      .nav-btn.active{background:var(--soft);color:var(--ink);font-weight:700}
-      .nav-btn.active .nav-icon-wrap{background:#111218;color:#fff}
-      .ar-item,.ar-mini-row{background:var(--soft);border-color:rgba(120,82,42,.08);color:var(--ink)}
-      .ar-item:hover,.ar-item.active,.ar-mini-row:hover{background:#efe1cb;border-color:rgba(120,82,42,.24);color:var(--ink)}
-      .ar-pill{background:#ffffff;color:var(--ink);border-color:rgba(120,82,42,.10)}
-      .ar-open-btn{background:#111218;color:#ffffff}
-      .ar-open-btn:hover{background:#23252f}
-    }
-
-    /* Sayfa İçi Kart, Etiket, Input ve Metin Yüzeylerinin Aynı Sıcak Palete Uyumu */
-    .sc-pill{background:var(--soft);color:var(--ink2)}
-    .sc-pill.free{background:rgba(16,185,129,.12);color:#047857}
-    .product-thumb,.dept-icon,.sec-ic-box{background:var(--soft)}
-    .field input,.field textarea,.field select,.pay-opt,.gram-btn,.note-tag,.back-btn,.sheet-back-btn,.tools-quick-btn,.addr-close-btn{
-      background:var(--soft);
-      border-color:rgba(120,82,42,.14);
-      color:var(--ink)
-    }
-
-    /* Mobil Apple Glass Alt Şeridi Sıcak Krem Zeminle Uyumlu */
-    @media(max-width:1099px){
-      .bottom-nav{
-        background:linear-gradient(180deg,rgba(255,252,246,.82) 0%,rgba(253,247,235,.68) 100%);
-        border:1px solid rgba(255,255,255,.88);
-        box-shadow:0 12px 34px rgba(110,72,32,.13),inset 0 1.5px 1px rgba(255,255,255,.95)
-      }
-      .nav-btn.active{background:rgba(247,236,220,.92);color:#111218}
-    }
-
-    /* Seçili Kategori Kartı: Açık Turuncu Yerine Derin, Zengin Bordo-Kızıl-Kiremit Gradyan */
-    .sector-card{
-      background:#ffffff;
-      border:1.5px solid rgba(120,82,42,.10);
-      box-shadow:0 3px 12px rgba(110,72,32,.05)
-    }
-    .sector-card:hover{
-      border-color:rgba(153,27,27,.30);
-      box-shadow:0 10px 24px rgba(110,72,32,.10)
-    }
-    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
-      background:linear-gradient(145deg,#241214 0%,#8f1d14 52%,#d64516 100%);
-      color:#ffffff;
-      border-color:rgba(255,245,230,.18);
-      box-shadow:0 12px 26px rgba(120,24,16,.30)
-    }
-    .sector-card.active .sec-ic-box{
-      background:#f7ecdc;
-      box-shadow:0 4px 12px rgba(24,10,8,.28)
-    }
-    .sector-card.active .sec-lbl{color:#ffffff}
-    .sector-card.active .sec-cnt{color:rgba(255,244,230,.88)}
-
-    /* Koyu Modun Bozulmaması İçin Korumalar */
-    body.dark{background-color:#090a0f;background-image:radial-gradient(ellipse at 12% 0%,rgba(255,69,34,.08),transparent 38%)}
-    body.dark .top-bar{background:rgba(9,10,15,.86);border-bottom-color:var(--border)}
-    body.dark .bottom-nav,body.dark .account-rail,body.dark .sector-card{background:var(--card);border-color:var(--border)}
-    body.dark .ar-item,body.dark .ar-mini-row,body.dark .sc-pill,body.dark .field input,body.dark .field textarea,body.dark .field select,body.dark .pay-opt,body.dark .addr-close-btn{background:var(--soft);color:var(--ink)}
-    body.dark .ar-pill{background:var(--card);color:var(--ink)}
-    body.dark .nav-btn.active{background:rgba(255,255,255,.12);color:#fff}
     /* ===== YENİ KIRMIZI HERO + KİBAR RESTORAN KARTI + GENİŞ SICAK SOL MENÜ + YENİ ŞEFFAF DESEN ===== */
     :root{
       --bg:#f9edd9;--card:#fffdf9;--soft:#f4e3cc;--soft2:#e8d2b4;
@@ -1128,78 +754,7 @@
       .sc-name{font-size:15px}
       .sc-sub-line,.sc-del-line{font-size:12px}
     }
-    /* ===== YENİ ARKA PLAN DESENİ + SEÇİLİ KART RENGİ + GÜÇLÜ HERO IŞIĞI + GENİŞ SOL MENÜ + GÖL HAREKETİ ===== */
-    /* 1) Yeni Sade & Şeffaf Arka Plan Deseni (Kavisli Elmas Dokusu) */
-    body{
-      background-color:#f9edd9;
-      background-image:
-        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%20viewBox=%220%200%20120%20120%22%3E%3Cg%20fill=%22none%22%20stroke=%22%239a3412%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M60,12%20Q74,46%20108,60%20Q74,74%2060,108%20Q46,74%2012,60%20Q46,46%2060,12%20Z%22%20stroke-opacity=%220.045%22/%3E%3Cpolygon%20points=%2260,44%2076,60%2060,76%2044,60%22%20stroke-opacity=%220.04%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%222.2%22%20fill=%22%239a3412%22%20fill-opacity=%220.045%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M0,18%20Q18,18%2018,0%20M120,18%20Q102,18%20102,0%20M0,102%20Q18,102%2018,120%20M120,102%20Q102,102%20102,120%22%20stroke-opacity=%220.038%22/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 96% 32%,rgba(249,115,22,.16),transparent 46%),
-        radial-gradient(ellipse at 6% 4%,rgba(251,191,36,.24),transparent 44%);
-      background-repeat:repeat,no-repeat,no-repeat;
-      background-size:120px 120px,auto,auto
-    }
-    body.dark{
-      background-color:#0b0a0d;
-      background-image:
-        url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%20viewBox=%220%200%20120%20120%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23fbbf24%22%20stroke-width=%221%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M60,12%20Q74,46%20108,60%20Q74,74%2060,108%20Q46,74%2012,60%20Q46,46%2060,12%20Z%22%20stroke-opacity=%220.038%22/%3E%3Cpolygon%20points=%2260,44%2076,60%2060,76%2044,60%22%20stroke-opacity=%220.035%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%222.2%22%20fill=%22%23fbbf24%22%20fill-opacity=%220.04%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M0,18%20Q18,18%2018,0%20M120,18%20Q102,18%20102,0%20M0,102%20Q18,102%2018,120%20M120,102%20Q102,102%20102,120%22%20stroke-opacity=%220.03%22/%3E%3C/g%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 12% 0%,rgba(217,38,28,.11),transparent 40%);
-      background-repeat:repeat,no-repeat;
-      background-size:120px 120px,auto
-    }
 
-    /* 2) Seçili Kategori Kartı: Koyu Siyahlık Yerine Canlı Kızıl -> Mercan -> Sıcak Turuncu */
-    .sector-card.active,.sec-all.active,.sec-restaurant.active,.sec-market.active,.sec-hardware.active,.sec-florist.active,.sec-other.active{
-      background:linear-gradient(145deg,#b91c1c 0%,#e03c15 54%,#f58216 100%);
-      color:#ffffff;
-      border-color:rgba(255,244,224,.28);
-      box-shadow:0 12px 26px rgba(217,52,20,.30)
-    }
-
-    /* 3) Hero Yemek Fotoğrafı Arkasındaki Işık Artışı + Akıcı Göl Hareketi */
-    .hero{
-      background:
-        radial-gradient(circle at 77% 50%,rgba(255,238,168,.72) 0%,rgba(255,162,64,.34) 30%,transparent 62%),
-        linear-gradient(122deg,#8c0d16 0%,#c4171c 34%,#e53a14 70%,#ff7e1b 100%)
-    }
-    .hero-backdrop{
-      width:104%;height:104%;
-      background:radial-gradient(circle,rgba(255,250,224,.82) 0%,rgba(255,214,122,.42) 42%,rgba(255,140,60,0) 72%);
-      filter:blur(8px)
-    }
-    @keyframes heroGolFlow{
-      0%{transform:translate(-50%,-50%) rotate(70deg) translate3d(0,0,0)}
-      100%{transform:translate(-50%,-50%) rotate(70deg) translate3d(160px,0,0)}
-    }
-    .hero::before{
-      left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
-      width:260%!important;height:520%!important;
-      opacity:.64;
-      will-change:transform;
-      animation:heroGolFlow 28s linear infinite!important
-    }
-
-    /* 4) Sol Menü Sütunu: Biraz Daha Geniş (280px) — Boşluğu Dengeler */
-    @media(min-width:1100px){
-      .app-main{padding:28px 36px 110px 330px}
-      .bottom-nav,.account-rail{
-        left:max(18px,calc((100vw - 1440px)/2 + 22px));
-        width:280px;max-width:280px
-      }
-      .nav-btn{height:52px;font-size:14.5px}
-      .ar-item,.ar-mini-row{padding:11px 13px;font-size:13.5px}
-    }
-
-    /* 5) Hızlı Mutfak / Yemek Filtre Şeridi */
-    .cuisine-rail{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;scrollbar-width:none}
-    .cuisine-rail::-webkit-scrollbar{display:none}
-    .cuisine-chip{
-      border:1px solid rgba(140,68,26,.14);background:var(--card);color:var(--ink2);
-      border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;
-      white-space:nowrap;cursor:pointer;flex-shrink:0;box-shadow:0 2px 6px rgba(110,64,22,.04)
-    }
-    .cuisine-chip:hover{border-color:var(--accent);color:var(--accent)}
-    .cuisine-chip.active{background:linear-gradient(135deg,#b91c1c,#e64916);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(185,28,28,.24)}
     /* ===== SOL MENÜ & HESABIM: DENGELİ BOŞLUKLAR + ARAMA GİZLENİNCE AKICI HAREKET ===== */
     @media(min-width:1100px){
       .bottom-nav{
@@ -1272,63 +827,6 @@
     }
     .search-input:focus{border-color:var(--ink)!important;box-shadow:0 0 0 3px rgba(28,22,20,.08)!important}
     body.dark .search-input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft)!important}
-
-    /* SEÇENEK 1: Büyük Hero Yerine İnce Fırsat & Keşif Kart Şeridi */
-    .promo-strip{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:12px;margin:4px 0 18px
-    }
-    .promo-card{
-      position:relative;overflow:hidden;border-radius:18px;
-      padding:14px 16px;min-height:82px;
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      text-align:left;cursor:pointer;
-      border:1px solid var(--border);background:var(--card);color:var(--ink);
-      box-shadow:var(--sh);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease
-    }
-    .promo-card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg);border-color:var(--border-hi)}
-    .promo-card.p-live{
-      background:linear-gradient(135deg,#1c1614 0%,#35241e 65%,#4d281f 100%);
-      color:#faf7f2;border-color:rgba(255,244,230,.12)
-    }
-    .promo-card.p-free{
-      background:linear-gradient(135deg,#fffaf6 0%,#fff0e6 100%);
-      border-color:rgba(214,51,34,.18)
-    }
-    .promo-card.p-free.on{
-      border-color:var(--accent);box-shadow:0 8px 20px rgba(214,51,34,.16)
-    }
-    .promo-card.p-fast{
-      background:linear-gradient(135deg,#f6fbf8 0%,#e9f7f0 100%);
-      border-color:rgba(14,159,110,.20)
-    }
-    body.dark .promo-card.p-live{background:linear-gradient(135deg,#271d1a 0%,#3f231d 100%);border-color:rgba(255,255,255,.10)}
-    body.dark .promo-card.p-free{background:linear-gradient(135deg,#241816 0%,#2d1b17 100%);border-color:rgba(240,74,56,.26)}
-    body.dark .promo-card.p-fast{background:linear-gradient(135deg,#15221d 0%,#182b23 100%);border-color:rgba(52,211,153,.24)}
-    .promo-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-    .promo-kicker{
-      display:inline-flex;align-items:center;gap:5px;
-      font-size:10.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;
-      color:var(--accent)
-    }
-    .promo-card.p-live .promo-kicker{color:#f8c49a}
-    .promo-card.p-fast .promo-kicker{color:var(--fresh)}
-    .promo-title{
-      font-size:14px;font-weight:800;line-height:1.22;letter-spacing:-.02em;
-      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-    }
-    .promo-sub{
-      font-size:11.5px;font-weight:500;color:var(--sub);
-      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-    }
-    .promo-card.p-live .promo-sub{color:rgba(250,247,242,.74)}
-    .promo-ic{
-      width:40px;height:40px;border-radius:13px;flex-shrink:0;
-      display:flex;align-items:center;justify-content:center;
-      background:var(--accent-soft);color:var(--accent)
-    }
-    .promo-card.p-live .promo-ic{background:rgba(255,255,255,.12);color:#ffd5b0}
-    .promo-card.p-fast .promo-ic{background:var(--fresh-soft);color:var(--fresh)}
 
     /* Sektör Şeridi: Saf Beyaz + İnce Kiremit Çerçeveli Aktif Durum */
     .sector-rail{gap:10px;padding:4px 0 12px;margin-bottom:4px}
@@ -1667,16 +1165,6 @@
       .lb-nav{display:none}
       .lb-dots{margin-top:7px}
     }
-
-    /* 3) Hızlı Sipariş Ürün Şeridi */
-    .home-prod-rail{gap:10px!important;padding:2px 0 12px!important}
-    .home-prod-rail .product-card{
-      min-width:148px!important;max-width:148px!important;
-      padding:8px!important;border-radius:16px!important;gap:5px!important
-    }
-    .home-prod-rail .product-thumb{height:92px!important;border-radius:11px!important}
-    .home-prod-rail .product-title{font-size:12px!important;min-height:30px!important;margin-top:4px!important}
-    .home-prod-rail .add-btn{width:30px!important;height:30px!important;border-radius:9px!important}
 
     /* Masaüstünde Dengeli Dükkan Kartları */
     @media(min-width:768px){
@@ -2749,6 +2237,225 @@
       background:#ff3b30;color:#fff;
       box-shadow:0 3px 10px rgba(255,59,48,.28)
     }
+
+    /* =========================================================================
+     * SARGA v3.1 — KOMPAKT DÜKKAN BAŞLIĞI, SEKMELİ ARAMA & MODERN FİLTRE PANELİ
+     * ========================================================================= */
+    /* 1) Dükkan Sayfası: Boşluksuz, Dengeli Hiyerarşi */
+    .store-hero{border-radius:18px!important;margin-bottom:10px!important}
+    .sh-cover{height:104px!important;padding:10px 12px!important}
+    .sh-body-v2{padding:12px 14px!important;display:flex;flex-direction:column;gap:8px}
+    .sh-head-line{display:flex;align-items:center;gap:10px}
+    .sh-ava-in{
+      width:42px;height:42px;border-radius:12px;flex-shrink:0;
+      background:var(--soft);color:var(--accent);border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:13.5px;overflow:hidden
+    }
+    .sh-ava-in img{width:100%;height:100%;object-fit:cover;display:block}
+    .sh-title-col{flex:1;min-width:0}
+    .sh-title-col h1{
+      font-size:16px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
+      line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sh-title-col p{
+      font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.25;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sh-meta-line{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink2)
+    }
+    .sh-meta-left{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}
+    .sh-meta-left .ic{width:12.5px;height:12.5px;color:var(--sub)}
+    .sh-meta-dot{color:var(--muted)}
+    .sh-hrs-link{
+      border:none;background:var(--soft);color:var(--sub);
+      border-radius:8px;padding:3px 8px;font-size:11px;font-weight:650;cursor:pointer;
+      display:inline-flex;align-items:center;gap:4px;flex-shrink:0
+    }
+    .sh-hrs-link:hover{color:var(--ink);background:var(--soft2)}
+    .sh-hrs-link .ic{width:11.5px;height:11.5px}
+    .sh-note-slim{
+      display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;
+      background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;line-height:1.3
+    }
+    .sh-note-slim .ic{width:12.5px;height:12.5px}
+    .st-toolbar{gap:7px!important;margin-bottom:10px!important}
+    .st-toolbar .search-input{height:36px!important;border-radius:11px!important}
+    .st-toolbar .st-seg{min-width:190px;padding:3px!important;border-radius:11px!important}
+
+    /* 2) Arama Ekranı: Üstte Sekmeli Bar + Tek Satır Kompakt Filtre */
+    .srch-bar{
+      display:flex;align-items:center;gap:8px;margin-bottom:9px
+    }
+    .srch-bar .st-seg{flex:1;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--border);box-shadow:var(--sh)}
+    .srch-bar .st-seg-btn{padding:7px 8px!important;font-size:12px!important}
+    .srch-flt-btn{
+      height:36px;padding:0 12px;border-radius:12px;flex-shrink:0;
+      border:1px solid var(--border-hi);background:var(--card);color:var(--ink);
+      font-size:12px;font-weight:750;cursor:pointer;box-shadow:var(--sh);
+      display:inline-flex;align-items:center;gap:5px;position:relative
+    }
+    .srch-flt-btn.on{background:var(--dark);color:var(--bg);border-color:var(--dark)}
+    body.dark .srch-flt-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .srch-flt-cnt{
+      min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+      background:var(--accent);color:#fff;font-size:10px;font-weight:800;
+      display:inline-flex;align-items:center;justify-content:center
+    }
+    .srch-flt-btn.on .srch-flt-cnt{background:#fff;color:#111318}
+    .srch-quick-row{
+      display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none
+    }
+    .srch-quick-row::-webkit-scrollbar{display:none}
+    .srch-q-chip{
+      border:1px solid var(--border-hi);background:var(--card);color:var(--ink2);
+      border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:650;
+      white-space:nowrap;cursor:pointer;flex-shrink:0
+    }
+    .srch-q-chip.on{
+      background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:750
+    }
+
+    /* 3) Modern Filtre & Sırala Paneli (#filterSheet — Açılır Menü Yok, Temiz Haplar) */
+    #filterSheet .sheet-card{
+      max-width:460px;padding:14px 18px calc(20px + env(safe-area-inset-bottom));
+      gap:14px;background:var(--bg)
+    }
+    .flt-group{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;
+      padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--sh)
+    }
+    .flt-chips{display:flex;flex-wrap:wrap;gap:7px}
+    .flt-pill{
+      border:1px solid var(--border-hi);background:var(--soft);color:var(--ink2);
+      border-radius:999px;padding:7px 12px;font-size:12px;font-weight:650;
+      cursor:pointer;display:inline-flex;align-items:center;gap:5px
+    }
+    .flt-pill:hover{border-color:var(--ink);color:var(--ink)}
+    .flt-pill.on{
+      background:var(--dark);border-color:var(--dark);color:var(--bg);font-weight:750;
+      box-shadow:0 3px 10px rgba(17,19,24,.14)
+    }
+    body.dark .flt-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+    .flt-pill.tog.on{
+      background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
+      box-shadow:none
+    }
+    .flt-foot{display:grid;grid-template-columns:104px 1fr;gap:8px;padding-top:2px}
+    .flt-clear-btn{
+      height:42px;border-radius:13px;border:1px solid var(--border-hi);
+      background:var(--card);color:var(--ink2);font-size:12.5px;font-weight:750;cursor:pointer
+    }
+    .flt-clear-btn:hover{border-color:var(--ink);color:var(--ink)}
+    .flt-apply-btn{height:42px!important;border-radius:13px!important;font-size:13px!important}
+
+    @media(max-width:767px){
+      .sh-cover{height:92px!important}
+      .sh-body-v2{padding:11px 12px!important;gap:7px}
+      .sh-ava-in{width:38px;height:38px;border-radius:11px;font-size:12.5px}
+      .sh-title-col h1{font-size:15px}
+      .sh-title-col p{font-size:11px}
+      .acc-empty-slim{padding:22px 14px!important}
+    }
+
+    /* =========================================================================
+     * SARGA v3.2 — PARANTEZSİZ SAYI, MOTORLU KURYE ROZETİ, HİZALI ONAY & KATLANIR NOT
+     * ========================================================================= */
+    .cnt-num{
+      font-size:13px;font-weight:700;color:var(--sub);
+      background:var(--soft);padding:2px 8px;border-radius:999px;line-height:1.2
+    }
+
+    /* Tüm Uygulamada Kaydırma Çubuklarını Gizle (Kaydırma Çalışmaya Devam Eder) */
+    html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+    *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+    /* Teslimat Ücreti & Ücretsiz: Dengeli Motorlu Kurye Hizası + Hafif Renk Dokunuşu */
+    .sc-free-pill,.sc-fee-pill{
+      display:inline-flex!important;align-items:center;gap:4.5px;
+      padding:3px 8.5px!important;border-radius:999px;flex-shrink:0;
+      font-size:10.5px!important;line-height:1!important
+    }
+    .sc-fee-pill{
+      background:rgba(255,59,48,.055);color:var(--ink2);font-weight:750!important;
+      border:1px solid rgba(255,59,48,.14)
+    }
+    body.dark .sc-fee-pill{
+      background:rgba(255,77,66,.12);border-color:rgba(255,77,66,.22)
+    }
+    .sc-free-pill .ic,.sc-fee-pill .ic{
+      width:15px;height:15px;stroke-width:1.95;vertical-align:0;
+      transform:translateY(-0.5px)
+    }
+    .sc-fee-pill .ic{color:var(--accent);opacity:.85}
+    .checkout-btn .ic{vertical-align:0}
+
+    /* Masaüstünde Sepet/Onay/Hesabım'da üst arama gizli -> Sağ & Sol kartlar birebir aynı hizada */
+    body[data-view="account"] .search-wrap,
+    body[data-view="cart"] .search-wrap,
+    body[data-view="checkout"] .search-wrap,
+    body[data-view="orders"] .search-wrap{display:none!important}
+    @media(min-width:768px){
+      body[data-view="account"] .top-bar,
+      body[data-view="cart"] .top-bar,
+      body[data-view="checkout"] .top-bar,
+      body[data-view="orders"] .top-bar{padding:11px 36px!important}
+    }
+    @media(min-width:900px){
+      .flow-grid{align-items:start!important}
+      .flow-sheet,.flow-aside,.sum-sheet{margin-top:0!important}
+      .flow-aside{position:sticky;top:74px!important;align-self:start!important}
+    }
+
+    /* Sipariş Onayı — Adres Defterinden Gelen Kompakt Adres Kartı */
+    .co-addr-card{
+      width:100%;border:1px solid var(--border-hi);background:var(--bg);color:var(--ink);
+      border-radius:13px;padding:10px 12px;cursor:pointer;text-align:left;
+      display:flex;align-items:center;gap:10px;transition:border-color .16s,background .16s
+    }
+    .co-addr-card:hover{border-color:var(--ink);background:var(--card)}
+    .co-addr-card.empty{border-style:dashed;border-color:var(--accent);background:var(--accent-soft)}
+    .co-addr-ic{
+      width:32px;height:32px;border-radius:10px;flex-shrink:0;
+      background:var(--accent-soft);color:var(--accent);
+      display:flex;align-items:center;justify-content:center
+    }
+    .co-addr-txt{flex:1;min-width:0}
+    .co-addr-lbl{
+      font-size:12px;font-weight:800;color:var(--ink);line-height:1.2;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .co-addr-val{
+      font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.3;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .co-addr-chg{
+      flex-shrink:0;font-size:11.5px;font-weight:750;color:var(--accent);
+      padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--border)
+    }
+
+    /* Katlanabilir Kurye Notu (Kapalıyken Yalnızca "+ Ekle" Görünür) */
+    .co-note-fold summary{
+      list-style:none;cursor:pointer;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;user-select:none
+    }
+    .co-note-fold summary::-webkit-details-marker{display:none}
+    .co-note-head-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+    .co-note-prev{
+      font-size:11.5px;color:var(--sub);font-weight:500;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .co-note-add-btn{
+      flex-shrink:0;border:1px solid var(--border-hi);background:var(--bg);color:var(--ink);
+      border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:750
+    }
+    .co-note-fold[open] .co-note-add-btn{background:var(--soft);color:var(--sub)}
+    .co-note-add-btn .cn-close{display:none}
+    .co-note-fold[open] .co-note-add-btn .cn-open{display:none}
+    .co-note-fold[open] .co-note-add-btn .cn-close{display:inline}
+    .co-note-body{margin-top:10px;display:flex;flex-direction:column;gap:4px}
   </style>
 </head>
 <body>
@@ -2948,8 +2655,6 @@
   <div class="sheet-overlay" id="filterSheet"><div class="sheet-card" id="filterSheetBody"></div></div>
   <div class="sheet-overlay" id="hoursSheet"><div class="sheet-card" id="hoursSheetBody"></div></div>
   <div class="sheet-overlay" id="confirmSheet"><div class="sheet-card" id="confirmSheetBody"></div></div>
-  <div class="sheet-overlay" id="groupSheet"><div class="sheet-card" id="groupSheetBody"></div></div>
-  <div class="sheet-overlay" id="listsSheet"><div class="sheet-card" id="listsSheetBody"></div></div>
   <div class="sheet-overlay" id="paintCalcSheet"><div class="sheet-card" id="paintCalcBody"></div></div>
 
   <div class="sheet-overlay" id="pwaGuideSheet">
@@ -2971,36 +2676,6 @@
 
   <div id="undoBar" class="undo-bar"><span id="undoText">Sepet güncellendi</span><button type="button" id="undoActBtn" style="border:none;background:var(--accent);color:#fff;padding:5px 11px;border-radius:8px;font-weight:800;cursor:pointer;">Geri Al</button></div>
 
-  <!-- PERMISSION-BASED REGULAR REMINDER SHEET -->
-  <div class="sheet-overlay" id="remSheet">
-    <div class="sheet-card">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="remSheet">← Geri</button><h3 class="sheet-title">Sipariş Hatırlatıcısı</h3></div>
-      <p style="font-size:12px;color:var(--sub);">Sistem <b>asla otomatik sipariş vermez</b>. Seçtiğiniz günde size hatırlatma gösterir; yalnızca siz onaylarsanız sepete eklenir.</p>
-      <div class="field"><label>Ürün / Hatırlatma Adı *</label><input id="remTitle" placeholder="Örn: 19 L Damacana Su" /></div>
-      <div class="field"><label>Dükkan</label><select id="remStore"></select></div>
-      <div class="field"><label>Sıklık</label><select id="remFreq"><option value="7">Her hafta (7 günde bir)</option><option value="1">Her gün</option><option value="30">Her ay (30 günde bir)</option></select></div>
-      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;cursor:pointer;"><input type="checkbox" id="remConsent" /> Onaylıyorum: Otomatik sipariş/ödeme yapılmaz, yalnızca hatırlatma gösterilir.</label>
-      <button type="button" class="checkout-btn" id="saveRemBtn">Hatırlatıcı Oluştur</button>
-      <button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;" data-close-sheet="remSheet">Kapat</button>
-    </div>
-  </div>
-
-  <!-- PHOTO INQUIRY -->
-  <div class="sheet-overlay" id="inqSheet">
-    <div class="sheet-card">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Fotoğrafla Ürün Sor / Özel Talep</h3>
-      <p style="font-size:12px;color:var(--sub);">Nalbur parçası, özel pasta, çiçek aranjmanı veya aradığınız bir ürünü dükkana doğrudan sorun.</p>
-      <div class="field"><label>Dükkan Seçin</label><select id="inqStore"></select></div>
-      <div class="field"><label>Adınız ve Telefonunuz</label><input id="inqPhone" placeholder="Merdan • 65 12 34 56" /></div>
-      <div class="field"><label>Sorunuz / Ürün Talebiniz *</label><textarea id="inqMsg" rows="3" placeholder="Örn: Bu vidadan var mı? veya 10 kişilik çikolatalı pasta..."></textarea></div>
-      <div class="field"><label>Fotoğraf Ekle (isteğe bağlı)</label><input type="file" id="inqFile" accept="image/*" /></div>
-      <button type="button" class="checkout-btn" id="sendInqBtn">Dükkana Gönder</button>
-      <button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;" data-close-sheet="inqSheet">Kapat</button>
-    </div>
-  </div>
-
   <!-- SUPPORT TICKET -->
   <div class="sheet-overlay" id="ticketSheet">
     <div class="sheet-card">
@@ -3011,16 +2686,6 @@
       <div class="field"><label>Fotoğraf (isteğe bağlı)</label><input type="file" id="tkPhoto" accept="image/*" /></div>
       <button type="button" class="checkout-btn" id="submitTicketBtn">Gönder</button>
       <button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;" data-close-sheet="ticketSheet">Kapat</button>
-    </div>
-  </div>
-
-  <!-- PRICE COMPARE SHEET -->
-  <div class="sheet-overlay" id="compareSheet">
-    <div class="sheet-card">
-      <div class="sheet-handle"></div>
-      <h3 class="sheet-title">Temel Ürün Fiyat Karşılaştırması</h3>
-      <div id="compareList" style="display:flex;flex-direction:column;gap:7px;"></div>
-      <button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;" data-close-sheet="compareSheet">Kapat</button>
     </div>
   </div>
 
@@ -3060,7 +2725,6 @@
     </div>
   </div>
 
-  <!-- RATING SHEET -->
   <!-- RATING SHEET -->
   <div class="sheet-overlay" id="rateSheet">
     <div class="sheet-card">
@@ -3184,6 +2848,7 @@
         wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h5"/>',
         gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z"/>',
         truck:'<rect x="2" y="6" width="13" height="10" rx="1.5"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+        moto:'<circle cx="6.5" cy="16" r="2.5"/><circle cx="18.5" cy="16" r="2.5"/><path d="M9 16h4.8l2.2-6.5h2.5M14.5 5.5h2.2l1.3 4M4.5 12.5H9l1.5 3.5M4.5 8.5h4.2v4H4.5z"/>',
         card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
         cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>',
         headset:'<path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-2"/><rect x="2" y="12" width="4" height="7" rx="1"/><rect x="18" y="12" width="4" height="7" rx="1"/>',
@@ -3349,25 +3014,6 @@
       }
       rebuild();
 
-       const HERO_SLIDES = [
-        { src: 'burger-hero.webp',      alt: 'Sıcak burger',       badge: 'Sıcak • Taze • Kapında' },
-        { src: 'manti-hero.webp',       alt: 'Yoğurtlu mantı',     badge: 'Ev Yapımı • Sıcak' },
-        { src: 'durum-hero.webp',       alt: 'Izgara dürüm',       badge: 'Közde • Çıtır Dürüm' },
-        { src: 'pizza-hero.webp',       alt: 'Bol peynirli pizza', badge: 'Fırından Yeni Çıktı' },
-        { src: 'pizza-fire-hero.webp',  alt: 'Ateşli taş fırın',   badge: 'Taş Fırından • Sıcak' },
-        { src: 'pizza-slice-hero.webp', alt: 'Pepperoni dilim',    badge: 'Hızlı • Lezzetli' }
-      ];
-
-      function pickRandomHeroSlide() {
-        if (HERO_SLIDES.length <= 1) return HERO_SLIDES[0];
-        const prev = Number(localStorage.getItem('sm_last_hero_idx'));
-        const pool = HERO_SLIDES.map((_, i) => i).filter(i => i !== prev);
-        const idx = pool[Math.floor(Math.random() * pool.length)];
-        localStorage.setItem('sm_last_hero_idx', String(idx));
-        return HERO_SLIDES[idx];
-      }
-      const ACTIVE_HERO_SLIDE = pickRandomHeroSlide();
-
       const URLQ = new URLSearchParams(location.search);
       const QR_STORE_ID = URLQ.get('store') || '';
       const QR_TABLE_NO = URLQ.get('table') || '';
@@ -3508,28 +3154,15 @@
 
       function setView(v, id) {
         state.view = v; state.activeId = id || null; state.storeCat = 'all'; state.storeSearch = '';
-        if (v !== 'search' && state.searchQuery) { state.searchQuery=''; $('searchInput').value='';$('searchClearBtn').classList.remove('visible'); }
+        if (v !== 'search') {
+          $('topBar')?.classList.remove('search-open');
+          if (state.searchQuery) { state.searchQuery=''; $('searchInput').value=''; $('searchClearBtn').classList.remove('visible'); }
+        }
         renderBottomNav(); renderView(true);
       }
       function go(v, id) { stack.push({ v:state.view, id:state.activeId }); setView(v, id); }
       function back() { const p = stack.pop(); if (p) setView(p.v, p.id); else setView('home'); }
       function goTab(tab) { stack = []; setView(tab); if (['orders','account','home','stores'].includes(tab)) syncSupabase(); }
-
-      function renderSectorRail() {
-        const allCityStores = visibleStores(true);
-        const counts = { all: allCityStores.length };
-        SECTORS.slice(1).forEach(sec => { counts[sec.id] = allCityStores.filter(s => resolveStoreSector(s) === sec.id).length; });
-        return '<div class="sector-rail">' + SECTORS.map(sec => {
-          const mediaHtml = sec.img
-            ? '<img src="' + esc(sec.img) + '" alt="' + esc(sec.label) + '" loading="eager" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\'" /><span class="sec-fb-ic" style="display:none;">' + ico(sec.ic) + '</span>'
-            : '<span class="sec-fb-ic">' + ico(sec.ic) + '</span>';
-          return '<button type="button" class="sector-card sec-' + sec.id + (state.sector===sec.id?' active':'') + '" data-sector="' + sec.id + '">' +
-            '<span class="sec-ic-box">' + mediaHtml + '</span>' +
-            '<span class="sec-lbl">' + sec.label + '</span>' +
-            '<span class="sec-cnt">' + (counts[sec.id]||0) + ' yer</span>' +
-          '</button>';
-        }).join('') + '</div>';
-      }
 
       function setPartnerTab(tab) {
         const isSug = tab === 'suggest';
@@ -3608,14 +3241,6 @@
         { name:'Balkanabat',  lat:39.5108, lng:54.3671 },
         { name:'Daşoguz',     lat:41.8363, lng:59.9666 }
       ];
-      function nearestCityFromCoords(lat, lng) {
-        let best = CITY_COORDS[0], minD = Infinity;
-        CITY_COORDS.forEach(c => {
-          const d = Math.hypot(lat - c.lat, lng - c.lng);
-          if (d < minD) { minD = d; best = c; }
-        });
-        return best.name;
-      }
       function setManualCity(cityVal) {
         const clean = String(cityVal || '').trim();
         if (!clean) return;
@@ -3635,23 +3260,52 @@
         if ($('cCity') && document.activeElement !== $('cCity')) $('cCity').value = state.city;
       }
       function detectGpsLocation(silent) {
-        if (silent && localStorage.getItem('sm_city_manual_v1') === '1') return;
+        if (silent && sessionStorage.getItem('sarga_addr_manual_sess') === '1') return;
         if (!navigator.geolocation) {
-          if (!silent) toast('Konum servisi desteklenmiyor; şehrinizi elle yazabilirsiniz.');
+          if (!silent) toast('Konum servisi desteklenmiyor; adresinizi elle girebilirsiniz.');
           return;
         }
         if (!silent) toast('Konumunuz algılanıyor...');
         navigator.geolocation.getCurrentPosition(async pos => {
           const lat = pos.coords.latitude, lng = pos.coords.longitude;
           state.gpsLat = lat; state.gpsLng = lng; state.gpsLocked = true;
-          let detectedCity = '', autoAddr = '';
+          const prev = activeAddress();
+
+          // 1) Sessiz açılışta mevcut teslimat adresi 450 m içindeyse uyumludur -> değiştirme
+          if (silent && prev.address && prev.lat && prev.lng) {
+            const diffKm = haversineKm(lat, lng, Number(prev.lat), Number(prev.lng));
+            if (diffKm !== null && diffKm <= 0.45) {
+              if (prev.city && prev.city !== state.city) {
+                state.city = prev.city;
+                localStorage.setItem('sm_city_v7', state.city);
+              }
+              updateLocationUi();
+              renderView(false);
+              return;
+            }
+            // 2) Kayıtlı başka bir adres şu anki konuma 450 m içindeyse ona geç
+            const nearIdx = state.addresses.findIndex(a => a && a.lat && a.lng && haversineKm(lat, lng, Number(a.lat), Number(a.lng)) <= 0.45);
+            if (nearIdx >= 0 && nearIdx !== state.activeAddrIdx) {
+              state.activeAddrIdx = nearIdx;
+              localStorage.setItem(K.ACTIVE_ADDR_IDX, String(nearIdx));
+              const picked = state.addresses[nearIdx];
+              if (picked.city) { state.city = picked.city; localStorage.setItem('sm_city_v7', state.city); }
+              updateLocationUi(); renderBottomNav(); renderView(false);
+              toast('Mevcut konumunuza göre adres seçildi: ' + (picked.label || state.city));
+              return;
+            }
+          }
+
+          // 3) Konum farklı veya kayıtlı adres yok -> Yeni konumu çöz, adresi ve dükkanları yenile
+          let detectedCity = '', detectedDist = '', autoAddr = '';
           try {
             const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=tr');
             if (r.ok) {
               const j = await r.json(), ad = j.address || {};
               const rawCity = ad.city || ad.province || ad.town || ad.state || ad.county || '';
               detectedCity = String(rawCity).replace(/\s*(Province|Region|İli|ili|Vilayeti|Welayaty)$/i, '').trim();
-              const parts = [ad.suburb || ad.neighbourhood || ad.quarter || ad.district, ad.road, ad.house_number].filter(Boolean);
+              detectedDist = ad.suburb || ad.neighbourhood || ad.quarter || ad.district || '';
+              const parts = [detectedDist, ad.road, ad.house_number].filter(Boolean);
               if (parts.length) autoAddr = parts.join(', ');
             }
           } catch {}
@@ -3661,24 +3315,33 @@
           }
           state.city = detectedCity;
           localStorage.setItem('sm_city_v7', state.city);
-          if (!silent) localStorage.removeItem('sm_city_manual_v1');
-          if (!autoAddr) autoAddr = state.city + ' (' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ')';
-          const prev = activeAddress();
-          if (!prev.address || !silent) {
-            if (state.addresses.length) {
-              state.addresses[state.activeAddrIdx] = { ...prev, street: autoAddr, address: autoAddr, lat, lng };
-            } else {
-              state.addresses = [{ label: 'Konumum', housing: 'apartment', street: autoAddr, address: autoAddr, name: prev.name || '', phone: prev.phone || '', lat, lng }];
-              state.activeAddrIdx = 0;
-            }
-            saveJSON(K.ADDRS, state.addresses);
-            if ($('aStreet')) $('aStreet').value = autoAddr;
-            if ($('cAddress')) $('cAddress').value = autoAddr;
+          if (!silent) {
+            localStorage.removeItem('sm_city_manual_v1');
+            sessionStorage.removeItem('sarga_addr_manual_sess');
           }
+          if (!autoAddr) autoAddr = state.city + ' · ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
+
+          const savedName = prev.name || state.profile.name || state.otpUser?.name || '';
+          const savedPhone = prev.phone || state.profile.phone || state.otpUser?.phone || '';
+          const gpsRec = {
+            label: 'Konumum', housing: 'apartment', city: detectedCity,
+            street: autoAddr, address: autoAddr, name: savedName, phone: savedPhone, lat, lng
+          };
+          const gpsIdx = state.addresses.findIndex(a => a && (a.label === 'Konumum' || a.label === 'Mevcut Konum'));
+          if (gpsIdx >= 0) {
+            state.addresses.splice(gpsIdx, 1);
+          }
+          state.addresses.unshift(gpsRec);
+          state.activeAddrIdx = 0;
+          localStorage.setItem(K.ACTIVE_ADDR_IDX, '0');
+          saveJSON(K.ADDRS, state.addresses);
+
+          if ($('aStreet')) $('aStreet').value = autoAddr;
           updateLocationUi();
+          renderBottomNav();
           renderView(false);
-          if ($('addrSheet')?.classList.contains('open')) syncPinMap(lat, lng);
-          if (!silent) toast('Konum belirlendi: ' + state.city);
+          if ($('addrSheet')?.classList.contains('open')) { renderSavedAddrList(); syncPinMap(lat, lng); }
+          toast(silent ? ('Konumunuz güncellendi · ' + detectedCity + ' dükkanları yenilendi') : ('Konum belirlendi: ' + detectedCity));
         }, () => {
           if (!silent) toast('Konum izni alınamadı. Adresinizi elle girebilirsiniz.');
         }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
@@ -3805,7 +3468,7 @@
             (state.searchHist.length ? '<div><div class="sd-sec-lbl">' + t('search_recent') + '</div>' + histHtml + '</div>' : '') +
             '<div><div class="sd-sec-lbl" style="margin-bottom:5px;">' + t('popular_now') + '</div><div class="chips" style="margin:0;padding:0;">' + popularTermsByHour().map(w => '<button type="button" class="chip" data-sd-fill="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div></div>' +
             '<div class="sd-foot">' +
-              '<button type="button" class="sd-link" id="sdToggleRecentBtn">' + t('recent_stores') + (recentList.length ? ' (' + recentList.length + ')' : '') + '</button>' +
+              '<button type="button" class="sd-link" id="sdToggleRecentBtn">' + t('recent_stores') + (recentList.length ? ' · ' + recentList.length : '') + '</button>' +
               (state.searchHist.length ? '<button type="button" class="sd-link danger" id="sdClearAllBtn">' + t('clear_all') + '</button>' : '<span></span>') +
             '</div>' +
             (state.showRecentInSearch ? '<div class="sd-recent-strip">' + (recentList.length ? recentList.map(s => '<button type="button" class="sd-recent-chip" data-sd-store="' + esc(s.id) + '">' + ico('store','ic-sm') + ' ' + esc(s.name) + '</button>').join('') : '<span style="font-size:11.5px;color:var(--sub);">Henüz gezilen dükkan yok.</span>') + '</div>' : '');
@@ -3975,36 +3638,44 @@
       }
 
       function openFilterSheet() {
+        const sorts = [
+          ['smart', 'Önerilen'],
+          ['eta', 'En Hızlı'],
+          ['distance', 'En Yakın'],
+          ['rating', 'Yüksek Puan'],
+          ['minOrder', 'Düşük Min.']
+        ];
+        const toggles = [
+          ['free', 'Ücretsiz Teslimat', state.fltFreeDel],
+          ['rating45', '4.5+ Puan', state.fltRating45],
+          ['discount', 'İndirimli', state.fltDiscount],
+          ['min30', 'Min. ≤ 30 m.', state.fltMin30],
+          ['fav', 'Favorilerim', state.fltFavOnly],
+          ['night', '7/24 Açık', state.nightOnly]
+        ];
         $('filterSheetBody').innerHTML =
-          '<div class="sheet-handle"></div><h3 class="sheet-title">' + ico('filter') + ' ' + t('filter_sort') + '</h3>' +
-          '<div class="field"><label>Akıllı Sıralama</label><select id="fltSortSel">' +
-            [['smart','Akıllı (Günün Saati + Konum)'],['distance','En Yakın (GPS Mesafe)'],['eta','En Hızlı Teslimat'],['rating','En Yüksek Puan'],['minOrder','En Düşük Minimum Sepet']].map(([k,l]) => '<option value="'+k+'"'+(state.sortBy===k?' selected':'')+'>'+l+'</option>').join('') +
-          '</select></div>' +
-          '<div style="display:flex;flex-direction:column;gap:8px;">' +
-            '<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--soft);border-radius:11px;font-weight:700;"><span>Ücretsiz Teslimat</span><input type="checkbox" id="fltFreeChk"'+(state.fltFreeDel?' checked':'')+' /></label>' +
-            '<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--soft);border-radius:11px;font-weight:700;"><span>Min. Sepet ≤ 30 m.</span><input type="checkbox" id="fltMin30Chk"'+(state.fltMin30?' checked':'')+' /></label>' +
-            '<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--soft);border-radius:11px;font-weight:700;"><span>4.5+ Yıldız Puan</span><input type="checkbox" id="fltRate45Chk"'+(state.fltRating45?' checked':'')+' /></label>' +
-            '<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--soft);border-radius:11px;font-weight:700;"><span>İndirimli / Fırsatlı</span><input type="checkbox" id="fltDiscChk"'+(state.fltDiscount?' checked':'')+' /></label>' +
-            '<label style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:var(--soft);border-radius:11px;font-weight:700;"><span>Sadece Favorilerim</span><input type="checkbox" id="fltFavChk"'+(state.fltFavOnly?' checked':'')+' /></label>' +
+          '<div class="sheet-handle"></div>' +
+          '<div class="st-top-bar">' +
+            '<div><h3 class="sheet-title">' + t('filter_sort') + '</h3><div class="st-top-sub">Açık işletmeler her zaman üstte listelenir</div></div>' +
+            '<button type="button" class="st-x-btn" data-close-sheet="filterSheet" aria-label="Kapat">✕</button>' +
           '</div>' +
-          '<div class="pay-row"><button type="button" class="pay-opt" id="fltResetBtn">Sıfırla</button><button type="button" class="checkout-btn" style="height:42px;" id="fltApplyBtn">Uygula</button></div>';
+          '<div class="flt-group">' +
+            '<div class="st-sec-lbl" style="padding:0;margin:0;">Sıralama</div>' +
+            '<div class="flt-chips">' +
+              sorts.map(([k, lbl]) => '<button type="button" class="flt-pill' + (state.sortBy === k ? ' on' : '') + '" data-flt-sort="' + k + '">' + lbl + '</button>').join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="flt-group">' +
+            '<div class="st-sec-lbl" style="padding:0;margin:0;">Özellikler</div>' +
+            '<div class="flt-chips">' +
+              toggles.map(([k, lbl, on]) => '<button type="button" class="flt-pill tog' + (on ? ' on' : '') + '" data-flt-tog="' + k + '">' + (on ? ico('check','ic-sm') + ' ' : '') + lbl + '</button>').join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="flt-foot">' +
+            '<button type="button" class="flt-clear-btn" id="fltResetBtn">Temizle</button>' +
+            '<button type="button" class="checkout-btn flt-apply-btn" id="fltApplyBtn">Uygula</button>' +
+          '</div>';
         $('filterSheet').classList.add('open');
-      }
-
-      function renderListsSheet() {
-        const prods = PRODUCTS.filter(p => isProductAvailable(p));
-        $('listsSheetBody').innerHTML =
-          '<div class="sheet-handle"></div><div class="sheet-head-row"><button type="button" class="sheet-back-btn" data-back-tools="listsSheet">← Geri</button><h3 class="sheet-title">' + ico('list') + ' Hazır Paketlerim</h3></div>' +
-          '<p style="font-size:12px;color:var(--sub);">Kendi alışveriş listelerinizi oluşturun, tek tıkla sepete ekleyin.</p>' +
-          '<div style="display:flex;gap:6px;"><input id="newListName" style="flex:1;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--soft);" placeholder="Yeni liste adı (örn: Temel Mutfak)" /><button type="button" class="hero-btn" style="background:var(--accent);color:#fff;" id="createListBtn">Oluştur</button></div>' +
-          state.customLists.map(lst =>
-            '<div class="card-box" style="margin:0;background:var(--soft);box-shadow:none;padding:12px;">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + esc(lst.name) + ' (' + lst.items.length + ')</strong><div style="display:flex;gap:6px;"><button type="button" class="section-link on" data-list-addall="' + esc(lst.id) + '">Sepete Ekle</button><button type="button" class="sd-del-btn" data-list-del="' + esc(lst.id) + '">×</button></div></div>' +
-              '<div style="font-size:11.5px;color:var(--ink2);">' + (lst.items.map(it => { const p = PRODUCT_BY_ID[it.id]; return p ? (it.qty + '× ' + esc(p.title)) : ''; }).filter(Boolean).join(', ') || 'Henüz ürün yok') + '</div>' +
-              '<div style="display:flex;gap:5px;margin-top:4px;"><select data-list-prod="' + esc(lst.id) + '" style="flex:1;border:1px solid var(--border);border-radius:9px;padding:6px;background:var(--card);font-size:12px;">' + prods.slice(0,25).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.title)+' ('+fmt(effectivePrice(p))+')</option>').join('') + '</select><button type="button" class="section-link" data-list-push="' + esc(lst.id) + '">+ Ürün</button></div>' +
-            '</div>'
-          ).join('') +
-          '<button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;padding:6px;" data-close-sheet="listsSheet">Kapat</button>';
       }
 
       function renderPaintCalcSheet(m2Val) {
@@ -4021,26 +3692,6 @@
           '</div>' +
           (hwProds.length ? '<div style="font-size:12px;font-weight:700;">Nalbur Ürünlerinden Sepete Ekle</div>' + hwProds.map(p => '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:var(--soft);border-radius:10px;"><span><b>' + esc(p.title) + '</b><br/><small style="color:var(--sub);">' + fmt(effectivePrice(p)) + '</small></span><button type="button" class="section-link on" data-calc-add="' + esc(p.id) + '">+ Ekle</button></div>').join('') : '') +
           '<button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;padding:6px;" data-close-sheet="paintCalcSheet">Kapat</button>';
-      }
-
-      function renderGroupSheet() {
-        const gc = state.groupCart, items = (gc && gc.items) || [];
-        const byWho = {};
-        items.forEach(i => { const w = i.who || 'Üye'; byWho[w] = (byWho[w] || 0) + Number(i.price) * Number(i.qty); });
-        const people = Object.keys(byWho);
-        const stObj = gc && gc.store_id ? STORE_BY_ID[gc.store_id] : null;
-        const perPersonDel = people.length && stObj ? Math.round((Number(stObj.deliveryFee || 0) / people.length) * 100) / 100 : 0;
-        $('groupSheetBody').innerHTML =
-          '<div class="sheet-handle"></div><h3 class="sheet-title">' + ico('users') + ' Ortak Sipariş ve Kişi Başı Hesap</h3>' +
-          '<p style="font-size:12px;color:var(--sub);">Arkadaşlarınızla tek sepet açın; sistem kişi başı ürün tutarını ve eşit teslimat payını otomatik böler.</p>' +
-          '<div class="pay-row"><button type="button" class="checkout-btn" style="height:42px;font-size:12.5px;" id="createGroupBtn">' + ico('plus','ic-sm') + ' Yeni Ortak Sepet</button><button type="button" class="pay-opt" id="joinGroupBtn">' + ico('link','ic-sm') + ' Koda Katıl</button></div>' +
-          (state.groupCode ? '<div style="background:var(--accent-soft);color:var(--accent2);padding:10px 12px;border-radius:11px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;"><span>Grup Kodu: ' + esc(state.groupCode) + '</span><button type="button" id="copyGroupLinkBtn" style="border:none;background:var(--accent);color:#fff;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">Linki Kopyala</button></div>' : '') +
-          (items.length ?
-            '<div><div class="sd-sec-lbl" style="margin-bottom:5px;">Kişi Başı Otomatik Hesap Bölme</div>' +
-            people.map(who => '<div style="display:flex;justify-content:space-between;padding:7px 9px;background:var(--soft);border-radius:10px;margin-bottom:5px;font-size:12.5px;"><span><b>' + esc(who) + '</b> <small style="color:var(--sub);">(Teslimat payı: ' + fmt(perPersonDel) + ')</small></span><strong>' + fmt(byWho[who] + perPersonDel) + '</strong></div>').join('') +
-            '<button type="button" class="checkout-btn" style="margin-top:8px;" id="loadGroupToCartBtn">Ortak Sepeti Onaylamaya Geç →</button></div>'
-          : '<div style="font-size:12px;color:var(--sub);">Aktif ortak sepet boş.</div>') +
-          '<button type="button" style="border:none;background:none;color:var(--sub);font-weight:700;cursor:pointer;padding:6px;" data-close-sheet="groupSheet">Kapat</button>';
       }
 
       function openConfirmSheet(createdOrders) {
@@ -4097,13 +3748,7 @@
         const adminZoneClosed = !!(br && typeof br.isZoneClosed === 'function' && (br.isZoneClosed(state.district) || br.isZoneClosed(activeAddrDist)));
         return { minOrder:Number(s?.minOrder || 0), deliveryFee:Math.round(Number(s?.deliveryFee || 0) * mult), zoneClosed:adminZoneClosed, zoneName:state.district !== 'all' ? state.district : activeAddrDist };
       }
-      function allDistrictsForCity() {
-        const base = new Set(['Merkez', 'Mir 7', 'Parahat', 'Köşi', 'Bagyr', 'Änew', 'Berzengi']);
-        STORES.filter(s => !state.city || !s.city || s.city === state.city).forEach(s => {
-          (s.deliveryZones || []).forEach(z => { if (z && z.name) base.add(z.name); });
-        });
-        return [...base];
-      }
+
       function isProductAvailable(p) {
         if (!p || p.archived === true || p.showOnStorefront === false || p.inStock === false) return false;
         if (p.stockQty !== null && p.stockQty !== undefined && Number(p.stockQty) <= 0) return false;
@@ -4301,14 +3946,14 @@
         const secObj = SECTORS.find(x => x.id === resolveStoreSector(s)) || SECTORS[5];
         const tooFar = isStoreTooFar(s), km = storeDistanceKm(s);
         const isFav = state.favStores.includes(s.id);
-        const etaTxt = esc(s.eta || '30–40 dk') + (extraMin ? ' (+' + extraMin + ' dk)' : '');
+        const etaTxt = esc(s.eta || '30–40 dk') + (extraMin ? ' +' + extraMin + ' dk' : '');
         const descTxt = s.desc ? esc(s.desc) : esc(secObj.label);
         const metaRight = (km !== null ? (' · ' + km + ' km') : '') + (zt.minOrder > 0 ? (' · Min. ' + fmt(zt.minOrder)) : '');
 
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delBadgeHtml = isFreeDel
-          ? '<span class="sc-free-pill">Ücretsiz</span>'
-          : '<span class="sc-fee-pill">' + fmt(zt.deliveryFee) + '</span>';
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
+          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
 
         const coverContent = s.coverUrl
           ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />'
@@ -4330,7 +3975,7 @@
           '<div class="sc-body-clean">' +
             '<div class="sc-title-row">' +
               '<div class="sc-title-left"><strong class="sc-name">' + esc(s.name) + '</strong></div>' +
-              '<span class="sc-rate">' + starFilled() + '<span>' + esc(rv.avg) + '</span>' + (revCnt ? '<small>(' + revCnt + ')</small>' : '') + '</span>' +
+              '<span class="sc-rate">' + starFilled() + '<span>' + esc(rv.avg) + '</span>' + (revCnt ? '<small>· ' + revCnt + '</small>' : '') + '</span>' +
             '</div>' +
             '<div class="sc-desc-line">' + descTxt + '</div>' +
             '<div class="sc-foot-row">' +
@@ -4374,16 +4019,12 @@
         const stores = visibleStores(false);
         const openCount = visibleStores(true).filter(s => getStoreStatus(s).canOrder && !isStoreTooFar(s)).length;
         const lastOrd = ALL_ORDERS.find(o => state.myOrderCodes.includes(o.code));
-        const dueRems = state.reminders.filter(r => !r.paused && Date.now() >= r.nextAt);
         const flashProds = PRODUCTS.filter(p => isProductAvailable(p) && p.flashPrice && p.flashUntil && new Date(p.flashUntil).getTime() > Date.now());
         const curSec = SECTORS.find(x => x.id === state.sector) || SECTORS[0];
-        const gsCart = cartGroups(), cartCnt = gsCart.reduce((a,g)=>a+g.count, 0);
         const subCats = state.sector !== 'all' ? (SECTOR_SUBCATS[state.sector] || []) : [];
-        const hasFlt = state.fltFreeDel || state.fltMin30 || state.fltRating45 || state.fltDiscount || state.fltFavOnly || state.sortBy !== 'smart';
 
         return '<div class="fade-in">' +
           (state.qrTable ? '<div class="table-qr-banner"><span style="display:inline-flex;align-items:center;gap:7px;">' + ico('utensils') + esc(state.qrTable) + ' — Salon QR Siparişi</span><button type="button" class="hero-btn" id="exitQrBtn">Çık</button></div>' : '') +
-          dueRems.slice(0,1).map(r => '<div class="alert-card"><strong style="display:flex;align-items:center;gap:6px;">' + ico('bell','ic-sm') + ' Hatırlatma: ' + esc(r.title) + '</strong><div style="display:flex;gap:6px;"><button type="button" class="hero-btn" data-rem-confirm="' + r.id + '">Dükkana Git</button><button type="button" class="section-link" data-rem-snooze="' + r.id + '">Ertele</button></div></div>').join('') +
           (state.sector === 'all' ? (() => {
             const LAUNCH_BANNERS = [
               {
@@ -4455,7 +4096,7 @@
             '<div class="products-grid" style="margin-bottom:14px;">' + (PRODUCTS.filter(p => isProductAvailable(p) && resolveStoreSector(STORE_BY_ID[p.storeId]||{})===state.sector && (state.sectorSubCat==='all'||fuzzyMatch(state.sectorSubCat, (p.cat||'')+' '+p.title)) && matchesPriceRange(effectivePrice(p))).map(p=>productCardHtml(p,true)).join('') || '<div class="empty-box" style="grid-column:1/-1;">Bu filtrede ürün bulunamadı.</div>') + '</div>' : '') +
           (lastOrd && state.sector === 'all' ? '<div class="repeat-card"><div><div style="font-size:11px;color:var(--sub);">Son sipariş • ' + esc(lastOrd.storeName) + '</div><strong>' + fmt(lastOrd.total) + ' • ' + lastOrd.count + ' ürün</strong></div><button type="button" class="section-link" data-reorder="' + esc(lastOrd.code) + '">' + ico('repeat','ic-sm') + ' Tekrarla</button></div>' : '') +
           (state.sector === 'all' && flashProds.length ? '<div class="section-head"><h2 class="section-title">' + ico('bolt') + ' Süreli Fırsatlar</h2></div><div class="h-scroll">' + flashProds.slice(0,6).map(p => productCardHtml(p, true)).join('') + '</div>' : '') +
-          '<div class="section-head"><h2 class="section-title">' + esc(state.sector==='all'?'Öne Çıkan Dükkanlar':curSec.label) + ' <small style="color:var(--sub);font-weight:600;">(' + stores.length + ')</small></h2></div>' +
+          '<div class="section-head"><h2 class="section-title">' + esc(state.sector==='all'?'Öne Çıkan Dükkanlar':curSec.label) + ' <span class="cnt-num">' + stores.length + '</span></h2></div>' +
           (state.loading ? skeletonStoresHtml() : '<div class="stores-grid">' + (stores.length ? stores.map(storeCardHtml).join('') : '<div class="empty-box"><div class="empty-ic">' + ico('store','ic-lg') + '</div><strong>Bu filtrede dükkan bulunamadı</strong><div style="display:flex;gap:6px;"><button type="button" class="section-link" id="resetFiltersBtn">Filtreleri Temizle</button><button type="button" class="section-link on" id="openSuggestBtn">Dükkan Öner</button></div></div>') + '</div>') +
         '</div>';
       }
@@ -4472,35 +4113,43 @@
         const revs = REVIEWS.filter(r => r.storeId === s.id);
         const extraMin = (s.busyExtraMin || 0) + (s.weatherMode ? 15 : 0);
         const hrsTxt = todayHoursLabel(s);
+        const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
+        const delText = isFreeDel
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
+          : (s.freeDeliveryOver > 0 ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' ' + fmt(s.freeDeliveryOver) + '+ Ücretsiz</span>' : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>');
         const alts = (!st.canOrder || tooFar) ? visibleStores(true).filter(x => x.id !== s.id && resolveStoreSector(x) === resolveStoreSector(s) && getStoreStatus(x).canOrder && !isStoreTooFar(x)).slice(0, 3) : [];
 
         return '<div class="fade-in">' +
           (state.qrTable ? '<div class="table-qr-banner"><span style="display:inline-flex;align-items:center;gap:7px;">' + ico('utensils') + esc(state.qrTable) + ' — Salon Siparişi</span><button type="button" class="hero-btn" id="exitQrBtn">Çık</button></div>' : '') +
           '<div class="store-hero">' +
             '<div class="sh-cover" style="background:' + (s.coverUrl ? 'url(' + esc(s.coverUrl) + ')' : (s.grad || 'linear-gradient(135deg,#059669,#14b8a6)')) + ';">' +
-              '<button type="button" class="back-btn" style="background:rgba(255,255,255,.94);color:#111318;border:none;" data-back="true">' + ico('back','ic-sm') + ' Geri</button>' +
-              '<div style="display:flex;gap:6px;">' +
-                '<button type="button" class="sc-fav-btn" id="shareStoreBtn" aria-label="Paylaş">' + ico('share','ic-sm') + '</button>' +
+              '<button type="button" class="back-btn" style="background:rgba(255,255,255,.94);color:#111318;border:none;padding:5px 10px;font-size:11.5px;" data-back="true">' + ico('back','ic-sm') + ' Geri</button>' +
+              '<div style="display:flex;gap:6px;align-items:center;">' +
+                '<button type="button" class="sc-fav-btn" id="shareStoreBtn" style="width:28px;height:28px;" aria-label="Paylaş">' + ico('share','ic-sm') + '</button>' +
                 '<span class="sc-badge ' + (tooFar ? 'closed' : st.cls) + '">' + esc(tooFar ? 'Teslimat Dışı' : st.label) + '</span>' +
               '</div>' +
             '</div>' +
-            '<div class="sh-avatar">' + storeAvatarHtml(s) + '</div>' +
-            '<div class="sh-body">' +
-              (tooFar ? '<div class="far-banner">' + ico('alert','ic-sm') + ' ' + t('too_far') + (km ? ' (' + km + ' km)' : '') + '</div>' : '') +
-              (!st.canOrder && !tooFar && !state.qrTable ? '<div class="closed-banner">' + ico('alert','ic-sm') + ' Şu an sipariş kabul edilmiyor · ' + esc(st.label) + '</div>' : '') +
-              (s.announcement ? '<div class="ann-banner">' + ico('bell','ic-sm') + ' ' + esc(s.announcement) + '</div>' : '') +
-              (bakeLeft > 0 ? '<div class="ann-banner">' + ico('flame','ic-sm') + ' Fırından sıcak çıkışa ' + bakeLeft + ' dk kaldı.</div>' : '') +
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-                '<strong style="font-size:19px;letter-spacing:-.025em;">' + esc(s.name) + '</strong>' +
+            '<div class="sh-body-v2">' +
+              '<div class="sh-head-line">' +
+                '<div class="sh-ava-in">' + storeAvatarHtml(s) + '</div>' +
+                '<div class="sh-title-col">' +
+                  '<h1>' + esc(s.name) + '</h1>' +
+                  (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') +
+                '</div>' +
                 '<span class="sc-rate">' + starFilled() + '<span>' + esc(rv.avg) + '</span></span>' +
               '</div>' +
-              (s.desc ? '<div style="font-size:12.5px;color:var(--sub);">' + esc(s.desc) + '</div>' : '') +
-              '<div class="st-store-meta-row">' +
-                '<button type="button" class="st-hrs-btn" id="openHoursBtn">' + ico('clock','ic-sm') + ' ' + esc(hrsTxt) + ' ▾</button>' +
-                '<span class="sc-pill">' + ico('truck','ic-sm') + ' ' + esc(s.eta || '30–45 dk') + (extraMin ? ' (+' + extraMin + ' dk)' : '') + '</span>' +
-                (zt.minOrder > 0 ? '<span class="sc-pill">Min. ' + fmt(zt.minOrder) + '</span>' : '') +
-                (zt.deliveryFee === 0 ? '<span class="sc-pill free">Ücretsiz Teslimat</span>' : (s.freeDeliveryOver > 0 ? '<span class="sc-pill free">' + fmt(s.freeDeliveryOver) + '+ Ücretsiz</span>' : '<span class="sc-pill">Teslimat ' + fmt(zt.deliveryFee) + '</span>')) +
+              '<div class="sh-meta-line">' +
+                '<span class="sh-meta-left">' +
+                  ico('clock','ic-sm') + '<span>' + esc(s.eta || '30–45 dk') + (extraMin ? ' +' + extraMin + ' dk' : '') + '</span>' +
+                  (zt.minOrder > 0 ? '<span class="sh-meta-dot">·</span><span>Min. ' + fmt(zt.minOrder) + '</span>' : '') +
+                  '<span class="sh-meta-dot">·</span>' + delText +
+                '</span>' +
+                '<button type="button" class="sh-hrs-link" id="openHoursBtn">' + ico('clock','ic-sm') + ' ' + esc(hrsTxt) + ' ▾</button>' +
               '</div>' +
+              (tooFar ? '<div class="far-banner" style="padding:7px 10px;font-size:11.5px;">' + ico('alert','ic-sm') + ' ' + t('too_far') + (km ? ' · ' + km + ' km' : '') + '</div>' : '') +
+              (!st.canOrder && !tooFar && !state.qrTable ? '<div class="closed-banner" style="padding:7px 10px;font-size:11.5px;">' + ico('alert','ic-sm') + ' Şu an sipariş kabul edilmiyor · ' + esc(st.label) + '</div>' : '') +
+              (s.announcement ? '<div class="sh-note-slim">' + ico('bell','ic-sm') + ' ' + esc(s.announcement) + '</div>' : '') +
+              (bakeLeft > 0 ? '<div class="sh-note-slim">' + ico('flame','ic-sm') + ' Fırından sıcak çıkışa ' + bakeLeft + ' dk kaldı</div>' : '') +
             '</div>' +
           '</div>' +
           (alts.length ? '<div class="section-head" style="margin-top:4px;"><h3 class="section-title" style="font-size:14px;">Yakındaki Açık Alternatifler</h3></div><div class="stores-grid" style="margin-bottom:12px;">' + alts.map(storeCardHtml).join('') + '</div>' : '') +
@@ -4514,7 +4163,7 @@
           (state.storeTab === 'reviews'
             ? (revs.length ? '<div style="display:flex;flex-direction:column;gap:10px;">' + revs.map(r => '<div class="s-card"><div style="display:flex;justify-content:space-between;align-items:center;"><b>' + esc(r.customerName) + '</b><span style="color:#f59e0b;display:inline-flex;gap:2px;">' + starFilled().repeat(Math.min(5, Math.max(1, Number(r.rating || 5)))) + '</span></div><div style="font-size:13px;color:var(--ink2);">' + esc(r.comment) + '</div>' + (r.reply ? '<div style="color:var(--accent);font-size:12px;background:var(--soft);padding:8px 10px;border-radius:10px;">Yanıt: ' + esc(r.reply) + '</div>' : '') + '</div>').join('') + '</div>' : '<div class="acc-empty-slim"><div class="empty-ic">' + ico('star','ic-lg') + '</div><strong>Henüz değerlendirme yok</strong><span>İlk yorumu sipariş verdikten sonra siz yapabilirsiniz.</span></div>')
             : (cats.length > 2 ? '<div class="chips" style="margin-bottom:10px;">' + cats.map(c => '<button type="button" class="chip' + (state.storeCat === c ? ' active' : '') + '" data-st-cat="' + esc(c) + '">' + (c === 'all' ? 'Tümü' : esc(c)) + '</button>').join('') + '</div>' : '') +
-              '<div class="products-grid">' + (visItems.length ? visItems.map(p => productCardHtml(p, false)).join('') : '<div class="acc-empty-slim" style="grid-column:1/-1;"><strong>Ürün bulunamadı</strong><span>Arama kelimesini değiştirip tekrar deneyin.</span></div>') + '</div>') +
+              '<div class="products-grid">' + (visItems.length ? visItems.map(p => productCardHtml(p, false)).join('') : '<div class="acc-empty-slim" style="grid-column:1/-1;"><strong>Ürün bulunamadı</strong><span>' + (items.length ? 'Arama kelimesini değiştirip tekrar deneyin.' : 'Bu dükkanda henüz aktif ürün yok.') + '</span></div>') + '</div>') +
         '</div>';
       }
 
@@ -4629,6 +4278,11 @@
         const cardTpls = ['Doğum günün kutlu olsun, nice mutlu yıllara!','Yıldönümümüz kutlu olsun, seni seviyorum.','Yeni işinde / evinde başarılar ve mutluluklar dilerim.','Geçmiş olsun, en kısa zamanda sağlığına kavuşman dileğiyle.'];
         const quickNotes = ['Zili çalma', 'Kapıya bırak', 'POS cihazı getir', 'Aramadan bırak'];
         const flatItems = gs.flatMap(g => g.items);
+        const autoName = a.name || state.profile.name || state.otpUser?.name || (state.qrTable ? (state.qrTable + ' Misafiri') : '');
+        const autoPhone = a.phone || state.profile.phone || state.otpUser?.phone || '';
+        const hasAddr = !!a.address;
+        const cNoteVal = state.courierNote || '';
+        const cNoteParts = cNoteVal.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 
         return '<div class="flow-shell fade-in">' +
           '<div class="pg-head">' +
@@ -4640,19 +4294,20 @@
           '<form id="checkoutForm" class="flow-grid">' +
             '<div class="flow-sheet">' +
               '<div class="flow-sec">' +
-                '<div class="flow-sec-head">' +
-                  '<span class="flow-sec-title">Teslimat</span>' +
-                  (!state.qrTable ? '<span class="co-inline-links"><button type="button" class="co-link-btn" id="chkGpsBtn">' + ico('pin','ic-sm') + ' Konumum</button><button type="button" class="co-link-btn" id="chkAddrBookBtn">Adres Defteri</button></span>' : '') +
-                '</div>' +
-                '<div class="pay-row">' +
-                  '<div class="field"><label>Ad Soyad *</label><input id="cName" required value="' + esc(a.name || state.otpUser?.name || (state.qrTable ? (state.qrTable + ' Misafiri') : '')) + '" placeholder="Adınız Soyadınız" /></div>' +
-                  '<div class="field"><label>Telefon *</label><input id="cPhone" ' + (state.qrTable ? '' : 'required ') + 'value="' + esc(a.phone || state.otpUser?.phone || '') + '" placeholder="65 12 34 56" /></div>' +
-                '</div>' +
+                '<div class="flow-sec-head"><span class="flow-sec-title">Teslimat</span></div>' +
                 (!state.qrTable ?
-                  '<div class="co-city-row">' +
-                    '<div class="co-city-field">' + ico('pin','ic-sm') + '<input id="cCity" list="sargaCitiesList" required value="' + esc(state.city) + '" placeholder="Şehir" /></div>' +
-                    '<div class="field" style="flex:1;min-width:200px;"><input id="cAddress" required value="' + esc(a.address || '') + '" placeholder="Mahalle, sokak, bina ve daire *" /></div>' +
-                  '</div>' : '') +
+                  '<button type="button" class="co-addr-card' + (hasAddr ? '' : ' empty') + '" id="chkAddrBookBtn">' +
+                    '<span class="co-addr-ic">' + ico('pin','ic-sm') + '</span>' +
+                    '<span class="co-addr-txt">' +
+                      '<span class="co-addr-lbl" style="display:block;">' + (hasAddr ? (esc(a.label || 'Adresim') + ' · ' + esc(a.city || state.city)) : 'Teslimat Adresi Seç') + '</span>' +
+                      '<span class="co-addr-val" style="display:block;">' + (hasAddr ? esc(a.address) : 'Adres defterinden kayıtlı adres seçin veya ekleyin') + '</span>' +
+                    '</span>' +
+                    '<span class="co-addr-chg">' + (hasAddr ? 'Değiştir' : 'Seç') + '</span>' +
+                  '</button>' : '') +
+                '<div class="pay-row">' +
+                  '<div class="field"><label>Ad Soyad *</label><input id="cName" required value="' + esc(autoName) + '" placeholder="Adınız Soyadınız" /></div>' +
+                  '<div class="field"><label>Telefon *</label><input id="cPhone" ' + (state.qrTable ? '' : 'required ') + 'value="' + esc(autoPhone) + '" placeholder="65 12 34 56" /></div>' +
+                '</div>' +
               '</div>' +
 
               '<div class="flow-sec">' +
@@ -4679,10 +4334,17 @@
 
               (!state.qrTable ?
                 '<div class="flow-sec">' +
-                  '<div class="flow-sec-head"><span class="flow-sec-title">Kurye Notu</span><span class="flow-sec-sub">İsteğe bağlı</span></div>' +
-                  '<div class="field"><input id="cCourierNote" type="text" placeholder="Kapı tarifi veya kuryeye not..." />' +
-                    '<div class="co-note-chips">' + quickNotes.map(lbl => '<button type="button" class="co-note-chip" data-add-cnote="' + esc(lbl) + '">' + esc(lbl) + '</button>').join('') + '</div>' +
-                  '</div>' +
+                  '<details class="co-note-fold"' + (cNoteVal ? ' open' : '') + '>' +
+                    '<summary>' +
+                      '<span class="co-note-head-l"><span class="flow-sec-title">Kurye Notu</span>' + (cNoteVal ? '<span class="co-note-prev">· ' + esc(cNoteVal) + '</span>' : '') + '</span>' +
+                      '<span class="co-note-add-btn"><span class="cn-open">+ Ekle</span><span class="cn-close">Gizle</span></span>' +
+                    '</summary>' +
+                    '<div class="co-note-body">' +
+                      '<div class="field"><input id="cCourierNote" type="text" value="' + esc(cNoteVal) + '" placeholder="Kapı tarifi veya kuryeye not..." />' +
+                        '<div class="co-note-chips">' + quickNotes.map(lbl => '<button type="button" class="co-note-chip' + (cNoteParts.includes(lbl.toLowerCase()) ? ' on' : '') + '" data-add-cnote="' + esc(lbl) + '">' + esc(lbl) + '</button>').join('') + '</div>' +
+                      '</div>' +
+                    '</div>' +
+                  '</details>' +
                   '<div class="co-tip-line">' +
                     '<span style="font-size:12.5px;font-weight:700;color:var(--ink2);">Kurye bahşişi</span>' +
                     '<div class="co-tip-pills">' + [0, 5, 10, 20].map(v => '<button type="button" class="co-tip-pill' + (state.courierTip === v ? ' on' : '') + '" data-tip="' + v + '">' + (v === 0 ? 'Yok' : ('+' + v + ' m.')) + '</button>').join('') + '</div>' +
@@ -4746,7 +4408,7 @@
             box = document.createElement('div');
             box.id = 'checkoutErrBox';
             box.style.cssText = 'background:var(--danger-soft);color:var(--danger);border:1px solid rgba(220,38,38,.3);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;';
-            if (subBtn) form.insertBefore(box, subBtn); else form.appendChild(box);
+            if (subBtn && subBtn.parentElement) subBtn.parentElement.insertBefore(box, subBtn); else form.appendChild(box);
           }
           box.textContent = msg;
         };
@@ -4756,9 +4418,21 @@
         try {
           const name = ($('cName')?.value || '').trim();
           const phone = ($('cPhone')?.value || '').trim() || '—';
-          const address = state.qrTable ? ('Salon — ' + state.qrTable) : ($('cAddress')?.value || '').trim();
-          const typedCity = ($('cCity')?.value || '').trim();
-          if (typedCity && typedCity !== state.city) setManualCity(typedCity);
+          const actAddr = activeAddress();
+          const address = state.qrTable ? ('Salon — ' + state.qrTable) : String(actAddr.address || '').trim();
+          if (!state.qrTable && !address) {
+            showErr('Lütfen adres defterinden teslimat adresi seçin.');
+            openAddrSheet('addr');
+            return;
+          }
+          if (name || (phone && phone !== '—')) {
+            state.profile = { ...state.profile, name: name || state.profile.name || '', phone: (phone && phone !== '—') ? phone : (state.profile.phone || '') };
+            saveJSON(K.PROFILE, state.profile);
+            if (state.addresses[state.activeAddrIdx]) {
+              state.addresses[state.activeAddrIdx] = { ...state.addresses[state.activeAddrIdx], name: state.profile.name, phone: state.profile.phone };
+              saveJSON(K.ADDRS, state.addresses);
+            }
+          }
 
           const allGs = cartGroups();
           const gs = state.checkoutStoreId ? allGs.filter(g => g.store.id === state.checkoutStoreId) : allGs;
@@ -4860,7 +4534,7 @@
           if (state.checkoutStoreId) {
             for (const k in state.cart) { const p = PRODUCT_BY_ID[state.cart[k].productId]; if (p && p.storeId === state.checkoutStoreId) delete state.cart[k]; }
           } else { state.cart = {}; }
-          state.checkoutStoreId = null; state.cartOrderNote = ''; state.appliedCoupon = null; state.useWallet = false;
+          state.checkoutStoreId = null; state.cartOrderNote = ''; state.courierNote = ''; state.appliedCoupon = null; state.useWallet = false;
           if (state.refBy && !localStorage.getItem('sm_ref_rewarded')) {
             state.couponBalance += 15; localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
             localStorage.setItem('sm_ref_rewarded', '1');
@@ -4928,7 +4602,7 @@
       function renderAccountRail() {
         const rail = $('accountRail'); if (!rail) return;
         const a = activeAddress();
-        const userName = a.name || state.otpUser?.name || 'Hesabım';
+        const userName = a.name || state.profile.name || state.otpUser?.name || 'Hesabım';
         const initials = userName.trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'HS';
         const myOrders = ALL_ORDERS.filter(o => state.myOrderCodes.includes(o.code));
         const activeCoupons = COUPONS.filter(c => c.active !== false && (!c.expiresAt || new Date(c.expiresAt).getTime() >= Date.now()));
@@ -4969,7 +4643,7 @@
 
       function renderAccount() {
         const a = activeAddress();
-        const userName = a.name || state.otpUser?.name || 'Misafir Kullanıcı';
+        const userName = a.name || state.profile.name || state.otpUser?.name || 'Misafir Kullanıcı';
         const initials = userName.trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'SG';
         const myOrders = ALL_ORDERS.filter(o => state.myOrderCodes.includes(o.code));
         const activeCoupons = COUPONS.filter(c => c.active !== false && (!c.expiresAt || new Date(c.expiresAt).getTime() >= Date.now()));
@@ -5024,7 +4698,7 @@
                 '<div class="acc-ava-sm">' + esc(initials) + '</div>' +
                 '<div style="min-width:0;">' +
                   '<div class="acc-name-lg">' + esc(userName) + '</div>' +
-                  '<div class="acc-sub-sm">' + (state.otpUser ? esc(state.otpUser.phone) : (a.phone || 'Misafir hesap')) + '</div>' +
+                  '<div class="acc-sub-sm">' + (state.otpUser ? esc(state.otpUser.phone) : (a.phone || state.profile.phone || 'Misafir hesap')) + '</div>' +
                 '</div>' +
               '</div>' +
               '<button type="button" class="acc-edit-pill" id="accEditProfBtn">Düzenle</button>' +
@@ -5086,32 +4760,51 @@
               (state.sector !== 'all' && (state.sectorSubCat !== 'all' || state.priceRange !== 'all') ?
                 '<div class="products-grid" style="margin-bottom:14px;">' + (PRODUCTS.filter(p => isProductAvailable(p) && resolveStoreSector(STORE_BY_ID[p.storeId]||{})===state.sector && (state.sectorSubCat==='all'||fuzzyMatch(state.sectorSubCat, (p.cat||'')+' '+p.title)) && matchesPriceRange(effectivePrice(p))).map(p=>productCardHtml(p,true)).join('') || '<div class="empty-box" style="grid-column:1/-1;">Bu filtrede ürün bulunamadı.</div>') + '</div>'
               : '') +
-              '<div class="section-head"><h2 class="section-title">' + ico(curSec.ic) + ' ' + esc(state.sector==='all'?(state.city+' Dükkanları'):(curSec.label+' Dükkanları')) + ' (' + stores.length + ')</h2></div>' +
+              '<div class="section-head"><h2 class="section-title">' + ico(curSec.ic) + ' ' + esc(state.sector==='all'?(state.city+' Dükkanları'):(curSec.label+' Dükkanları')) + ' <span class="cnt-num">' + stores.length + '</span></h2></div>' +
               '<div class="stores-grid">' + (stores.length ? stores.map(storeCardHtml).join('') : '<div class="empty-box">Bu kategoride dükkan bulunamadı.</div>') + '</div></div>';
           },
           dept:()=>{
             const d=DEPTS.find(x=>x.id===state.activeId)||{name:'Kategori',ic:'store'};
             const list = visibleStores(true).filter(s=>(s.cats||[]).includes(state.activeId) || resolveStoreSector(s)===d.sec);
-            return '<div class="sub-header"><button type="button" class="back-btn" data-back="true">' + ico('back','ic-sm') + ' Geri</button><strong style="display:inline-flex;align-items:center;gap:6px;">'+ico(d.ic)+' '+esc(d.name)+' ('+list.length+')</strong></div>' +
+            return '<div class="sub-header"><button type="button" class="back-btn" data-back="true">' + ico('back','ic-sm') + ' Geri</button><strong style="display:inline-flex;align-items:center;gap:6px;">'+ico(d.ic)+' '+esc(d.name)+' <span class="cnt-num">'+list.length+'</span></strong></div>' +
               (state.activeId === 'hojalyk' ? '<button type="button" class="tool-row" id="openPaintCalcBtn" style="margin-bottom:12px;"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('calc') + '</span><span><b style="display:block;font-size:13px;">Nalbur Boya ve Malzeme Hesaplayıcı</b><small style="color:var(--sub);">Oda m² ölçüsüne göre boya, rulo ve bant hesapla</small></span></span>' + ico('plus','ic-sm') + '</button>' : '') +
               '<div class="stores-grid">'+(list.map(storeCardHtml).join('')||'<div class="empty-box">Bu kategoride dükkan yok.</div>')+'</div>';
           },
           store:renderStore,
           search:()=>{
             const q = state.searchQuery;
-            const filteredBase = visibleStores(true);
+            const filteredBase = visibleStores(true).filter(s => getStoreStatus(s).canOrder);
             const allowedIds = new Set(filteredBase.map(s => s.id));
-            const hasFlt = state.fltFreeDel || state.fltMin30 || state.fltRating45 || state.fltDiscount || state.fltFavOnly || state.sortBy !== 'smart';
-            const mStores = filteredBase.filter(s => fuzzyMatch(q, s.name+' '+s.desc));
-            const mProds = PRODUCTS.filter(p => isProductAvailable(p) && allowedIds.has(p.storeId) && fuzzyMatch(q, p.title+' '+(p.desc||'')+' '+(p.cat||'')));
-            return '<div class="sub-header"><button type="button" class="back-btn" data-back="true">' + ico('back','ic-sm') + ' Geri</button><strong>«'+esc(state.searchQuery)+'» ('+(mStores.length+mProds.length)+')</strong></div>' +
-              '<div class="quick-strip">' +
-                '<button type="button" class="q-pill' + (hasFlt?' on':'') + '" id="openFilterBtn">' + ico('filter','ic-sm') + ' Filtre & Sırala</button>' +
-                '<button type="button" class="q-pill' + (state.openOnly?' on':'') + '" id="openOnlyBtn">' + ico('check','ic-sm') + ' Sadece Açıklar</button>' +
-                '<button type="button" class="q-pill' + (state.nightOnly?' on':'') + '" id="nightBtn">' + ico('moon','ic-sm') + ' 7/24 Açık</button>' +
+            const mStores = filteredBase.filter(s => fuzzyMatch(q, s.name + ' ' + s.desc));
+            const mProds = PRODUCTS.filter(p => isProductAvailable(p) && allowedIds.has(p.storeId) && fuzzyMatch(q, p.title + ' ' + (p.desc || '') + ' ' + (p.cat || '')));
+            if (state._lastSearchQ !== q) {
+              state._lastSearchQ = q;
+              state.searchTab = mStores.length ? 'stores' : 'products';
+            }
+            const sTab = state.searchTab || 'stores';
+            const fltCnt = [state.fltFreeDel, state.fltMin30, state.fltRating45, state.fltDiscount, state.fltFavOnly, state.nightOnly, state.sortBy !== 'smart'].filter(Boolean).length;
+
+            return '<div class="fade-in">' +
+              '<div class="srch-bar">' +
+                '<div class="st-seg">' +
+                  '<button type="button" class="st-seg-btn' + (sTab === 'stores' ? ' on' : '') + '" data-srch-tab="stores">Dükkanlar · ' + mStores.length + '</button>' +
+                  '<button type="button" class="st-seg-btn' + (sTab === 'products' ? ' on' : '') + '" data-srch-tab="products">Ürünler · ' + mProds.length + '</button>' +
+                '</div>' +
+                '<button type="button" class="srch-flt-btn' + (fltCnt ? ' on' : '') + '" id="openFilterBtn">' + ico('filter','ic-sm') + ' Filtre' + (fltCnt ? '<span class="srch-flt-cnt">' + fltCnt + '</span>' : '') + '</button>' +
               '</div>' +
-              (mStores.length ? '<div class="section-head" style="margin-top:0;"><h3 class="section-title">Dükkanlar</h3></div><div class="stores-grid" style="margin-bottom:12px;">'+mStores.map(storeCardHtml).join('')+'</div>' : '') +
-              '<div class="products-grid">'+(mProds.map(p=>productCardHtml(p,true)).join('')||(!mStores.length?'<div class="empty-box" style="grid-column:1/-1;">Sonuç bulunamadı.<button type="button" class="section-link" id="openInqBtn">' + ico('camera','ic-sm') + ' Dükkana Sor</button></div>':''))+'</div>';
+              '<div class="srch-quick-row">' +
+                '<button type="button" class="srch-q-chip' + (state.fltFreeDel ? ' on' : '') + '" data-qflt="free">Ücretsiz Teslimat</button>' +
+                '<button type="button" class="srch-q-chip' + (state.fltRating45 ? ' on' : '') + '" data-qflt="rate">4.5+ Puan</button>' +
+                '<button type="button" class="srch-q-chip' + (state.fltDiscount ? ' on' : '') + '" data-qflt="disc">İndirimli</button>' +
+              '</div>' +
+              (sTab === 'stores'
+                ? (mStores.length
+                    ? '<div class="stores-grid">' + mStores.map(storeCardHtml).join('') + '</div>'
+                    : '<div class="acc-empty-slim"><strong>Eşleşen açık dükkan yok</strong><span>' + (mProds.length ? 'Ürünler sekmesinde ' + mProds.length + ' sonuç var.' : 'Farklı bir kelime veya filtre deneyin.') + '</span></div>')
+                : (mProds.length
+                    ? '<div class="products-grid">' + mProds.map(p => productCardHtml(p, true)).join('') + '</div>'
+                    : '<div class="acc-empty-slim"><strong>Eşleşen ürün yok</strong><span>' + (mStores.length ? 'Dükkanlar sekmesinde ' + mStores.length + ' sonuç var.' : 'Farklı bir kelime veya filtre deneyin.') + '</span></div>')) +
+            '</div>';
           },
           cart:renderCart, checkout:renderCheckout, orders:renderOrders, account:renderAccount
         };
@@ -5207,6 +4900,7 @@
         state.searchQuery = '';
         $('searchClearBtn').classList.remove('visible');
         $('searchDrop')?.classList.remove('open');
+        $('topBar')?.classList.remove('search-open');
         if (state.view === 'search') goTab('home');
       });
       $('mobSearchBtn')?.addEventListener('click', () => {
@@ -5236,8 +4930,8 @@
       function openAddrSheet(startTab) {
         const a = activeAddress();
         if ($('aCity')) $('aCity').value = state.city || '';
-        if ($('aName')) $('aName').value = a.name || state.otpUser?.name || '';
-        if ($('aPhone')) $('aPhone').value = a.phone || state.otpUser?.phone || '';
+        if ($('aName')) $('aName').value = a.name || state.profile.name || state.otpUser?.name || '';
+        if ($('aPhone')) $('aPhone').value = a.phone || state.profile.phone || state.otpUser?.phone || '';
         if ($('aStreet')) $('aStreet').value = a.street || a.address || '';
         if ($('aBldg')) $('aBldg').value = a.bldg || '';
         if ($('aFlat')) $('aFlat').value = a.flat || '';
@@ -5307,15 +5001,9 @@
           toast('Uygulama güncel · zorla yenilemek için tekrar dokun');
           return;
         }
-        if (el('#tlInqBtn')) { $('toolsSheet').classList.remove('open'); $('inqStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''); $('inqSheet').classList.add('open'); return; }
-        if (el('#tlCmpBtn')) {
-          $('toolsSheet').classList.remove('open');
-          const stp = PRODUCTS.filter(p=>isProductAvailable(p) && /süt|su|ekmek|elma|pilav|ampul|gül/i.test(p.title)).sort((a,b)=>effectivePrice(a)-effectivePrice(b));
-          $('compareList').innerHTML = stp.map(p=>'<div style="display:flex;justify-content:space-between;padding:9px 11px;background:var(--soft);border-radius:10px;"><span><b>'+esc(p.title)+'</b> <small style="color:var(--sub);">('+esc((STORE_BY_ID[p.storeId]||{}).name||'')+')</small></span><strong style="color:var(--accent2);">'+fmt(effectivePrice(p))+'</strong></div>').join('') || '<div class="empty-box">Karşılaştırılacak ürün yok.</div>';
-          $('compareSheet').classList.add('open'); return;
-        }
+        if (el('#tlPushBtn')) { requestWebPushPermission(); return; }
+        if (el('#tlPwaBtn')) { $('toolsSheet').classList.remove('open'); $('pwaGuideSheet').classList.add('open'); return; }
         if (el('#copyRefBtn')) { shareDeepLink('Sarga Davet', location.origin + location.pathname + '?ref=' + state.profile.refCode); return; }
-        if (el('[data-open-prod]')) { const pid = el('[data-open-prod]').getAttribute('data-open-prod'); $('toolsSheet').classList.remove('open'); state.activeProdId = pid; state.selOpts=[]; state.selWeight=1; renderProductSheet(pid); $('productSheet').classList.add('open'); }
       });
       $('aCity')?.addEventListener('change', e => {
         const v = e.target.value.trim();
@@ -5326,10 +5014,13 @@
         const nm = ($('aName')?.value || '').trim(), ph = ($('aPhone')?.value || '').trim();
         state.profile = {
           ...state.profile,
+          name: nm || state.profile.name || '',
+          phone: ph || state.profile.phone || '',
           birthday: $('accBdayInp')?.value || '',
           pet: $('accPetSelect')?.value || ''
         };
         saveJSON(K.PROFILE, state.profile);
+        if (!isProfTab) sessionStorage.setItem('sarga_addr_manual_sess', '1');
 
         if (isProfTab) {
           if (state.addresses.length) {
@@ -5372,24 +5063,6 @@
         $('addrSheet').classList.remove('open');
         toast('Adres kaydedildi · ' + state.city);
         renderView(false);
-      });
-
-      $('saveRemBtn').addEventListener('click', () => {
-        if (!$('remConsent').checked) { toast('Lütfen onay kutucuğunu işaretleyin'); return; }
-        const title = $('remTitle').value.trim(); if (!title) { toast('Ürün adı yazın'); return; }
-        const days = Number($('remFreq').value || 7);
-        state.reminders.unshift({ id:Date.now(), title, storeId:$('remStore').value, days, nextAt:Date.now(), paused:false });
-        saveJSON(K.REMS, state.reminders); $('remSheet').classList.remove('open'); toast('Hatırlatıcı oluşturuldu'); renderView(false);
-      });
-
-      $('sendInqBtn').addEventListener('click', async () => {
-        const msg = $('inqMsg').value.trim(); if (!msg) { toast('Sorunuzu yazın'); return; }
-        let photo = ''; if ($('inqFile').files[0]) photo = await fileToDataUrl($('inqFile').files[0]);
-        const rec = { id:Date.now(), storeId:$('inqStore').value, customerName:$('inqPhone').value.trim()||'Müşteri', customerPhone:$('inqPhone').value.trim()||'', message:msg, photoUrl:photo, createdAt:Date.now() };
-        const allInq = loadJSON(K.INQUIRIES, []); allInq.unshift(rec); saveJSON(K.INQUIRIES, allInq);
-        if (sb && navigator.onLine) await sb.from('product_inquiries').insert([{ store_id:rec.storeId, customer_name:rec.customerName, customer_phone:rec.customerPhone, message:rec.message, photo_url:rec.photoUrl }]).catch(() => {});
-        notifyPanels();
-        $('inqSheet').classList.remove('open'); $('inqMsg').value=''; toast('Talebiniz dükkana iletildi');
       });
 
       $('submitTicketBtn').addEventListener('click', async () => {
@@ -5464,13 +5137,6 @@
           }
           addToCart(state.activeProdId, [...state.selOpts], state.selWeight, 1); $('productSheet').classList.remove('open'); toast('Sepete eklendi'); return;
         }
-        if (e.target.id === 'pdAddGroupBtn' && state.groupCode) {
-          const p = PRODUCT_BY_ID[state.activeProdId], who = (state.addresses[0]?.name) || 'Arkadaş';
-          const items = [...((state.groupCart&&state.groupCart.items)||[]), { id:p.id, title:p.title, price:effectivePrice(p), qty:1, who }];
-          state.groupCart = { code:state.groupCode, store_id:p.storeId, items };
-          if (sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:p.storeId, host_name:who, items, status:'open' }]).catch(() => {});
-          $('productSheet').classList.remove('open'); toast('Ortak sepete eklendi');
-        }
       });
       $('productSheet').addEventListener('click', e => { if (e.target.id === 'productSheet') $('productSheet').classList.remove('open'); });
 
@@ -5489,10 +5155,7 @@
         if (el('[data-fav-store]') || el('[data-fav-prod]') || el('[data-q-inc]') || el('[data-q-dec]') || el('#shareStoreBtn')) return;
         if (el('#exitQrBtn')) { state.qrTable = ''; state.orderType = 'delivery'; renderView(false); return; }
         if (el('#heroGpsBtn') || el('#chkGpsBtn')) { detectGpsLocation(false); return; }
-        if (el('#openToolsBtn2') || el('#openToolsBtn3')) { renderToolsSheet(); $('toolsSheet').classList.add('open'); return; }
-        if (el('#secMoreBtn')) { state.secPage2 = !state.secPage2; renderView(false); return; }
         if (el('[data-sector]')) { state.sector = el('[data-sector]').getAttribute('data-sector'); state.sectorSubCat = 'all'; state.priceRange = 'all'; renderView(false); return; }
-        if (el('#openOnlyBtn')) { state.openOnly = !state.openOnly; renderView(false); return; }
         if (el('[data-lb-nav]')) {
           const tr = $('launchTrack');
           if (tr) {
@@ -5521,7 +5184,6 @@
           }
           return;
         }
-        if (el('#nightBtn')) { state.nightOnly = !state.nightOnly; renderView(false); return; }
         if (el('#resetFiltersBtn')) {
           state.sector = 'all'; state.sectorSubCat = 'all'; state.priceRange = 'all';
           state.district = 'all'; state.openOnly = false; state.nightOnly = false;
@@ -5529,18 +5191,6 @@
           state.fltRating45 = false; state.fltDiscount = false; state.fltFavOnly = false;
           renderView(false); return;
         }
-        if (el('#openRemBtn')) { $('remStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''); $('remSheet').classList.add('open'); return; }
-        if (el('#openInqBtn') || el('#openStoreInqBtn')) { $('inqStore').innerHTML = STORES.map(s=>'<option value="'+esc(s.id)+'"'+(state.activeId===s.id?' selected':'')+'>'+esc(s.name)+'</option>').join(''); $('inqSheet').classList.add('open'); return; }
-        if (el('#openApplyBtn')) { $('applySheet').classList.add('open'); return; }
-        if (el('#copyRefBtn')) { navigator.clipboard?.writeText(state.profile.refCode); toast('Davet kodu kopyalandı: '+state.profile.refCode); return; }
-        if (el('#openCompareBtn')) {
-          const stp = PRODUCTS.filter(p=>isProductAvailable(p) && /süt|su|ekmek|elma|pilav|ampul|gül/i.test(p.title)).sort((a,b)=>effectivePrice(a)-effectivePrice(b));
-          $('compareList').innerHTML = stp.map(p=>'<div style="display:flex;justify-content:space-between;padding:9px 11px;background:var(--soft);border-radius:10px;"><span><b>'+esc(p.title)+'</b> <small style="color:var(--sub);">('+esc((STORE_BY_ID[p.storeId]||{}).name||'')+')</small></span><strong style="color:var(--accent2);">'+fmt(effectivePrice(p))+'</strong></div>').join('') || '<div class="empty-box">Karşılaştırılacak ürün yok.</div>';
-          $('compareSheet').classList.add('open'); return;
-        }
-        if (el('[data-rem-confirm]')) { const r=state.reminders.find(x=>String(x.id)===el('[data-rem-confirm]').getAttribute('data-rem-confirm')); if(r){ r.nextAt=Date.now()+r.days*86400000; saveJSON(K.REMS,state.reminders); go('store', r.storeId); } return; }
-        if (el('[data-rem-snooze]')) { const r=state.reminders.find(x=>String(x.id)===el('[data-rem-snooze]').getAttribute('data-rem-snooze')); if(r){ r.nextAt=Date.now()+86400000; saveJSON(K.REMS,state.reminders); toast('Yarına ertelendi'); renderView(false); } return; }
-        if (el('[data-rem-stop]')) { state.reminders=state.reminders.filter(x=>String(x.id)!==el('[data-rem-stop]').getAttribute('data-rem-stop')); saveJSON(K.REMS,state.reminders); toast('Hatırlatıcı durduruldu'); renderView(false); return; }
         if (el('[data-diet]')) { state.dietFilter = el('[data-diet]').getAttribute('data-diet'); renderView(false); return; }
         if (el('[data-open-dept]')) { go('dept', el('[data-open-dept]').getAttribute('data-open-dept')); return; }
         if (el('[data-open-store]')) { const id = el('[data-open-store]').getAttribute('data-open-store'); trackRecentStore(id); go('store', id); return; }
@@ -5552,7 +5202,7 @@
         if (el('[data-l-inc]')) { const k = el('[data-l-inc]').getAttribute('data-l-inc'); const ln = state.cart[k]; if (ln) addToCart(ln.productId, ln.options, ln.weight, 1); return; }
         if (el('[data-l-dec]')) { const k = el('[data-l-dec]').getAttribute('data-l-dec'); const ln = state.cart[k]; if (ln) addToCart(ln.productId, ln.options, ln.weight, -1); return; }
         if (el('#applyCpBtn')) {
-          const code = ($('cpInp').value||'').trim().toUpperCase(), ph = (state.addresses[0]?.phone||'').replace(/\D/g,'');
+          const code = ($('cpInp').value||'').trim().toUpperCase(), ph = (activeAddress().phone || state.profile.phone || state.otpUser?.phone || '').replace(/\D/g,'');
           const cp = COUPONS.find(x => x.code.toUpperCase() === code && x.active !== false);
           if (!cp) { toast('Geçersiz kupon kodu'); return; }
           if (cp.expiresAt && new Date(cp.expiresAt).getTime() < Date.now()) { toast('Kupon süresi doldu'); return; }
@@ -5561,17 +5211,11 @@
           state.appliedCoupon = cp; toast('Kupon uygulandı'); renderView(false); return;
         }
         if (el('[data-go-checkout]')) { state.checkoutStoreId = null; go('checkout'); return; }
-        if (el('[data-otype]')) { state.orderType = el('[data-otype]').getAttribute('data-otype'); renderView(false); return; }
         if (el('[data-pay]')) { state.payMethod = el('[data-pay]').getAttribute('data-pay'); renderView(false); return; }
         if (el('[data-tip]')) { state.courierTip = Number(el('[data-tip]').getAttribute('data-tip')); renderView(false); return; }
-        if (el('[data-add-note]')) { const inp = $('cNote'); if (inp) { const txt = el('[data-add-note]').getAttribute('data-add-note'); inp.value = inp.value ? (inp.value + ', ' + txt) : txt; } return; }
         if (el('[data-ticket]')) { $('tkCode').value = el('[data-ticket]').getAttribute('data-ticket'); $('ticketSheet').classList.add('open'); return; }
         if (el('[data-rate]')) { const o=ALL_ORDERS.find(x=>x.code===el('[data-rate]').getAttribute('data-rate')); if(o){state.rateOrderCode=o.code;state.rateStars=5;state.rateCourierStars=5;state.rateProdStars={};renderStarsPicker();renderCourierAndProdRatings(o);$('rateStoreName').textContent=o.storeName;$('rateSheet').classList.add('open');} return; }
         if (el('[data-reorder]')) { const o=ALL_ORDERS.find(x=>x.code===el('[data-reorder]').getAttribute('data-reorder')); if(o){o.items.forEach(i=>{if(PRODUCT_BY_ID[i.id] && isProductAvailable(PRODUCT_BY_ID[i.id]))addToCart(i.id,i.options||[],1,i.qty);});goTab('cart');} return; }
-        if (el('#createGroupBtn')) { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, items:[] }; if(sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', host_name:state.addresses[0]?.name||'Arkadaş', items:[], status:'open' }]).catch(()=>{}); toast('Ortak sepet oluşturuldu: ' + state.groupCode); renderView(false); return; }
-        if (el('#joinGroupBtn')) { const c = prompt('Arkadaşınızın Grup kodunu yazın (örn: GRP-1234):'); if(c){ state.groupCode=c.trim().toUpperCase(); await syncSupabase(); renderView(false); } return; }
-        if (el('#copyGroupLinkBtn')) { const u = location.origin + location.pathname + '?group=' + state.groupCode; navigator.clipboard?.writeText(u); toast('Ortak sepet linki kopyalandı'); return; }
-        if (el('#loadGroupToCartBtn') && state.groupCart) { (state.groupCart.items||[]).forEach(i => { if (PRODUCT_BY_ID[i.id]) addToCart(i.id, [], 1, i.qty); }); goTab('cart'); }
       });
 
 function renderSavedAddrList() {
@@ -5802,39 +5446,60 @@ function renderSavedAddrList() {
       $('aHousing')?.addEventListener('change', e => { const h = e.target.value === 'house'; $('aptFields').style.display = h?'none':'grid';$('houseFields').style.display = h?'grid':'none'; });
       $('sendOtpBtn')?.addEventListener('click', async () => { const ph = ($('otpPhoneInp').value||'').trim(); if (ph.length < 6) { toast('Geçerli telefon girin'); return; } state.pendingOtpCode = String(Math.floor(100000+Math.random()*900000)); if (sb && navigator.onLine) { try { await sb.auth.signInWithOtp({ phone: ph }); } catch {} } $('otpVerifyRow').style.display = 'flex'; toast('Kod gönderildi (Demo: ' + state.pendingOtpCode + ')'); });
       $('verifyOtpBtn')?.addEventListener('click', () => { const c = ($('otpCodeInp').value||'').trim(), ph = ($('otpPhoneInp').value||'').trim(); if (!c || (state.pendingOtpCode && c !== state.pendingOtpCode)) { toast('Kod hatalı'); return; } state.otpUser = { phone:ph, name:($('aName').value||'').trim()||'Üye', verifiedAt:Date.now() }; saveJSON(K.OTP_USER, state.otpUser); $('otpStatusBadge').textContent = 'Doğrulandı: ' + ph; $('otpVerifyRow').style.display = 'none'; toast('Telefon doğrulandı'); });
-      $('savedAddrList')?.addEventListener('click', e => { const el = s => e.target.closest(s); if (el('[data-del-addr]')) { state.addresses.splice(+el('[data-del-addr]').getAttribute('data-del-addr'), 1); state.activeAddrIdx = 0; saveJSON(K.ADDRS, state.addresses); renderSavedAddrList(); updateLocationUi(); return; } if (el('[data-pick-addr]')) { state.activeAddrIdx = +el('[data-pick-addr]').getAttribute('data-pick-addr'); localStorage.setItem(K.ACTIVE_ADDR_IDX, String(state.activeAddrIdx)); renderSavedAddrList(); updateLocationUi(); renderView(false); toast('Adres seçildi'); } });
-
-      // Araçlar, Filtre, Listeler, Boya, Ortak, Dükkan Önerme, Onay & Puanlama Olayları
-      $('toolsSheet').addEventListener('click', e => {
+      $('savedAddrList')?.addEventListener('click', e => {
         const el = s => e.target.closest(s);
-        if (el('#tlListsBtn')) { $('toolsSheet').classList.remove('open'); renderListsSheet(); $('listsSheet').classList.add('open'); }
-        else if (el('#tlPaintBtn')) { $('toolsSheet').classList.remove('open'); renderPaintCalcSheet(20); $('paintCalcSheet').classList.add('open'); }
-        else if (el('#tlSuggestBtn')) { $('toolsSheet').classList.remove('open'); $('suggestStoreSheet').classList.add('open'); }
-        else if (el('#tlPushBtn')) { requestWebPushPermission(); }
-        else if (el('#tlPwaBtn')) { $('toolsSheet').classList.remove('open'); $('pwaGuideSheet').classList.add('open'); }
+        if (el('[data-del-addr]')) {
+          state.addresses.splice(+el('[data-del-addr]').getAttribute('data-del-addr'), 1);
+          state.activeAddrIdx = 0; saveJSON(K.ADDRS, state.addresses);
+          renderSavedAddrList(); updateLocationUi(); renderBottomNav(); renderView(false); return;
+        }
+        if (el('[data-pick-addr]')) {
+          state.activeAddrIdx = +el('[data-pick-addr]').getAttribute('data-pick-addr');
+          localStorage.setItem(K.ACTIVE_ADDR_IDX, String(state.activeAddrIdx));
+          sessionStorage.setItem('sarga_addr_manual_sess', '1');
+          const picked = activeAddress();
+          if (picked.city) { state.city = picked.city; localStorage.setItem('sm_city_v7', state.city); }
+          renderSavedAddrList(); updateLocationUi(); renderBottomNav(); renderView(false);
+          $('addrSheet').classList.remove('open');
+          toast('Adres seçildi: ' + (picked.label || state.city));
+        }
       });
+
       $('filterSheet')?.addEventListener('click', e => {
         if (e.target.id === 'filterSheet') { $('filterSheet').classList.remove('open'); return; }
-        if (e.target.id === 'fltResetBtn') { state.sortBy='smart'; state.fltFreeDel=state.fltMin30=state.fltRating45=state.fltDiscount=state.fltFavOnly=false; $('filterSheet').classList.remove('open'); renderView(false); return; }
-        if (e.target.id === 'fltApplyBtn') { state.sortBy=$('fltSortSel').value; state.fltFreeDel=$('fltFreeChk').checked; state.fltMin30=$('fltMin30Chk').checked; state.fltRating45=$('fltRate45Chk').checked; state.fltDiscount=$('fltDiscChk').checked; state.fltFavOnly=$('fltFavChk').checked; $('filterSheet').classList.remove('open'); renderView(false); }
-      });
-      $('listsSheet')?.addEventListener('click', e => {
-        if (e.target.id === 'listsSheet' || e.target.closest('[data-close-sheet="listsSheet"]')) { $('listsSheet').classList.remove('open'); return; }
-        const el = s => e.target.closest(s);
-        if (e.target.id === 'createListBtn') { const nm = ($('newListName').value||'').trim(); if (!nm) return; state.customLists.unshift({ id:'cl_'+Date.now(), name:nm, items:[] }); saveJSON(K.CUSTOM_LISTS, state.customLists); renderListsSheet(); return; }
-        if (el('[data-list-del]')) { state.customLists = state.customLists.filter(x=>x.id!==el('[data-list-del]').getAttribute('data-list-del')); saveJSON(K.CUSTOM_LISTS, state.customLists); renderListsSheet(); return; }
-        if (el('[data-list-push]')) { const lid = el('[data-list-push]').getAttribute('data-list-push'), lst = state.customLists.find(x=>x.id===lid), sel = document.querySelector('[data-list-prod="'+lid+'"]'); if (lst && sel && sel.value) { const ex = lst.items.find(i=>i.id===sel.value); if (ex) ex.qty++; else lst.items.push({ id:sel.value, qty:1 }); saveJSON(K.CUSTOM_LISTS, state.customLists); renderListsSheet(); } return; }
-        if (el('[data-list-addall]')) { const lst = state.customLists.find(x=>x.id===el('[data-list-addall]').getAttribute('data-list-addall')); if (lst) { lst.items.forEach(i => { if (PRODUCT_BY_ID[i.id]) addToCart(i.id, [], 1, i.qty); }); $('listsSheet').classList.remove('open'); toast(lst.name + ' sepete eklendi'); goTab('cart'); } }
+        const sortBtn = e.target.closest('[data-flt-sort]');
+        if (sortBtn) {
+          $('filterSheetBody')?.querySelectorAll('[data-flt-sort]').forEach(b => b.classList.remove('on'));
+          sortBtn.classList.add('on');
+          return;
+        }
+        const togBtn = e.target.closest('[data-flt-tog]');
+        if (togBtn) {
+          const on = togBtn.classList.toggle('on');
+          const lbl = togBtn.textContent.trim();
+          togBtn.innerHTML = (on ? ico('check','ic-sm') + ' ' : '') + esc(lbl);
+          return;
+        }
+        if (e.target.id === 'fltResetBtn') {
+          state.sortBy = 'smart';
+          state.fltFreeDel = state.fltMin30 = state.fltRating45 = state.fltDiscount = state.fltFavOnly = state.nightOnly = state.openOnly = false;
+          $('filterSheet').classList.remove('open'); renderView(false); return;
+        }
+        if (e.target.id === 'fltApplyBtn') {
+          const actSort = $('filterSheetBody')?.querySelector('[data-flt-sort].on');
+          state.sortBy = actSort ? actSort.getAttribute('data-flt-sort') : 'smart';
+          const isOn = k => !!$('filterSheetBody')?.querySelector('[data-flt-tog="' + k + '"].on');
+          state.fltFreeDel = isOn('free');
+          state.fltRating45 = isOn('rating45');
+          state.fltDiscount = isOn('discount');
+          state.fltMin30 = isOn('min30');
+          state.fltFavOnly = isOn('fav');
+          state.nightOnly = isOn('night');
+          $('filterSheet').classList.remove('open'); renderView(false);
+        }
       });
       $('paintCalcSheet')?.addEventListener('input', e => { if (e.target.id === 'paintM2Inp') renderPaintCalcSheet(e.target.value); });
       $('paintCalcSheet')?.addEventListener('click', e => { if (e.target.id === 'paintCalcSheet' || e.target.closest('[data-close-sheet="paintCalcSheet"]')) { $('paintCalcSheet').classList.remove('open'); return; } const b = e.target.closest('[data-calc-add]'); if (b) { addToCart(b.getAttribute('data-calc-add'), [], 1, 1); toast('Sepete eklendi'); } });
-      $('groupSheet')?.addEventListener('click', async e => {
-        if (e.target.id === 'groupSheet' || e.target.closest('[data-close-sheet="groupSheet"]')) { $('groupSheet').classList.remove('open'); return; }
-        if (e.target.id === 'createGroupBtn') { state.groupCode = 'GRP-' + Math.floor(1000+Math.random()*8999); state.groupCart = { code:state.groupCode, store_id:STORES[0]?.id||'altyn_sac', items:[] }; if(sb && navigator.onLine) await sb.from('group_carts').upsert([{ code:state.groupCode, store_id:state.groupCart.store_id, host_name:activeAddress().name||'Arkadaş', items:[], status:'open' }]).catch(()=>{}); renderGroupSheet(); toast('Ortak sepet açıldı: ' + state.groupCode); return; }
-        if (e.target.id === 'joinGroupBtn') { const c = prompt('Grup kodunu yazın (örn: GRP-1234):'); if (c) { state.groupCode = c.trim().toUpperCase(); await syncSupabase(); renderGroupSheet(); } return; }
-        if (e.target.id === 'copyGroupLinkBtn') { shareDeepLink('Ortak Sepet', location.origin + location.pathname + '?group=' + state.groupCode); return; }
-        if (e.target.id === 'loadGroupToCartBtn' && state.groupCart) { (state.groupCart.items||[]).forEach(i => { if (PRODUCT_BY_ID[i.id]) addToCart(i.id, [], 1, i.qty); }); $('groupSheet').classList.remove('open'); goTab('cart'); }
-      });
       $('submitSuggestBtn')?.addEventListener('click', async () => {
         const nm = ($('sgName').value||'').trim(), area = ($('sgArea').value||'').trim(); if (!nm || !area) { toast('Dükkan adı ve semt yazın'); return; }
         const list = loadJSON(K.SUGGESTIONS, []); list.unshift({ id:Date.now(), name:nm, area, sector:$('sgSec').value, city:state.city, ts:Date.now() }); saveJSON(K.SUGGESTIONS, list);
@@ -5849,6 +5514,9 @@ function renderSavedAddrList() {
       $('appView').addEventListener('input', e => {
         if (e.target.id === 'storeSearchInp') { state.storeSearch = e.target.value; renderView(false); setTimeout(() => { const i = $('storeSearchInp'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 10); }
         else if (e.target.id === 'cartNoteInp') { state.cartOrderNote = e.target.value; }
+        else if (e.target.id === 'cCourierNote') { state.courierNote = e.target.value; }
+        else if (e.target.id === 'cName') { state.profile.name = e.target.value; saveJSON(K.PROFILE, state.profile); }
+        else if (e.target.id === 'cPhone') { state.profile.phone = e.target.value; saveJSON(K.PROFILE, state.profile); }
       });
       $('appView').addEventListener('change', e => {
         if (e.target.id === 'cCity') { setManualCity(e.target.value); return; }
@@ -5865,18 +5533,23 @@ function renderSavedAddrList() {
         if (el('[data-q-inc]')) { e.stopPropagation(); addToCart(el('[data-q-inc]').getAttribute('data-q-inc'), [], 1, 1); return; }
         if (el('[data-q-dec]')) { e.stopPropagation(); const snap = JSON.parse(JSON.stringify(state.cart)); addToCart(el('[data-q-dec]').getAttribute('data-q-dec'), [], 1, -1); if (!Object.keys(state.cart).length) showUndoBar('Sepet boşaldı', snap); return; }
         if (el('#openFilterBtn')) { openFilterSheet(); return; }
+        if (el('[data-srch-tab]')) { state.searchTab = el('[data-srch-tab]').getAttribute('data-srch-tab'); renderView(false); return; }
+        if (el('[data-qflt]')) {
+          const k = el('[data-qflt]').getAttribute('data-qflt');
+          if (k === 'free') state.fltFreeDel = !state.fltFreeDel;
+          else if (k === 'rate') state.fltRating45 = !state.fltRating45;
+          else if (k === 'disc') state.fltDiscount = !state.fltDiscount;
+          renderView(false); return;
+        }
         if (el('[data-acc-tab]')) { state.accountTab = el('[data-acc-tab]').getAttribute('data-acc-tab'); renderBottomNav(); renderView(false); return; }
         if (el('#accEditProfBtn')) { openAddrSheet('profile'); return; }
-        if (el('#accSaveExtrasBtn')) { saveAccountExtras(); return; }
         if (el('#accCopyRefBox')) { shareDeepLink('Sarga Davet', location.origin + location.pathname + '?ref=' + state.profile.refCode); return; }
         if (el('[data-acc-apply]')) { const code = el('[data-acc-apply]').getAttribute('data-acc-apply'), cp = COUPONS.find(x => x.code.toUpperCase() === code.toUpperCase() && x.active !== false); if (cp) { state.appliedCoupon = cp; toast('Kupon sepete uygulandı: ' + cp.code); renderBottomNav(); renderView(false); } return; }
         if (el('#openHoursBtn')) { openHoursSheet(state.activeId); return; }
         if (el('#openPaintCalcBtn')) { renderPaintCalcSheet(20); $('paintCalcSheet').classList.add('open'); return; }
         if (el('#openSuggestBtn')) { setPartnerTab('suggest'); $('applySheet').classList.add('open'); return; }
-        if (el('#openGroupFromCartBtn') || el('#openGroupFromOrdersBtn')) { renderGroupSheet(); $('groupSheet').classList.add('open'); return; }
         if (el('#chkAddrBookBtn')) { openAddrSheet('addr'); return; }
         if (el('#shareStoreBtn')) { const s = STORE_BY_ID[state.activeId]; if (s) shareDeepLink(s.name, location.origin + location.pathname + '?store=' + encodeURIComponent(s.id)); return; }
-        if (el('[data-go-cart-bar]')) { goTab('cart'); return; }
         if (el('[data-subcat]')) { state.sectorSubCat = el('[data-subcat]').getAttribute('data-subcat'); renderView(false); return; }
         if (el('[data-prange]')) { state.priceRange = el('[data-prange]').getAttribute('data-prange'); renderView(false); return; }
         if (el('#clearCartBtn')) { const snap = JSON.parse(JSON.stringify(state.cart)); state.cart = {}; saveJSON(K.CART, {}); renderBottomNav(); renderView(false); showUndoBar('Sepet temizlendi', snap); return; }
@@ -5892,6 +5565,7 @@ function renderSavedAddrList() {
             if (idx >= 0) { parts.splice(idx, 1); btn.classList.remove('on'); }
             else { parts.push(txt); btn.classList.add('on'); }
             inp.value = parts.join(', ');
+            state.courierNote = inp.value;
           }
           return;
         }
@@ -6035,15 +5709,6 @@ function renderSavedAddrList() {
           });
         });
       }
-      function saveAccountExtras() {
-     const bdayEl = $('accBdayInp'), petEl = $('accPetSelect');
-     if (!bdayEl || !petEl) return;
-     state.profile = { ...state.profile, birthday: bdayEl.value || '', pet: petEl.value || '' };
-     saveJSON(K.PROFILE, state.profile);
-     toast('Profil bilgileri kaydedildi');
-     renderAccountRail();
-   }
-
    document.querySelectorAll('.sheet-overlay').forEach(ov => {
      const card = ov.querySelector('.sheet-card');
      if (!card) return;

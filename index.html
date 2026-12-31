@@ -2469,10 +2469,12 @@
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis
     }
     .sq-st-foot{
-      display:flex;align-items:center;justify-content:space-between;gap:5px;
+      display:flex;align-items:center;justify-content:space-between;gap:4px;
       margin-top:3px;padding-top:6px;border-top:1px solid var(--border);
-      font-size:10.5px;color:var(--sub);font-weight:600
+      font-size:10px;color:var(--sub);font-weight:600;white-space:nowrap
     }
+    .sq-st-foot .sc-free-pill,.sq-st-foot .sc-fee-pill{padding:2.5px 6.5px!important;gap:3.5px;font-size:10px!important}
+    .sq-st-foot .sc-free-pill .ic,.sq-st-foot .sc-fee-pill .ic{width:13.5px;height:13.5px}
 
     /* Kare & Kibar Kuponlu / Fırsatlı Ürün Kartı */
     .sq-prod-card{
@@ -4107,7 +4109,7 @@
 
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delBadgeHtml = isFreeDel
-          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
           : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
 
         const coverContent = s.coverUrl
@@ -4190,7 +4192,7 @@
         const isFav = state.favStores.includes(s.id);
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delHtml = isFreeDel
-          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
           : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
         return '<article class="sq-store-card" data-open-store="' + esc(s.id) + '">' +
           '<div class="sq-st-media" style="background:' + (s.grad || 'linear-gradient(135deg,#c8281c,#f59e0b)') + ';">' +
@@ -4398,8 +4400,8 @@
         const hrsTxt = todayHoursLabel(s);
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delText = isFreeDel
-          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
-          : (s.freeDeliveryOver > 0 ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' ' + fmt(s.freeDeliveryOver) + '+ Ücretsiz</span>' : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>');
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
+          : (s.freeDeliveryOver > 0 ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' ' + fmt(s.freeDeliveryOver) + '+ Teslimat ' + fmt(0) + '</span>' : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>');
         const alts = (!st.canOrder || tooFar) ? visibleStores(true).filter(x => x.id !== s.id && resolveStoreSector(x) === resolveStoreSector(s) && getStoreStatus(x).canOrder && !isStoreTooFar(x)).slice(0, 3) : [];
 
         return '<div class="fade-in">' +

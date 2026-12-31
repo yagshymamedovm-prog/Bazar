@@ -2403,13 +2403,21 @@
       font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
       display:inline-flex;align-items:center;gap:7px
     }
-    .hm-rail-sub{font-size:11.5px;font-weight:600;color:var(--sub)}
+    .hm-rail-more{
+      width:30px;height:30px;border-radius:50%;flex-shrink:0;
+      border:1px solid var(--border-hi);background:var(--card);color:var(--ink);
+      display:inline-flex;align-items:center;justify-content:center;
+      cursor:pointer;box-shadow:0 2px 6px rgba(17,19,24,.05)
+    }
+    .hm-rail-more:hover{background:var(--soft)}
     .hm-rail-wrap{position:relative}
     .hm-rail{
-      display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x proximity;
+      display:flex;gap:11px;overflow-x:auto;
+      scroll-snap-type:x proximity;scroll-padding-inline:2px;
       scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
       padding:2px 2px 6px
     }
+    .hm-rail::after{content:"";flex:0 0 2px}
     .hm-rail-nav{
       display:none;position:absolute;right:-6px;top:44%;transform:translateY(-50%);z-index:4;
       width:34px;height:34px;border-radius:50%;
@@ -2506,7 +2514,13 @@
     @media(max-width:767px){
       .hm-rail-sec{margin:8px 0 14px}
       .hm-rail-title{font-size:15.5px}
-      .hm-rail{margin:0 -14px;padding:2px 14px 6px;gap:10px}
+      .hm-rail-more{width:28px;height:28px}
+      .hm-rail{
+        margin:0 -14px;width:calc(100% + 28px);
+        padding:2px 14px 6px;gap:10px;
+        scroll-padding-inline:14px
+      }
+      .hm-rail::after{flex:0 0 4px}
       .sq-store-card{flex:0 0 172px;width:172px}
       .sq-st-media{height:102px}
       .sq-prod-card{flex:0 0 146px;width:146px}
@@ -4201,63 +4215,63 @@
         '</article>';
       }
 
+      function getRailItems(rail) {
+        const openStores = visibleStores(true).filter(s => getStoreStatus(s).canOrder && !isStoreTooFar(s));
+        const activeCouponStoreIds = new Set(COUPONS.filter(c => c.active !== false && c.storeId).map(c => c.storeId));
+        const secMatch = s => !rail.sector || rail.sector === 'all' || resolveStoreSector(s) === rail.sector;
+        const scopedStores = openStores.filter(secMatch);
+        const scopedIds = new Set(scopedStores.map(s => s.id));
+
+        if (rail.type === 'products') {
+          let list = PRODUCTS.filter(p => isProductAvailable(p) && scopedIds.has(p.storeId));
+          if (Array.isArray(rail.ids) && rail.ids.length) {
+            const idSet = new Set(rail.ids);
+            list = list.filter(p => idSet.has(p.id));
+          } else if (rail.filter === 'only_coupons') {
+            list = list.filter(p => activeCouponStoreIds.has(p.storeId));
+          } else if (rail.filter === 'discount_products') {
+            list = list.filter(p => p.oldPrice || p.flashPrice || p.promoRule);
+          } else if (rail.filter === 'coupon_deals') {
+            list = list.filter(p => p.deal || p.oldPrice || p.flashPrice || p.promoRule || activeCouponStoreIds.has(p.storeId));
+          }
+          return list;
+        }
+
+        let list = [...scopedStores];
+        if (Array.isArray(rail.ids) && rail.ids.length) {
+          const idSet = new Set(rail.ids);
+          list = list.filter(s => idSet.has(s.id));
+        } else if (rail.filter === 'free_delivery') {
+          list = list.filter(s => getZoneTerms(s).deliveryFee === 0 || s.firstOrderFree);
+        } else if (rail.filter === 'fast') {
+          list = list.sort((a, b) => parseEtaMin(a.eta) - parseEtaMin(b.eta));
+        } else if (rail.filter === 'high_rating') {
+          list = list.filter(s => Number(storeReviewStats(s.id, s.rating).avg) >= 4.7);
+        }
+        return list;
+      }
+
       function renderHomeRails() {
         const rails = getHomeRailsConfig();
-        const openStores = visibleStores(true).filter(s => getStoreStatus(s).canOrder && !isStoreTooFar(s));
-        const openIds = new Set(openStores.map(s => s.id));
-        const activeCouponStoreIds = new Set(COUPONS.filter(c => c.active !== false && c.storeId).map(c => c.storeId));
-        const hasGlobalCoupon = COUPONS.some(c => c.active !== false && !c.storeId);
-
         return rails.map((rail, idx) => {
           const rid = 'hmRail_' + (rail.id || idx);
+          const allItems = getRailItems(rail);
+          if (!allItems.length) return '';
           const lim = Math.max(2, Math.min(20, Number(rail.limit || 10)));
-          const secMatch = s => !rail.sector || rail.sector === 'all' || resolveStoreSector(s) === rail.sector;
-          const scopedStores = openStores.filter(secMatch);
-          const scopedIds = new Set(scopedStores.map(s => s.id));
-          let cardsHtml = '';
-          let count = 0;
+          const shown = allItems.slice(0, lim);
+          const showMoreBtn = allItems.length > 5;
+          const cardsHtml = rail.type === 'products'
+            ? shown.map(squareProdCardHtml).join('')
+            : shown.map(squareStoreCardHtml).join('');
 
-          if (rail.type === 'products') {
-            let list = PRODUCTS.filter(p => isProductAvailable(p) && scopedIds.has(p.storeId));
-            if (Array.isArray(rail.ids) && rail.ids.length) {
-              const idSet = new Set(rail.ids);
-              list = list.filter(p => idSet.has(p.id));
-            } else if (rail.filter === 'only_coupons') {
-              list = list.filter(p => activeCouponStoreIds.has(p.storeId));
-            } else if (rail.filter === 'discount_products') {
-              list = list.filter(p => p.oldPrice || p.flashPrice || p.promoRule);
-            } else if (rail.filter === 'coupon_deals') {
-              list = list.filter(p => p.deal || p.oldPrice || p.flashPrice || p.promoRule || activeCouponStoreIds.has(p.storeId));
-            }
-            list = list.slice(0, lim);
-            count = list.length;
-            cardsHtml = list.map(squareProdCardHtml).join('');
-          } else {
-            let list = [...scopedStores];
-            if (Array.isArray(rail.ids) && rail.ids.length) {
-              const idSet = new Set(rail.ids);
-              list = list.filter(s => idSet.has(s.id));
-            } else if (rail.filter === 'free_delivery') {
-              list = list.filter(s => getZoneTerms(s).deliveryFee === 0 || s.firstOrderFree);
-            } else if (rail.filter === 'fast') {
-              list = list.sort((a, b) => parseEtaMin(a.eta) - parseEtaMin(b.eta));
-            } else if (rail.filter === 'high_rating') {
-              list = list.filter(s => Number(storeReviewStats(s.id, s.rating).avg) >= 4.7);
-            }
-            list = list.slice(0, lim);
-            count = list.length;
-            cardsHtml = list.map(squareStoreCardHtml).join('');
-          }
-
-          if (!count) return '';
           return '<section class="hm-rail-sec">' +
             '<div class="hm-rail-head">' +
-              '<h2 class="hm-rail-title">' + esc(rail.title) + ' <span class="cnt-num">' + count + '</span></h2>' +
-              (rail.subtitle ? '<span class="hm-rail-sub">' + esc(rail.subtitle) + '</span>' : '') +
+              '<h2 class="hm-rail-title">' + esc(rail.title) + '</h2>' +
+              (showMoreBtn ? '<button type="button" class="hm-rail-more" data-open-rail="' + esc(rail.id || idx) + '" aria-label="Tümünü gör"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>' : '') +
             '</div>' +
             '<div class="hm-rail-wrap">' +
               '<div class="hm-rail" id="' + esc(rid) + '">' + cardsHtml + '</div>' +
-              '<button type="button" class="hm-rail-nav" data-rail-nav="' + esc(rid) + '" aria-label="İleri"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>' +
+              (shown.length > 3 ? '<button type="button" class="hm-rail-nav" data-rail-nav="' + esc(rid) + '" aria-label="İleri"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>' : '') +
             '</div>' +
           '</section>';
         }).join('');
@@ -5018,6 +5032,17 @@
               (state.activeId === 'hojalyk' ? '<button type="button" class="tool-row" id="openPaintCalcBtn" style="margin-bottom:12px;"><span style="display:flex;align-items:center;gap:11px;"><span class="tool-ic">' + ico('calc') + '</span><span><b style="display:block;font-size:13px;">Nalbur Boya ve Malzeme Hesaplayıcı</b><small style="color:var(--sub);">Oda m² ölçüsüne göre boya, rulo ve bant hesapla</small></span></span>' + ico('plus','ic-sm') + '</button>' : '') +
               '<div class="stores-grid">'+(list.map(storeCardHtml).join('')||'<div class="empty-box">Bu kategoride dükkan yok.</div>')+'</div>';
           },
+          rail:()=>{
+            const rail = getHomeRailsConfig().find((r, i) => String(r.id || i) === String(state.activeId));
+            if (!rail) return renderHome();
+            const items = getRailItems(rail);
+            return '<div class="fade-in">' +
+              '<div class="sub-header"><button type="button" class="back-btn" data-back="true">' + ico('back','ic-sm') + ' Geri</button><strong>' + esc(rail.title) + '</strong></div>' +
+              (rail.type === 'products'
+                ? '<div class="products-grid">' + (items.length ? items.map(p => productCardHtml(p, true)).join('') : '<div class="empty-box" style="grid-column:1/-1;">Bu koleksiyonda aktif ürün yok.</div>') + '</div>'
+                : '<div class="stores-grid">' + (items.length ? items.map(storeCardHtml).join('') : '<div class="empty-box">Bu koleksiyonda açık dükkan yok.</div>') + '</div>') +
+            '</div>';
+          },
           store:renderStore,
           search:()=>{
             const q = state.searchQuery;
@@ -5058,7 +5083,10 @@
         };
         document.body.dataset.view = state.view;
         $('appView').innerHTML = (map[state.view] || renderHome)();
-        if (top) window.scrollTo(0, 0);
+        if (top) {
+          window.scrollTo(0, 0);
+          document.querySelectorAll('.hm-rail').forEach(r => { r.scrollLeft = 0; });
+        }
       }
 
       function applyLang() {
@@ -5450,6 +5478,7 @@
         }
         if (el('[data-diet]')) { state.dietFilter = el('[data-diet]').getAttribute('data-diet'); renderView(false); return; }
         if (el('[data-open-dept]')) { go('dept', el('[data-open-dept]').getAttribute('data-open-dept')); return; }
+        if (el('[data-open-rail]')) { go('rail', el('[data-open-rail]').getAttribute('data-open-rail')); return; }
         if (el('[data-open-store]')) { const id = el('[data-open-store]').getAttribute('data-open-store'); trackRecentStore(id); go('store', id); return; }
         if (el('[data-go-stores]')) { goTab('stores'); return; }
         if (el('[data-back]')) { back(); return; }

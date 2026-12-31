@@ -2379,17 +2379,139 @@
       font-size:10.5px!important;line-height:1!important
     }
     .sc-fee-pill{
-      background:rgba(255,59,48,.055);color:var(--ink2);font-weight:750!important;
-      border:1px solid rgba(255,59,48,.14)
+      background:var(--soft);color:var(--sub);font-weight:700!important;
+      border:1px solid var(--border)
     }
     body.dark .sc-fee-pill{
-      background:rgba(255,77,66,.12);border-color:rgba(255,77,66,.22)
+      background:var(--soft);color:var(--sub);border-color:var(--border)
     }
     .sc-free-pill .ic,.sc-fee-pill .ic{
       width:15px;height:15px;stroke-width:1.95;vertical-align:0;
       transform:translateY(-0.5px)
     }
-    .sc-fee-pill .ic{color:var(--accent);opacity:.85}
+    .sc-fee-pill .ic{color:var(--sub);opacity:.85}
+
+    /* =========================================================================
+     * SARGA v3.3 — YATAY KARE VİTRİN ŞERİTLERİ (ADMİN YÖNETİMLİ HOME RAILS)
+     * ========================================================================= */
+    .hm-rail-sec{margin:10px 0 16px;position:relative}
+    .hm-rail-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin:0 2px 9px
+    }
+    .hm-rail-title{
+      font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
+      display:inline-flex;align-items:center;gap:7px
+    }
+    .hm-rail-sub{font-size:11.5px;font-weight:600;color:var(--sub)}
+    .hm-rail-wrap{position:relative}
+    .hm-rail{
+      display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x proximity;
+      scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+      padding:2px 2px 6px
+    }
+    .hm-rail-nav{
+      display:none;position:absolute;right:-6px;top:44%;transform:translateY(-50%);z-index:4;
+      width:34px;height:34px;border-radius:50%;
+      border:1px solid var(--border-hi);background:var(--card);color:var(--ink);
+      box-shadow:0 6px 18px rgba(17,19,24,.14);cursor:pointer;
+      align-items:center;justify-content:center
+    }
+    .hm-rail-nav:hover{background:var(--soft);transform:translateY(-50%) scale(1.05)}
+    @media(min-width:768px){.hm-rail-nav{display:inline-flex}}
+
+    /* Kare & Kibar Dükkan Kartı (Yatay Şerit İçin) */
+    .sq-store-card{
+      flex:0 0 186px;width:186px;scroll-snap-align:start;
+      background:var(--card);border:1px solid var(--border);border-radius:18px;
+      overflow:hidden;cursor:pointer;box-shadow:var(--sh);
+      display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease
+    }
+    .sq-store-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+    .sq-st-media{
+      position:relative;width:100%;height:112px;overflow:hidden;
+      background-size:cover;background-position:center
+    }
+    .sq-st-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .sq-st-media::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(17,19,24,.06) 0%,transparent 48%,rgba(17,19,24,.28) 100%);
+      pointer-events:none
+    }
+    .sq-st-eta{
+      position:absolute;left:8px;bottom:8px;z-index:2;
+      background:rgba(255,255,255,.94);color:#111318;
+      font-size:10.5px;font-weight:800;padding:3px 7.5px;border-radius:999px;
+      box-shadow:0 2px 8px rgba(0,0,0,.14)
+    }
+    body.dark .sq-st-eta{background:rgba(20,22,29,.92);color:#f9fafb}
+    .sq-st-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px}
+    .sq-st-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+    .sq-st-name{
+      font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sq-st-rate{
+      display:inline-flex;align-items:center;gap:2.5px;flex-shrink:0;
+      font-size:11px;font-weight:800;color:var(--ink)
+    }
+    .sq-st-rate svg{width:11px;height:11px;color:#e59400;fill:#e59400;stroke:#e59400}
+    .sq-st-sub{
+      font-size:11px;color:var(--sub);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sq-st-foot{
+      display:flex;align-items:center;justify-content:space-between;gap:5px;
+      margin-top:3px;padding-top:6px;border-top:1px solid var(--border);
+      font-size:10.5px;color:var(--sub);font-weight:600
+    }
+
+    /* Kare & Kibar Kuponlu / Fırsatlı Ürün Kartı */
+    .sq-prod-card{
+      flex:0 0 156px;width:156px;scroll-snap-align:start;
+      background:var(--card);border:1px solid var(--border);border-radius:18px;
+      padding:8px;box-shadow:var(--sh);
+      display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+      transition:transform .18s ease
+    }
+    .sq-prod-card:hover{transform:translateY(-2px)}
+    .sq-pr-thumb{
+      position:relative;width:100%;height:96px;border-radius:12px;overflow:hidden;
+      background:var(--soft);border:1px solid var(--border);cursor:pointer;
+      display:flex;align-items:center;justify-content:center
+    }
+    .sq-pr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .sq-pr-tag{
+      position:absolute;top:6px;left:6px;z-index:2;
+      background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;
+      padding:2.5px 7px;border-radius:999px;letter-spacing:.01em
+    }
+    .sq-pr-store{
+      font-size:10px;font-weight:650;color:var(--sub);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .sq-pr-title{
+      font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.25;cursor:pointer;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      min-height:31px
+    }
+    .sq-pr-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
+    .sq-pr-old{font-size:10px;color:var(--muted);text-decoration:line-through;line-height:1}
+    .sq-pr-price{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .sq-pr-add{
+      width:30px;height:30px;border-radius:10px;border:none;
+      background:var(--grad);color:#fff;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;flex-shrink:0
+    }
+    @media(max-width:767px){
+      .hm-rail-sec{margin:8px 0 14px}
+      .hm-rail-title{font-size:15.5px}
+      .hm-rail{margin:0 -14px;padding:2px 14px 6px;gap:10px}
+      .sq-store-card{flex:0 0 172px;width:172px}
+      .sq-st-media{height:102px}
+      .sq-prod-card{flex:0 0 146px;width:146px}
+      .sq-pr-thumb{height:88px}
+    }
     .checkout-btn .ic{vertical-align:0}
 
     /* Masaüstünde Sepet/Onay/Hesabım'da üst arama gizli -> Sağ & Sol kartlar birebir aynı hizada */
@@ -4015,6 +4137,126 @@
           '</div></article>';
       }
 
+      const DEFAULT_HOME_RAILS = [
+        { id:'rail_free_del', title:'Ücretsiz Teslimat', subtitle:'Teslimat ücreti ödemeden', type:'stores', filter:'free_delivery', ids:[], active:true },
+        { id:'rail_coupon_prods', title:'Kuponlu & Fırsatlı Ürünler', subtitle:'İndirimli ve kampanyalı seçimler', type:'products', filter:'coupon_deals', ids:[], active:true }
+      ];
+
+      function getHomeRailsConfig() {
+        const br = window.SARGA_BRIDGE;
+        const fromCfg = br && typeof br.getConfig === 'function' ? br.getConfig('home_rails') : null;
+        const fromCms = br && typeof br.getConfig === 'function' ? (br.getConfig('cms_pro')?.homeRails) : null;
+        const list = Array.isArray(fromCfg) && fromCfg.length ? fromCfg : (Array.isArray(fromCms) && fromCms.length ? fromCms : DEFAULT_HOME_RAILS);
+        return list.filter(r => r && r.active !== false);
+      }
+
+      function squareStoreCardHtml(s) {
+        const zt = getZoneTerms(s), rv = storeReviewStats(s.id, s.rating);
+        const isFav = state.favStores.includes(s.id);
+        const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
+        const delHtml = isFreeDel
+          ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Ücretsiz</span>'
+          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
+        return '<article class="sq-store-card" data-open-store="' + esc(s.id) + '">' +
+          '<div class="sq-st-media" style="background:' + (s.grad || 'linear-gradient(135deg,#c8281c,#f59e0b)') + ';">' +
+            (s.coverUrl ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />' : '') +
+            '<button type="button" class="sc-fav-btn' + (isFav ? ' on' : '') + '" style="position:absolute;top:7px;right:7px;width:24px;height:24px;" data-fav-store="' + esc(s.id) + '" aria-label="Favori"><svg class="ic ic-sm' + (isFav ? ' ic-heart-on' : '') + '" viewBox="0 0 24 24">' + ICONS.heart + '</svg></button>' +
+            '<span class="sq-st-eta">' + esc(s.eta || '25–35 dk') + '</span>' +
+          '</div>' +
+          '<div class="sq-st-body">' +
+            '<div class="sq-st-top">' +
+              '<strong class="sq-st-name">' + esc(s.name) + '</strong>' +
+              '<span class="sq-st-rate">' + starFilled() + esc(rv.avg) + '</span>' +
+            '</div>' +
+            '<div class="sq-st-sub">' + esc(s.desc || '') + '</div>' +
+            '<div class="sq-st-foot">' +
+              '<span>' + (zt.minOrder > 0 ? ('Min. ' + fmt(zt.minOrder)) : 'Limit yok') + '</span>' +
+              delHtml +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function squareProdCardHtml(p) {
+        const s = STORE_BY_ID[p.storeId] || { name:'Dükkan' };
+        const ep = effectivePrice(p);
+        const hasDisc = p.oldPrice || (p.flashPrice && p.flashUntil && new Date(p.flashUntil).getTime() > Date.now());
+        const tagTxt = p.promoRule === '3for2' ? '3 Al 2 Öde'
+          : (p.promoRule === '2nd50' ? '2.si %50'
+          : (hasDisc ? ('%' + Math.max(5, Math.round((1 - ep / Number(p.oldPrice || p.price)) * 100)) + ' İndirim') : 'Kuponlu'));
+        const direct = !hasCustomChoices(p);
+        return '<article class="sq-prod-card">' +
+          '<div>' +
+            '<div class="sq-pr-thumb" data-open-prod="' + esc(p.id) + '">' +
+              '<span class="sq-pr-tag">' + esc(tagTxt) + '</span>' +
+              productThumbHtml(p, s) +
+            '</div>' +
+            '<div class="sq-pr-store" style="margin-top:6px;">' + esc(s.name) + '</div>' +
+            '<div class="sq-pr-title" data-open-prod="' + esc(p.id) + '">' + esc(p.title) + '</div>' +
+          '</div>' +
+          '<div class="sq-pr-foot">' +
+            '<div>' + (hasDisc ? '<div class="sq-pr-old">' + fmt(p.oldPrice || p.price) + '</div>' : '') + '<div class="sq-pr-price">' + fmt(ep) + '</div></div>' +
+            '<button type="button" class="sq-pr-add" ' + (direct ? ('data-q-inc="' + esc(p.id) + '"') : ('data-open-prod="' + esc(p.id) + '"')) + ' aria-label="Sepete ekle">' + ico('plus','ic-sm') + '</button>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderHomeRails() {
+        const rails = getHomeRailsConfig();
+        const openStores = visibleStores(true).filter(s => getStoreStatus(s).canOrder && !isStoreTooFar(s));
+        const openIds = new Set(openStores.map(s => s.id));
+        const activeCouponStoreIds = new Set(COUPONS.filter(c => c.active !== false && c.storeId).map(c => c.storeId));
+        const hasGlobalCoupon = COUPONS.some(c => c.active !== false && !c.storeId);
+
+        return rails.map((rail, idx) => {
+          const rid = 'hmRail_' + (rail.id || idx);
+          let cardsHtml = '';
+          let count = 0;
+
+          if (rail.type === 'products') {
+            let list = PRODUCTS.filter(p => isProductAvailable(p) && openIds.has(p.storeId));
+            if (Array.isArray(rail.ids) && rail.ids.length) {
+              const idSet = new Set(rail.ids);
+              list = list.filter(p => idSet.has(p.id));
+            } else if (rail.filter === 'coupon_deals') {
+              list = list.filter(p => p.deal || p.oldPrice || p.flashPrice || p.promoRule || activeCouponStoreIds.has(p.storeId) || hasGlobalCoupon);
+            } else if (rail.filter === 'discount_products') {
+              list = list.filter(p => p.oldPrice || p.flashPrice || p.promoRule);
+            }
+            list = list.slice(0, 12);
+            count = list.length;
+            cardsHtml = list.map(squareProdCardHtml).join('');
+          } else {
+            let list = [...openStores];
+            if (Array.isArray(rail.ids) && rail.ids.length) {
+              const idSet = new Set(rail.ids);
+              list = list.filter(s => idSet.has(s.id));
+            } else if (rail.filter === 'free_delivery') {
+              list = list.filter(s => getZoneTerms(s).deliveryFee === 0 || s.firstOrderFree);
+            } else if (rail.filter === 'fast') {
+              list = list.sort((a, b) => parseEtaMin(a.eta) - parseEtaMin(b.eta));
+            } else if (rail.filter === 'high_rating') {
+              list = list.filter(s => Number(storeReviewStats(s.id, s.rating).avg) >= 4.7);
+            }
+            list = list.slice(0, 12);
+            count = list.length;
+            cardsHtml = list.map(squareStoreCardHtml).join('');
+          }
+
+          if (!count) return '';
+          return '<section class="hm-rail-sec">' +
+            '<div class="hm-rail-head">' +
+              '<h2 class="hm-rail-title">' + esc(rail.title) + ' <span class="cnt-num">' + count + '</span></h2>' +
+              (rail.subtitle ? '<span class="hm-rail-sub">' + esc(rail.subtitle) + '</span>' : '') +
+            '</div>' +
+            '<div class="hm-rail-wrap">' +
+              '<div class="hm-rail" id="' + esc(rid) + '">' + cardsHtml + '</div>' +
+              '<button type="button" class="hm-rail-nav" data-rail-nav="' + esc(rid) + '" aria-label="İleri"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>' +
+            '</div>' +
+          '</section>';
+        }).join('');
+      }
+
       function renderHome() {
         const stores = visibleStores(false);
         const openCount = visibleStores(true).filter(s => getStoreStatus(s).canOrder && !isStoreTooFar(s)).length;
@@ -4095,7 +4337,7 @@
           (state.sector !== 'all' && (state.sectorSubCat !== 'all' || state.priceRange !== 'all') ?
             '<div class="products-grid" style="margin-bottom:14px;">' + (PRODUCTS.filter(p => isProductAvailable(p) && resolveStoreSector(STORE_BY_ID[p.storeId]||{})===state.sector && (state.sectorSubCat==='all'||fuzzyMatch(state.sectorSubCat, (p.cat||'')+' '+p.title)) && matchesPriceRange(effectivePrice(p))).map(p=>productCardHtml(p,true)).join('') || '<div class="empty-box" style="grid-column:1/-1;">Bu filtrede ürün bulunamadı.</div>') + '</div>' : '') +
           (lastOrd && state.sector === 'all' ? '<div class="repeat-card"><div><div style="font-size:11px;color:var(--sub);">Son sipariş • ' + esc(lastOrd.storeName) + '</div><strong>' + fmt(lastOrd.total) + ' • ' + lastOrd.count + ' ürün</strong></div><button type="button" class="section-link" data-reorder="' + esc(lastOrd.code) + '">' + ico('repeat','ic-sm') + ' Tekrarla</button></div>' : '') +
-          (state.sector === 'all' && flashProds.length ? '<div class="section-head"><h2 class="section-title">' + ico('bolt') + ' Süreli Fırsatlar</h2></div><div class="h-scroll">' + flashProds.slice(0,6).map(p => productCardHtml(p, true)).join('') + '</div>' : '') +
+          (state.sector === 'all' ? renderHomeRails() : '') +
           '<div class="section-head"><h2 class="section-title">' + esc(state.sector==='all'?'Öne Çıkan Dükkanlar':curSec.label) + ' <span class="cnt-num">' + stores.length + '</span></h2></div>' +
           (state.loading ? skeletonStoresHtml() : '<div class="stores-grid">' + (stores.length ? stores.map(storeCardHtml).join('') : '<div class="empty-box"><div class="empty-ic">' + ico('store','ic-lg') + '</div><strong>Bu filtrede dükkan bulunamadı</strong><div style="display:flex;gap:6px;"><button type="button" class="section-link" id="resetFiltersBtn">Filtreleri Temizle</button><button type="button" class="section-link on" id="openSuggestBtn">Dükkan Öner</button></div></div>') + '</div>') +
         '</div>';
@@ -5172,6 +5414,15 @@
           if (tr) tr.scrollTo({ left: idx * (tr.clientWidth + 14), behavior: 'smooth' });
           return;
         }
+        if (el('[data-rail-nav]')) {
+          const tr = $(el('[data-rail-nav]').getAttribute('data-rail-nav'));
+          if (tr) {
+            const maxX = Math.max(0, tr.scrollWidth - tr.clientWidth);
+            const next = tr.scrollLeft + Math.min(340, tr.clientWidth * 0.8);
+            tr.scrollTo({ left: next >= maxX - 8 ? 0 : next, behavior: 'smooth' });
+          }
+          return;
+        }
         if (el('[data-lb-act]')) {
           const act = el('[data-lb-act]').getAttribute('data-lb-act') || '';
           if (act.startsWith('coupon:')) {
@@ -5581,7 +5832,7 @@ function renderSavedAddrList() {
 
       window.addEventListener('sarga:config-updated', ev => {
         const k = ev && ev.detail && ev.detail.key;
-        if (!k || ['store_status','closed_zones','paused_cities','pricing','cms_pro','flags','coupon_meta'].includes(k)) {
+        if (!k || ['store_status','closed_zones','paused_cities','pricing','cms_pro','home_rails','flags','coupon_meta'].includes(k)) {
           renderBottomNav();
           if (state.view !== 'checkout') renderView(false);
         }

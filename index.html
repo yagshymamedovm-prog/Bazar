@@ -2933,8 +2933,9 @@
         </div>
         <button type="button" class="st-x-btn" data-close-sheet="applySheet" aria-label="Kapat">✕</button>
       </div>
-      <div class="st-seg" id="partnerSeg">
+      <div class="st-seg tri" id="partnerSeg">
         <button type="button" class="st-seg-btn on" data-partner-tab="apply">İşletmeni Ekle</button>
+        <button type="button" class="st-seg-btn" data-partner-tab="courier">Kurye Ol</button>
         <button type="button" class="st-seg-btn" data-partner-tab="suggest">Dükkan Öner</button>
       </div>
       <div id="partnerPaneApply" style="display:flex;flex-direction:column;gap:10px;">
@@ -2947,6 +2948,20 @@
         </div>
         <div class="field"><label>Şehir</label><select id="apCity"><option>Aşgabat</option><option>Mary</option><option>Türkmenabat</option><option>Balkanabat</option><option>Daşoguz</option></select></div>
         <button type="button" class="checkout-btn" id="submitApplyBtn">İşletme Başvurusunu Gönder</button>
+      </div>
+      <div id="partnerPaneCourier" style="display:none;flex-direction:column;gap:10px;">
+        <p style="font-size:12px;color:var(--sub);">Sarga kurye ekibine katılın. Başvurunuz Admin tarafından onaylandığında telefon numaranız ve giriş PIN kodunuzla hemen başlayabilirsiniz.</p>
+        <div class="field"><label>Ad Soyad *</label><input id="crApName" placeholder="Örn: Merdan Ataýew" /></div>
+        <div class="pay-row">
+          <div class="field"><label>Telefon *</label><input id="crApPhone" inputmode="tel" placeholder="+993 65..." /></div>
+          <div class="field"><label>Şehir</label><select id="crApCity"><option>Balkanabat</option><option>Aşgabat</option><option>Mary</option><option>Türkmenabat</option><option>Daşoguz</option></select></div>
+        </div>
+        <div class="pay-row">
+          <div class="field"><label>Araç Türü *</label><select id="crApVeh"><option value="Motor">Motor / Skuter</option><option value="Araba">Araba</option><option value="Bisiklet">Bisiklet</option><option value="Yaya">Yaya</option></select></div>
+          <div class="field"><label>Plaka (opsiyonel)</label><input id="crApPlate" placeholder="Örn: BN 4421" /></div>
+        </div>
+        <div class="field"><label>Çalışmak İstediğiniz Bölge / Not</label><input id="crApNote" placeholder="Örn: Merkez 1-6. Kvartal, tam zamanlı" /></div>
+        <button type="button" class="checkout-btn" id="submitCourierApplyBtn">Kurye Başvurusunu Gönder</button>
       </div>
       <div id="partnerPaneSuggest" style="display:none;flex-direction:column;gap:10px;">
         <p style="font-size:12px;color:var(--sub);">Sarga'da görmek istediğiniz mahalle esnafını yazın, ekibimiz iletişime geçsin.</p>
@@ -3363,12 +3378,13 @@
       function goTab(tab) { stack = []; setView(tab); if (['orders','account','home','stores'].includes(tab)) syncSupabase(); }
 
       function setPartnerTab(tab) {
-        const isSug = tab === 'suggest';
-        const pApp = $('partnerPaneApply'), pSug = $('partnerPaneSuggest');
-        if (pApp) pApp.style.display = isSug ? 'none' : 'flex';
-        if (pSug) pSug.style.display = isSug ? 'flex' : 'none';
+        const cur = (tab === 'suggest' || tab === 'courier') ? tab : 'apply';
+        const pApp = $('partnerPaneApply'), pCur = $('partnerPaneCourier'), pSug = $('partnerPaneSuggest');
+        if (pApp) pApp.style.display = cur === 'apply' ? 'flex' : 'none';
+        if (pCur) pCur.style.display = cur === 'courier' ? 'flex' : 'none';
+        if (pSug) pSug.style.display = cur === 'suggest' ? 'flex' : 'none';
         document.querySelectorAll('#partnerSeg [data-partner-tab]').forEach(b => {
-          b.classList.toggle('on', b.getAttribute('data-partner-tab') === (isSug ? 'suggest' : 'apply'));
+          b.classList.toggle('on', b.getAttribute('data-partner-tab') === cur);
         });
       }
 
@@ -4998,7 +5014,9 @@
               ? '<div class="ar-mini-row" data-acc-open="orders"><b>Son: ' + esc(latestOrd.storeName) + '</b><span>' + fmt(latestOrd.total) + ' • ' + esc(t('st_' + (latestOrd.status || 'new'))) + '</span></div>'
               : '') +
           '</div>' : '') +
-          '<button type="button" class="ar-open-btn" data-acc-open="overview">Hesabım Sayfası →</button>';
+          '<button type="button" class="ar-open-btn" data-acc-open="overview">Hesabım Sayfası →</button>' +
+          '<button type="button" class="ar-item" id="railApplyStoreBtn" style="margin-top:6px;justify-content:center;font-weight:750;">' + ico('store','ic-sm') + ' İşletme Başvurusu (Başvur)</button>' +
+          '<button type="button" class="ar-item" id="railApplyCourierBtn" style="margin-top:4px;justify-content:center;font-weight:750;">' + ico('truck','ic-sm') + ' Kurye Başvurusu (Başvur)</button>';
       }
 
       function renderAccount() {
@@ -5218,6 +5236,8 @@
       $('floatCartBtn').addEventListener('click', () => goTab('cart'));
       $('accountRail')?.addEventListener('click', e => {
         const el = s => e.target.closest(s);
+        if (el('#railApplyStoreBtn')) { setPartnerTab('apply'); $('applySheet').classList.add('open'); return; }
+        if (el('#railApplyCourierBtn')) { setPartnerTab('courier'); $('applySheet').classList.add('open'); return; }
         if (el('[data-acc-apply]')) {
           const code = el('[data-acc-apply]').getAttribute('data-acc-apply');
           const cp = COUPONS.find(x => x.code.toUpperCase() === code.toUpperCase() && x.active !== false);
@@ -5432,13 +5452,57 @@
       });
 
       $('submitApplyBtn').addEventListener('click', async () => {
-        const nm=$('apName').value.trim(), em=$('apEmail').value.trim(), ph=$('apPhone').value.trim();
+        const nm=$('apName').value.trim(), em=$('apEmail').value.trim().toLowerCase(), ph=$('apPhone').value.trim();
         if (!nm||!em||!ph) { toast('Tüm zorunlu alanları doldurun'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { toast('Geçerli bir e-posta adresi girin'); return; }
         const client = await ensureSupabase();
-        if (client && navigator.onLine) {
-          try { await client.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value, status:'pending' }]); } catch {}
+        if (!client || !navigator.onLine) { toast('Başvuru göndermek için internet bağlantısı gereklidir'); return; }
+        const btn = $('submitApplyBtn');
+        if (btn) btn.disabled = true;
+        try {
+          const { error } = await client.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value, status:'pending' }]);
+          if (error) { toast('Başvuru gönderilemedi: ' + error.message); return; }
+          $('applySheet').classList.remove('open');
+          $('apName').value=''; $('apEmail').value=''; $('apPhone').value='';
+          toast('Başvurunuz alındı! Admin onayı sonrası giriş şifreniz iletilecektir.');
+        } catch (err) {
+          toast('Başvuru gönderilemedi: ' + (err?.message || 'Bağlantı hatası'));
+        } finally {
+          if (btn) btn.disabled = false;
         }
-        $('applySheet').classList.remove('open'); $('apName').value=''; $('apEmail').value=''; $('apPhone').value=''; toast('Başvurunuz alındı');
+      });
+
+      $('submitCourierApplyBtn')?.addEventListener('click', async () => {
+        const nm = ($('crApName')?.value || '').trim();
+        const ph = ($('crApPhone')?.value || '').trim();
+        if (!nm || ph.replace(/[^\d]/g, '').length < 6) { toast('Ad soyad ve geçerli telefon numarası girin'); return; }
+        const client = await ensureSupabase();
+        if (!client || !navigator.onLine) { toast('Başvuru göndermek için internet bağlantısı gereklidir'); return; }
+        const btn = $('submitCourierApplyBtn');
+        if (btn) btn.disabled = true;
+        try {
+          const meta = JSON.stringify({
+            vehicle: $('crApVeh')?.value || 'Motor',
+            plate: ($('crApPlate')?.value || '').trim().toUpperCase(),
+            note: ($('crApNote')?.value || '').trim()
+          });
+          const { error } = await client.from('store_applications').insert([{
+            store_name: nm,
+            store_type: 'courier_app',
+            owner_email: meta,
+            phone: ph,
+            city: $('crApCity')?.value || state.city || 'Balkanabat',
+            status: 'pending'
+          }]);
+          if (error) { toast('Kurye başvurusu gönderilemedi: ' + error.message); return; }
+          $('applySheet').classList.remove('open');
+          $('crApName').value = ''; $('crApPhone').value = ''; $('crApPlate').value = ''; $('crApNote').value = '';
+          toast('Kurye başvurunuz alındı! Onay sonrası giriş PIN kodunuz iletilecektir.');
+        } catch (err) {
+          toast('Başvuru gönderilemedi: ' + (err?.message || 'Bağlantı hatası'));
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
 
       $('starsPick').addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (b) { state.rateStars = +b.getAttribute('data-star'); renderStarsPicker(); } });

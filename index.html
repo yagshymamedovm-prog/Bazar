@@ -3321,8 +3321,18 @@
         });
       }
 
+      function isPwaInstalled() {
+        return !!(
+          state.pwaInstalled ||
+          window.navigator.standalone === true ||
+          (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) ||
+          document.referrer.startsWith('android-app://')
+        );
+      }
+
       function renderToolsSheet() {
         const pushOn = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+        const showPwaRow = !isPwaInstalled();
         $('toolsSheetBody').innerHTML =
           '<div class="sheet-handle"></div>' +
           '<div class="st-top-bar">' +
@@ -3367,10 +3377,10 @@
                 '<span class="st-item-l"><span class="st-item-ic c-red">' + ico('bell','ic-sm') + '</span><span><b>Sipariş Bildirimleri</b><small>Onay, kurye ve teslimat uyarıları</small></span></span>' +
                 '<span class="st-status-pill' + (pushOn ? ' on' : '') + '">' + (pushOn ? 'Açık' : 'Aç') + '</span>' +
               '</button>' +
-              '<button type="button" class="st-list-item" id="tlPwaBtn">' +
+              (showPwaRow ? '<button type="button" class="st-list-item" id="tlPwaBtn">' +
                 '<span class="st-item-l"><span class="st-item-ic c-grn">' + ico('box','ic-sm') + '</span><span><b>Ana Ekrana Ekle</b><small>iPhone &amp; Android uygulama kurulumu</small></span></span>' +
                 '<span class="st-status-pill">Kur</span>' +
-              '</button>' +
+              '</button>' : '') +
               '<button type="button" class="st-list-item' + (state.updateAvailable ? ' has-upd' : '') + '" id="tlForceRefreshBtn">' +
                 '<span class="st-item-l"><span class="st-item-ic ' + (state.updateAvailable ? 'c-red' : 'c-blu') + '">' + ico('repeat','ic-sm') + (state.updateAvailable ? '<span class="upd-mini-dot"></span>' : '') + '</span><span><b>' + (state.updateAvailable ? 'Yeni Güncelleme Hazır' : 'Uygulama Güncelliği') + '</b><small>' + (state.updateChecking ? 'Güncelleme kontrol ediliyor...' : (state.updateAvailable ? 'Yeni sürüm algılandı · dokunup yükle' : 'En güncel sürümü kullanıyorsunuz')) + '</small></span></span>' +
                 '<span class="st-status-pill ' + (state.updateAvailable ? 'upd' : (state.updateChecking ? '' : 'on')) + '">' + (state.updateChecking ? 'Kontrol...' : (state.updateAvailable ? 'Güncelle' : 'Güncel ✓')) + '</span>' +
@@ -3981,7 +3991,7 @@
                 id:r.id, storeId:r.store_id, cat:r.cat||'Genel', title:r.title, unit:r.unit||'1 adet',
                 price:Number(r.price), oldPrice:r.old_price?Number(r.old_price):null,
                 flashPrice:r.flash_price?Number(r.flash_price):null, flashUntil:r.flash_until||'',
-                stockQty:r.stock_qty!==null&&r.stock_qty!==undefined?Number(r.stock_qty):null,
+                stockQty:(r.stock_qty!==null&&r.stock_qty!==undefined&&r.stock_qty!=='')?Number(r.stock_qty):null,
                 dietTags:r.diet_tags||[], isWeighted:!!r.is_weighted, isSpecialPkg:!!r.is_special_pkg,
                 promoRule:r.promo_rule||'', deal:!!r.deal, inStock:r.in_stock!==false,
                 archived:!!r.archived, showOnStorefront:r.show_on_storefront!==false,
@@ -4054,8 +4064,10 @@
           if (br && typeof br.isSectorHiddenNow === 'function' && br.isSectorHiddenNow(resolveStoreSector(s))) return false;
           return true;
         });
-        const cityMatched = activeOnly.filter(s => !s.city || normTxt(s.city) === normTxt(state.city));
-        let list = cityMatched.length ? cityMatched : [...activeOnly];
+        const realCityMatched = activeOnly.filter(s => s.city && normTxt(s.city) === normTxt(state.city));
+        let list = realCityMatched.length
+          ? activeOnly.filter(s => !s.city || normTxt(s.city) === normTxt(state.city))
+          : [...activeOnly];
         if (!ignoreSector && state.sector !== 'all') list = list.filter(s => resolveStoreSector(s) === state.sector);
         if (state.openOnly) list = list.filter(s => getStoreStatus(s).canOrder);
         if (state.nightOnly) list = list.filter(s => s.is24h || (s.hours && s.hours.includes('24:00')));
@@ -4110,7 +4122,7 @@
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delBadgeHtml = isFreeDel
           ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
-          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
+          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(zt.deliveryFee) + '</span>';
 
         const coverContent = s.coverUrl
           ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />'
@@ -4193,7 +4205,7 @@
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delHtml = isFreeDel
           ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
-          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>';
+          : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(zt.deliveryFee) + '</span>';
         return '<article class="sq-store-card" data-open-store="' + esc(s.id) + '">' +
           '<div class="sq-st-media" style="background:' + (s.grad || 'linear-gradient(135deg,#c8281c,#f59e0b)') + ';">' +
             (s.coverUrl ? '<img src="' + esc(s.coverUrl) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />' : '') +
@@ -4401,7 +4413,7 @@
         const isFreeDel = zt.deliveryFee === 0 || s.firstOrderFree;
         const delText = isFreeDel
           ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(0) + '</span>'
-          : (s.freeDeliveryOver > 0 ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' ' + fmt(s.freeDeliveryOver) + '+ Teslimat ' + fmt(0) + '</span>' : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' ' + fmt(zt.deliveryFee) + '</span>');
+          : (s.freeDeliveryOver > 0 ? '<span class="sc-free-pill">' + ico('moto','ic-sm') + ' ' + fmt(s.freeDeliveryOver) + '+ Teslimat ' + fmt(0) + '</span>' : '<span class="sc-fee-pill">' + ico('moto','ic-sm') + ' Teslimat ' + fmt(zt.deliveryFee) + '</span>');
         const alts = (!st.canOrder || tooFar) ? visibleStores(true).filter(x => x.id !== s.id && resolveStoreSector(x) === resolveStoreSector(s) && getStoreStatus(x).canOrder && !isStoreTooFar(x)).slice(0, 3) : [];
 
         return '<div class="fade-in">' +
@@ -5295,9 +5307,7 @@
           if (state.updateAvailable) { applyAppUpdate(); return; }
           const found = await checkAppUpdate(true);
           if (found) { applyAppUpdate(); return; }
-          if (Date.now() < (state.forceReloadArmed || 0)) { applyAppUpdate(); return; }
-          state.forceReloadArmed = Date.now() + 6000;
-          toast('Uygulama güncel · zorla yenilemek için tekrar dokun');
+          toast('Uygulama şu an güncel');
           return;
         }
         if (el('#tlPushBtn')) { requestWebPushPermission(); return; }
@@ -5719,6 +5729,7 @@ function renderSavedAddrList() {
       window.addEventListener('offline', () => { updateNetStrip(); toast('Çevrimdışı mod — sepetiniz korunuyor'); });
       updateNetStrip();
       window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.deferredPwa = e; if ($('triggerPwaInstallBtn')) $('triggerPwaInstallBtn').style.display = 'inline-flex'; });
+      window.addEventListener('appinstalled', () => { state.pwaInstalled = true; state.deferredPwa = null; if ($('toolsSheet')?.classList.contains('open')) renderToolsSheet(); });
       $('triggerPwaInstallBtn')?.addEventListener('click', async () => { if (state.deferredPwa) { state.deferredPwa.prompt(); state.deferredPwa = null; $('pwaGuideSheet').classList.remove('open'); } });
 
       // Sola Kaydırarak Silme (Swipe-to-Delete + 5 sn Geri Al)

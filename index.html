@@ -4871,13 +4871,11 @@
           }
 
           const pin = String(Math.floor(1000 + Math.random() * 9000));
-          let earnedCashback = 0;
           const balTot = state.wallet + state.couponBalance;
           const created = gs.map((g, i) => {
             const tip = i === 0 ? state.courierTip : 0;
             const wDed = i === 0 && state.useWallet ? Math.min(balTot, Math.max(0, g.subtotal - g.discount)) : 0;
             const tot = Math.max(0, g.total - wDed) + tip;
-            earnedCashback += Math.round(tot * 0.02);
             return {
               code: (state.qrTable ? 'QR-' : 'SM-') + Math.floor(100000 + Math.random() * 900000),
               storeId: g.store.id, storeName: g.store.name, status: 'new',
@@ -4946,8 +4944,8 @@
             state.couponBalance = Math.max(0, state.couponBalance - fromCp); rem -= fromCp;
             state.wallet = Math.max(0, state.wallet - rem);
             localStorage.setItem(K.COUPON_BAL, String(state.couponBalance));
+            localStorage.setItem(K.WALLET, String(state.wallet));
           }
-          state.wallet += earnedCashback; localStorage.setItem(K.WALLET, String(state.wallet));
           if (state.checkoutStoreId) {
             for (const k in state.cart) { const p = PRODUCT_BY_ID[state.cart[k].productId]; if (p && p.storeId === state.checkoutStoreId) delete state.cart[k]; }
           } else { state.cart = {}; }
@@ -5845,9 +5843,9 @@ function renderSavedAddrList() {
             return;
           }
           box.innerHTML = '';
-          pinMapObj = window.L.map(box, { zoomControl: true, attributionControl: true }).setView([useLat, useLng], 16);
+          pinMapObj = window.L.map(box, { zoomControl: true, attributionControl: true, fadeAnimation: false }).setView([useLat, useLng], 16);
           pinMapObj.attributionControl.setPrefix(false);
-          pinTileObj = window.L.tileLayer(getMapTileUrl(), { maxNativeZoom: 19, maxZoom: 20, attribution: '© OpenStreetMap' }).addTo(pinMapObj);
+          pinTileObj = window.L.tileLayer(getMapTileUrl(), { maxNativeZoom: 19, maxZoom: 20, updateWhenIdle: true, keepBuffer: 2, attribution: '© OpenStreetMap' }).addTo(pinMapObj);
           const pinIcon = window.L.divIcon({ className: '', html: '<div class="sarga-pin"></div>', iconSize: [28, 28], iconAnchor: [14, 28] });
           pinMarkerObj = window.L.marker([useLat, useLng], { draggable: true, icon: pinIcon }).addTo(pinMapObj);
           pinMarkerObj.on('dragend', () => {
@@ -5859,8 +5857,11 @@ function renderSavedAddrList() {
             updatePinCoords(ev.latlng.lat, ev.latlng.lng, true);
           });
         } else {
-          pinMapObj.setView([useLat, useLng], Math.max(pinMapObj.getZoom(), 16));
-          pinMarkerObj.setLatLng([useLat, useLng]);
+          const curP = pinMarkerObj.getLatLng();
+          if (Math.abs(curP.lat - useLat) > 0.00005 || Math.abs(curP.lng - useLng) > 0.00005) {
+            pinMapObj.setView([useLat, useLng], Math.max(pinMapObj.getZoom(), 16));
+            pinMarkerObj.setLatLng([useLat, useLng]);
+          }
         }
         updatePinCoords(useLat, useLng, false);
         setTimeout(() => { if (pinMapObj) pinMapObj.invalidateSize(); }, 220);

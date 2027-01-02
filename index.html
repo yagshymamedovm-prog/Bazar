@@ -3208,9 +3208,18 @@
       const loadJSON = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
       const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-      // Canlı sürüme ilk geçişte cihazdaki eski demo kayıtlarını bir defalık temizle
+      // Eski demo önbelleğini yalnızca demo mağaza kalıntısı varsa temizle (müşteri sepeti/siparişleri korunur)
       if (localStorage.getItem('sm_prod_live_v2') !== '1') {
-        [K.STORES, K.PRODUCTS, K.ORDERS, K.COUPONS, K.REVIEWS, K.BLACKLIST, K.CART, K.MY_CODES, K.WALLET, K.HOME_RAILS, K.BANNERS, 'sm_client_lists_v31', 'sm_client_reminders_v8'].forEach(k => localStorage.removeItem(k));
+        const legacyDemoIds = new Set(['altyn_sac', 'dost_pizza', 'tamdyr', 'bereket']);
+        const cachedStores = loadJSON(K.STORES, []);
+        const hasLegacyDemo = Array.isArray(cachedStores) && cachedStores.some(s => s && legacyDemoIds.has(s.id));
+        if (hasLegacyDemo) {
+          [K.STORES, K.PRODUCTS, K.COUPONS, K.REVIEWS, K.BLACKLIST, K.HOME_RAILS, K.BANNERS].forEach(k => localStorage.removeItem(k));
+          const cachedCart = loadJSON(K.CART, []);
+          if (Array.isArray(cachedCart) && cachedCart.some(c => c && legacyDemoIds.has(c.storeId))) {
+            saveJSON(K.CART, cachedCart.filter(c => c && !legacyDemoIds.has(c.storeId)));
+          }
+        }
         localStorage.setItem('sm_prod_live_v2', '1');
       }
 
@@ -5453,14 +5462,14 @@
 
       $('submitApplyBtn').addEventListener('click', async () => {
         const nm=$('apName').value.trim(), em=$('apEmail').value.trim().toLowerCase(), ph=$('apPhone').value.trim();
-        if (!nm||!em||!ph) { toast('Tüm zorunlu alanları doldurun'); return; }
+        if (!nm||!em||ph.replace(/[^\d]/g, '').length < 6) { toast('İşletme adı, e-posta ve geçerli telefon girin'); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { toast('Geçerli bir e-posta adresi girin'); return; }
         const client = await ensureSupabase();
         if (!client || !navigator.onLine) { toast('Başvuru göndermek için internet bağlantısı gereklidir'); return; }
         const btn = $('submitApplyBtn');
         if (btn) btn.disabled = true;
         try {
-          const { error } = await client.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value, status:'pending' }]);
+          const { error } = await client.from('store_applications').insert([{ store_name:nm, store_type:$('apSector').value, owner_email:em, phone:ph, city:$('apCity').value || state.city || 'Balkanabat', status:'pending' }]);
           if (error) { toast('Başvuru gönderilemedi: ' + error.message); return; }
           $('applySheet').classList.remove('open');
           $('apName').value=''; $('apEmail').value=''; $('apPhone').value='';

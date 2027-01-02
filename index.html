@@ -3066,11 +3066,11 @@
             .on('postgres_changes', { event:'*', schema:'public', table:'sarga_config' }, payload => {
               const row = payload && payload.new;
               if (row && row.key === 'home_rails' && Array.isArray(row.value)) {
-                state.homeRails = row.value; saveJSON(K.HOME_RAILS, state.homeRails); renderView(false);
+                state.homeRails = row.value; saveJSON(K.HOME_RAILS, state.homeRails); renderViewBg();
               } else if (row && row.key === 'cms' && row.value) {
                 if (Array.isArray(row.value.homeRails)) { state.homeRails = row.value.homeRails; saveJSON(K.HOME_RAILS, state.homeRails); }
                 if (Array.isArray(row.value.banners)) { state.banners = row.value.banners; saveJSON(K.BANNERS, state.banners); }
-                renderView(false);
+                renderViewBg();
               }
             })
             .subscribe();
@@ -3686,6 +3686,40 @@
         if (h < 16) return ['Pilav', 'Pizza', 'Mantı', 'Burger', 'Kola'];
         return ['Süt', 'Elma', 'Dana Eti', 'Gül Buketi', 'Ampul'];
       }
+      let missingSearchTimer = null;
+      const missingSearchLogged = new Map();
+      function scheduleTrackMissingSearch(rawQ) {
+        const clean = String(rawQ || '').trim().replace(/\s+/g, ' ');
+        if (clean.length < 2 || clean.length > 60) return;
+        const key = clean.toLowerCase();
+        const lastTs = missingSearchLogged.get(key) || 0;
+        if (Date.now() - lastTs < 300000) return;
+        clearTimeout(missingSearchTimer);
+        missingSearchTimer = setTimeout(async () => {
+          const curQ = String(state.searchQuery || '').trim().replace(/\s+/g, ' ');
+          if (curQ.toLowerCase() !== key) return;
+          const mS = visibleStores(true).filter(s => fuzzyMatch(curQ, s.name + ' ' + s.desc));
+          const mP = PRODUCTS.filter(p => isProductAvailable(p) && STORE_BY_ID[p.storeId] && fuzzyMatch(curQ, p.title + ' ' + (p.cat||'') + ' ' + (p.desc||'')));
+          if (mS.length > 0 || mP.length > 0) return;
+          missingSearchLogged.set(key, Date.now());
+          const client = await ensureSupabase();
+          if (!client || !navigator.onLine) return;
+          try {
+            const { data } = await client.from('sarga_config').select('value').eq('key', 'zero_search').maybeSingle();
+            const arr = Array.isArray(data?.value) ? data.value.map(x => typeof x === 'string' ? { term: x, count: 1, lastAt: Date.now() } : { ...x }) : [];
+            const hit = arr.find(x => String(x?.term || '').trim().toLowerCase() === key);
+            if (hit) {
+              hit.count = Number(hit.count || 0) + 1;
+              hit.lastAt = Date.now();
+            } else {
+              arr.unshift({ term: clean, count: 1, lastAt: Date.now() });
+            }
+            arr.sort((a, b) => Number(b.count || 0) - Number(a.count || 0));
+            await client.from('sarga_config').upsert([{ key: 'zero_search', value: arr.slice(0, 100), updated_at: new Date().toISOString() }], { onConflict: 'key' });
+          } catch {}
+        }, 1200);
+      }
+
       function renderSearchDropdown() {
         const drop = $('searchDrop'); if (!drop) return;
         const q = ($('searchInput').value || '').trim();
@@ -3709,6 +3743,7 @@
             (mStores.length ? '<div><div class="sd-sec-lbl">Dükkanlar</div>' + mStores.map(s => '<div class="sd-prev-row" data-sd-store="' + esc(s.id) + '"><div style="display:flex;align-items:center;gap:8px;"><div class="sd-prev-th">' + storeAvatarHtml(s) + '</div><div><b style="font-size:12.5px;">' + esc(s.name) + '</b><div style="font-size:10.5px;color:var(--sub);">' + esc(s.eta||'30 dk') + '</div></div></div></div>').join('') + '</div>' : '') +
             (mProds.length ? '<div><div class="sd-sec-lbl">Ürünler</div>' + mProds.map(p => '<div class="sd-prev-row" data-sd-prod="' + esc(p.id) + '"><div style="display:flex;align-items:center;gap:8px;"><div class="sd-prev-th">' + (p.imageUrl ? '<img src="'+esc(p.imageUrl)+'"/>' : ico('box','ic-sm')) + '</div><div><b style="font-size:12.5px;">' + esc(p.title) + '</b><div style="font-size:10.5px;color:var(--sub);">' + esc((STORE_BY_ID[p.storeId]||{}).name||'') + '</div></div></div><b style="font-size:12.5px;color:var(--accent2);">' + fmt(effectivePrice(p)) + '</b></div>').join('') + '</div>' : '') +
             (!mStores.length && !mProds.length ? '<div style="text-align:center;padding:10px;font-size:12px;color:var(--sub);">Eşleşme bulunamadı.</div>' : '');
+        if (!mStores.length && !mProds.length) scheduleTrackMissingSearch(q);
         }
         drop.classList.add('open');
       }
@@ -4094,7 +4129,7 @@
           state.liveConnected = true;
           state.loading = false;
           rebuild(); renderBottomNav();
-          if (state.view !== 'checkout') renderView(false);
+          if (state.view !== 'checkout') renderViewBg();
 
           // İkincil verileri (yorumlar, kara liste, siparişler) ekran çizildikten sonra arka planda çek
           const myPhone = (state.profile.phone || activeAddress().phone || state.otpUser?.phone || '').trim();
@@ -4124,17 +4159,17 @@
               ALL_ORDERS = Object.values(byCode).sort((a,b) => b.createdAt - a.createdAt);
               saveJSON(K.ORDERS, ALL_ORDERS);
               saveJSON(K.MY_CODES, state.myOrderCodes);
-              if (state.view === 'account' || state.view === 'orders') renderView(false);
+              if (state.view === 'account' || state.view === 'orders') renderViewBg();
               renderAccountRail();
             }
           }).catch(() => {});
-        } catch { state.loading = false; renderView(false); }
+        } catch { state.loading = false; renderViewBg(); }
       }
       // Same-browser live sync with dukan-v30.html & restoran-pos.html
-      if (syncBc) syncBc.onmessage = () => { reloadFromLocal(); renderBottomNav(); renderView(false); };
+      if (syncBc) syncBc.onmessage = () => { reloadFromLocal(); renderBottomNav(); renderViewBg(); };
       window.addEventListener('storage', e => {
         if ([K.STORES, K.PRODUCTS, K.ORDERS, K.COUPONS, K.REVIEWS].includes(e.key)) {
-          reloadFromLocal(); renderBottomNav(); renderView(false);
+          reloadFromLocal(); renderBottomNav(); renderViewBg();
         }
       });
 
@@ -5104,6 +5139,31 @@
         renderAccountRail();
       }
 
+      let _bgViewPending = false, _bgViewTimer = null;
+      function isCustomerBusyUi() {
+        if (document.querySelector('.sheet-overlay.open')) return true;
+        if ($('searchDrop')?.classList.contains('open')) return true;
+        if (document.querySelector('#main details[open]')) return true;
+        const ae = document.activeElement;
+        if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return true;
+        return false;
+      }
+      function renderViewBg() {
+        if (isCustomerBusyUi()) { _bgViewPending = true; return; }
+        _bgViewPending = false;
+        renderView(false);
+      }
+      function flushCustomerBgView() {
+        if (!_bgViewPending) return;
+        clearTimeout(_bgViewTimer);
+        _bgViewTimer = setTimeout(() => {
+          if (_bgViewPending && !isCustomerBusyUi()) { _bgViewPending = false; renderView(false); }
+        }, 350);
+      }
+      document.addEventListener('click', () => { if (_bgViewPending) flushCustomerBgView(); });
+      document.addEventListener('focusout', () => flushCustomerBgView());
+      document.addEventListener('toggle', e => { if (e.target && e.target.tagName === 'DETAILS' && !e.target.open) flushCustomerBgView(); }, true);
+
       function renderView(top) {
         const map = {
           home:renderHome,
@@ -5159,6 +5219,7 @@
             const allowedIds = new Set(filteredBase.map(s => s.id));
             const mStores = filteredBase.filter(s => fuzzyMatch(q, s.name + ' ' + s.desc));
             const mProds = PRODUCTS.filter(p => isProductAvailable(p) && allowedIds.has(p.storeId) && fuzzyMatch(q, p.title + ' ' + (p.desc || '') + ' ' + (p.cat || '')));
+            if (q && !mStores.length && !mProds.length) scheduleTrackMissingSearch(q);
             if (state._lastSearchQ !== q) {
               state._lastSearchQ = q;
               state.searchTab = mStores.length ? 'stores' : 'products';
@@ -6222,7 +6283,7 @@ function renderSavedAddrList() {
       });
 
       setInterval(() => {
-        if (STORES.some(s => s.pauseUntil && formatBreakLeft(s.pauseUntil))) renderView(false);
+        if (STORES.some(s => s.pauseUntil && formatBreakLeft(s.pauseUntil))) renderViewBg();
       }, 30000);
 
       applyLang();

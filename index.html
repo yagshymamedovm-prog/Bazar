@@ -3989,6 +3989,36 @@
         if (diff <= 0) return '';
         return String(Math.floor(diff / 60)).padStart(2,'0') + ':' + String(diff % 60).padStart(2,'0');
       }
+      function evalStoreWorkingHours(s) {
+        if (!s || s.is24h) return { within: true, label: '7/24' };
+        const now = new Date();
+        const curMin = now.getHours() * 60 + now.getMinutes();
+        const toMin = hm => { const p = String(hm || '').split(':'); return p.length >= 2 ? (Number(p[0]) * 60 + Number(p[1])) : NaN; };
+        const wh = s.weeklyHours;
+        if (wh && typeof wh === 'object') {
+          const dayMap = ['sun','mon','tue','wed','thu','fri','sat'];
+          const cfg = wh[dayMap[now.getDay()]];
+          if (cfg) {
+            if (cfg.open === false) return { within: false, closedDay: true, label: 'Bugün Kapalı' };
+            if (cfg.from === '00:00' && cfg.to === '00:00') return { within: true, label: '7/24' };
+            const fr = toMin(cfg.from), to = toMin(cfg.to);
+            if (!isNaN(fr) && !isNaN(to)) {
+              const within = fr === to ? true : (fr < to ? (curMin >= fr && curMin < to) : (curMin >= fr || curMin < to));
+              return { within, label: (cfg.from || '09:00') + '–' + (cfg.to || '22:00') };
+            }
+          }
+        }
+        const m = String(s.hours || '').match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/);
+        if (m) {
+          const fr = toMin(m[1]), to = toMin(m[2]);
+          if (!isNaN(fr) && !isNaN(to)) {
+            const within = fr === to ? true : (fr < to ? (curMin >= fr && curMin < to) : (curMin >= fr || curMin < to));
+            return { within, label: m[1] + '–' + m[2] };
+          }
+        }
+        return { within: true, label: s.hours || '09:00–22:00' };
+      }
+
       function getStoreStatus(s) {
         if (!s) return { canOrder:false, label:'Kapalı', cls:'closed' };
         const br = window.SARGA_BRIDGE;
@@ -3999,6 +4029,8 @@
         if (brk) return { canOrder:false, label:'Mola (' + brk + ')', cls:'break', breakLeft:brk };
         if (s.holidayAutoClosed) return { canOrder:false, label:'Tatilde Kapalı', cls:'closed' };
         if (s.isOpen === false) return { canOrder:false, label:'Kapalı', cls:'closed' };
+        const hrs = evalStoreWorkingHours(s);
+        if (!hrs.within) return { canOrder:false, label: hrs.closedDay ? 'Bugün Kapalı' : ('Kapalı (' + hrs.label + ')'), cls:'closed' };
         return { canOrder:true, label:'Açık', cls:'' };
       }
       function getZoneTerms(s) {

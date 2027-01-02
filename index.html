@@ -2198,7 +2198,8 @@
      * ========================================================================= */
     /* 1) Dükkan Sayfası: Boşluksuz, Dengeli Hiyerarşi */
     .store-hero{border-radius:18px!important;margin-bottom:10px!important}
-    .sh-cover{height:104px!important;padding:10px 12px!important}
+    .sh-cover{height:186px!important;padding:12px 14px!important;background-repeat:no-repeat!important}
+    @media(max-width:640px){.sh-cover{height:132px!important;padding:10px 12px!important}}
     .sh-body-v2{padding:12px 14px!important;display:flex;flex-direction:column;gap:8px}
     .sh-head-line{display:flex;align-items:center;gap:10px}
     .sh-ava-in{
@@ -3435,16 +3436,6 @@
                 '</div>' +
               '</div>' +
             '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div class="st-sec-lbl">Esnaf &amp; İş Ortağı</div>' +
-            '<button type="button" class="st-partner-card" id="tlPartnerBtn">' +
-              '<span style="display:flex;align-items:center;gap:12px;min-width:0;position:relative;z-index:2;">' +
-                '<span class="st-partner-ic">' + ico('store') + '</span>' +
-                '<span><b>Dükkan Ekle veya Öner</b><small>Kendi işletmeni kaydet ya da mahalle esnafını bildir</small></span>' +
-              '</span>' +
-              '<span class="st-partner-pill">Aç →</span>' +
-            '</button>' +
           '</div>' +
           '<div>' +
             '<div class="st-sec-lbl">Uygulama</div>' +
@@ -5088,9 +5079,7 @@
               ? '<div class="ar-mini-row" data-acc-open="orders"><b>Son: ' + esc(latestOrd.storeName) + '</b><span>' + fmt(latestOrd.total) + ' • ' + esc(t('st_' + (latestOrd.status || 'new'))) + '</span></div>'
               : '') +
           '</div>' : '') +
-          '<button type="button" class="ar-open-btn" data-acc-open="overview">Hesabım Sayfası →</button>' +
-          '<button type="button" class="ar-item" id="railApplyStoreBtn" style="margin-top:6px;justify-content:center;font-weight:750;">' + ico('store','ic-sm') + ' İşletme Başvurusu (Başvur)</button>' +
-          '<button type="button" class="ar-item" id="railApplyCourierBtn" style="margin-top:4px;justify-content:center;font-weight:750;">' + ico('truck','ic-sm') + ' Kurye Başvurusu (Başvur)</button>';
+          '<button type="button" class="ar-open-btn" data-acc-open="overview">Hesabım Sayfası →</button>';
       }
 
       function renderAccount() {
@@ -5336,8 +5325,6 @@
       $('floatCartBtn').addEventListener('click', () => goTab('cart'));
       $('accountRail')?.addEventListener('click', e => {
         const el = s => e.target.closest(s);
-        if (el('#railApplyStoreBtn')) { setPartnerTab('apply'); $('applySheet').classList.add('open'); return; }
-        if (el('#railApplyCourierBtn')) { setPartnerTab('courier'); $('applySheet').classList.add('open'); return; }
         if (el('[data-acc-apply]')) {
           const code = el('[data-acc-apply]').getAttribute('data-acc-apply');
           const cp = COUPONS.find(x => x.code.toUpperCase() === code.toUpperCase() && x.active !== false);
@@ -5466,7 +5453,6 @@
         const el = s => e.target.closest(s);
         if (el('[data-set-theme]')) { setThemeMode(el('[data-set-theme]').getAttribute('data-set-theme') === 'dark'); renderToolsSheet(); return; }
         if (el('[data-set-lang]')) { setAppLang(el('[data-set-lang]').getAttribute('data-set-lang')); renderToolsSheet(); return; }
-        if (el('#tlPartnerBtn')) { $('toolsSheet').classList.remove('open'); setPartnerTab('apply'); $('applySheet').classList.add('open'); return; }
         if (el('#tlForceRefreshBtn')) {
           if (state.updateAvailable) { applyAppUpdate(); return; }
           const found = await checkAppUpdate(true);
